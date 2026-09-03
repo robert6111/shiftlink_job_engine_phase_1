@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Company Profile — ShiftLink TZ Employer Portal</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .csec{padding:20px 22px;border-bottom:1px solid var(--line-2)}
+  .csec:last-child{border-bottom:0}
+  .csec h3{font-size:14.5px;font-weight:650;margin-bottom:4px}
+  .csec .cs{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="company"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Company"]' data-search="Search settings"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Company profile</h1>
+      <p class="psub">How ZanFast Logistics Ltd appears to workers, and the details ShiftLink TZ holds for verification.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#">Cancel</a>
+      <a class="btn btn-primary" href="#"><i data-ic="check"></i>Save Changes</a>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:0 22px;border-bottom:0">
+    <div class="tabs">
+      <a href="#" class="on">Company Profile</a>
+      <a href="#">Branches <span class="cnt">3</span></a>
+      <a href="#">Team &amp; Permissions <span class="cnt">5</span></a>
+      <a href="#">Verification</a>
+      <a href="#">Plan &amp; Billing</a>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 340px">
+
+    <div class="card" style="border-radius:0 0 var(--r-lg) var(--r-lg)">
+      <div class="csec">
+        <h3>Company identity</h3>
+        <p class="cs">Shown on your staffing requests and to workers you book.</p>
+        <div class="f ac g16 mb18">
+          <span class="av av-xl av-sq av-1" style="width:72px;height:72px;font-size:24px">ZF</span>
+          <div>
+            <a class="btn btn-sm btn-outline" href="#"><i data-ic="upload"></i>Upload logo</a>
+            <p class="hint mt6">PNG or JPG, at least 200 &times; 200 pixels.</p>
+          </div>
+        </div>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Registered company name</span><div class="input">ZanFast Logistics Ltd</div></div>
+            <div class="field"><span class="label">Trading name</span><div class="input">ZanFast</div></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><span class="label">Industry</span><div class="select">Warehousing &amp; Logistics</div></div>
+            <div class="field"><span class="label">Company size</span><div class="select">51 – 200 employees</div></div>
+            <div class="field"><span class="label">Year established</span><div class="input">2018</div></div>
+          </div>
+          <div class="field"><span class="label">About the company</span>
+            <div class="textarea" style="min-height:76px">Third-party logistics provider operating distribution centres in Dar es Salaam and Mwanza. We regularly staff short-term warehouse, dispatch and stock-count shifts across our sites.</div>
+            <span class="hint">Workers see this on your staffing requests.</span></div>
+        </div>
+      </div>
+
+      <div class="csec">
+        <h3>Contact details</h3>
+        <p class="cs">Used by ShiftLink TZ and shared with confirmed workers where needed.</p>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Primary contact person</span><div class="input">Amina Juma &middot; Operations Manager</div></div>
+            <div class="field"><span class="label">Work email</span><div class="input">amina.juma@zanfast.co.tz</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="label">Company phone</span>
+              <div style="display:grid;grid-template-columns:88px 1fr;gap:8px"><div class="select">+255</div><div class="input">22 246 8800</div></div></div>
+            <div class="field"><span class="label">Company website</span><div class="input">www.zanfast.co.tz</div></div>
+          </div>
+          <div class="field"><span class="label">Head office address</span><div class="input">Plot 44, Nelson Mandela Road, Ubungo, P.O. Box 7781, Dar es Salaam</div></div>
+        </div>
+      </div>
+
+      <div class="csec">
+        <h3>Staffing preferences</h3>
+        <p class="cs">Defaults applied when you create a new staffing request.</p>
+        <div class="fc g16">
+          <div class="grid-3">
+            <div class="field"><span class="label">Default branch</span><div class="select">Ubungo Distribution Centre</div></div>
+            <div class="field"><span class="label">Default pay basis</span><div class="select">Per hour</div></div>
+            <div class="field"><span class="label">Minimum worker rating</span><div class="select">4.0 and above</div></div>
+          </div>
+          <div class="field">
+            <span class="label">Work types this company uses</span>
+            <div class="f wrapf g7 mt4" style="gap:7px">
+              <span class="chip sel">Shift-based</span><span class="chip sel">Casual / Daily</span>
+              <span class="chip sel">Temporary</span><span class="chip">Part-time</span>
+              <span class="chip sel">Seasonal</span><span class="chip">Internship / Attachment</span>
+            </div>
+            <span class="hint mt6">Permanent roles are not available on ShiftLink TZ.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><h3>Verification status</h3></div>
+        <div class="card-body">
+          <div class="f ac g10 mb14">
+            <span style="width:38px;height:38px;border-radius:50%;background:var(--ok-bg);color:var(--ok-fg);display:flex;align-items:center;justify-content:center;flex:none"><i data-ic="shieldcheck" data-w="18"></i></span>
+            <div><div class="fs14 fw65">Company approved</div><div class="fs12 c-3">Approved 12 March 2026</div></div>
+          </div>
+          <div class="f ac jb mb10"><span class="fs13 c-2">Business registration</span><span class="badge b-ok"><i data-ic="check"></i>Verified</span></div>
+          <div class="f ac jb mb10"><span class="fs13 c-2">Contact person identity</span><span class="badge b-ok"><i data-ic="check"></i>Verified</span></div>
+          <div class="f ac jb mb10"><span class="fs13 c-2">Work email</span><span class="badge b-ok"><i data-ic="check"></i>Confirmed</span></div>
+          <div class="f ac jb"><span class="fs13 c-2">Company phone</span><span class="badge b-ok"><i data-ic="check"></i>Confirmed</span></div>
+        </div>
+        <div class="card-foot"><div class="fs12 c-3 lh15">Verified companies show a badge on their staffing requests, which improves worker response rates.</div></div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-head"><h3>Plan</h3><span class="badge b-teal">Business</span></div>
+        <div class="card-body">
+          <div class="why"><i data-ic="checkc"></i>Expanded short-term staffing requests</div>
+          <div class="why"><i data-ic="checkc"></i>Advanced matching with explanations</div>
+          <div class="why"><i data-ic="checkc"></i>Talent pool and reports</div>
+          <div class="why"><i data-ic="checkc"></i>Branches and team permissions</div>
+          <a class="btn btn-sm btn-outline btn-block mt12" href="#">Manage plan</a>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-head"><h3>Company at a glance</h3></div>
+        <div class="card-body">
+          <dl class="dl tight">
+            <dt>Company ID</dt><dd>EMP-2026-0117</dd>
+            <dt>Joined</dt><dd>12 March 2026</dd>
+            <dt>Branches</dt><dd>3 active</dd>
+            <dt>Team members</dt><dd>5 users</dd>
+            <dt>Requests posted</dt><dd>64 total</dd>
+            <dt>Workers booked</dt><dd>212 bookings</dd>
+            <dt>Employer rating</dt><dd>4.6 &#9733; (from 148 workers)</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+</body></html>

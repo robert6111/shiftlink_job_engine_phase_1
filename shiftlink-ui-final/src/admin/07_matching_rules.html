@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Matching Rules — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .wrow{display:grid;grid-template-columns:26px 150px 1fr 96px 130px;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--line-2)}
+  .wrow:last-of-type{border-bottom:0}
+  .wrow .wi{width:26px;height:26px;border-radius:var(--r-sm);background:var(--navy-050);color:var(--navy-700);display:flex;align-items:center;justify-content:center}
+  .wrow .wi svg{width:14px;height:14px}
+  .wrow .wn{font-size:13.5px;font-weight:650}
+  .wrow .wv{display:flex;align-items:center;gap:6px}
+  .wrow .wv .input{width:64px;height:34px;text-align:center;font-weight:700;justify-content:center}
+  .wrow .wd{font-size:12px;color:var(--ink-3);line-height:1.45}
+  .totalrow{display:grid;grid-template-columns:26px 150px 1fr 96px 130px;align-items:center;gap:16px;padding:15px 0 0;border-top:2px solid var(--line);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="rules"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Matching Rules"]' data-search="Search settings" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Matching rules</h1>
+      <p class="psub">The Phase 1 matching engine is deterministic and explainable. These weights are the approved configuration and total exactly 100%.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="history"></i>Change history</a>
+      <a class="btn btn-outline is-disabled" href="#">Reset to approved</a>
+      <a class="btn btn-primary is-disabled" href="#"><i data-ic="check"></i>Save Rules</a>
+    </div>
+  </div>
+
+  <div class="alert a-warn mb20"><i data-ic="lock"></i>
+    <div><span class="at">Approved configuration — change requires authorisation</span>
+      Matching weights were signed off as part of the Phase 1 requirements. Editing is disabled for standard administrators; a change request must be approved before the values can be modified.</div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 360px">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Score weights</h3><div class="sub">Applied to every candidate scored against a staffing request</div></div>
+          <span class="badge b-ok badge-lg"><i data-ic="check"></i>Total = 100%</span>
+        </div>
+        <div class="card-body">
+
+          <div class="wrow">
+            <span class="wi"><i data-ic="spark"></i></span>
+            <div><div class="wn">Skills</div><div class="wd">Required skills matched</div></div>
+            <span class="meter" style="height:8px"><i style="width:100%"></i></span>
+            <span class="wv"><div class="input">30</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="wd">30 points of 100</span>
+          </div>
+
+          <div class="wrow">
+            <span class="wi"><i data-ic="briefcase"></i></span>
+            <div><div class="wn">Experience</div><div class="wd">Relevant role experience</div></div>
+            <span class="meter" style="height:8px"><i style="width:60%"></i></span>
+            <span class="wv"><div class="input">18</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="wd">18 points of 100</span>
+          </div>
+
+          <div class="wrow">
+            <span class="wi"><i data-ic="cal"></i></span>
+            <div><div class="wn">Availability</div><div class="wd">Open for the requested date and time</div></div>
+            <span class="meter" style="height:8px"><i style="width:60%"></i></span>
+            <span class="wv"><div class="input">18</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="wd">18 points of 100</span>
+          </div>
+
+          <div class="wrow">
+            <span class="wi"><i data-ic="pin"></i></span>
+            <div><div class="wn">Location</div><div class="wd">Distance from the work location</div></div>
+            <span class="meter" style="height:8px"><i style="width:46.7%"></i></span>
+            <span class="wv"><div class="input">14</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="wd">14 points of 100</span>
+          </div>
+
+          <div class="wrow">
+            <span class="wi"><i data-ic="shieldcheck"></i></span>
+            <div><div class="wn">Documents</div><div class="wd">Required documents verified</div></div>
+            <span class="meter" style="height:8px"><i style="width:33.3%"></i></span>
+            <span class="wv"><div class="input">10</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="wd">10 points of 100</span>
+          </div>
+
+          <div class="wrow">
+            <span class="wi"><i data-ic="star"></i></span>
+            <div><div class="wn">Rating</div><div class="wd">Worker rating from completed shifts</div></div>
+            <span class="meter" style="height:8px"><i style="width:33.3%"></i></span>
+            <span class="wv"><div class="input">10</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="wd">10 points of 100</span>
+          </div>
+
+          <div class="totalrow">
+            <span></span>
+            <div class="fs14 fw75">Total</div>
+            <span></span>
+            <span class="wv"><div class="input" style="border-color:var(--teal-500);background:var(--teal-050);color:var(--teal-700)">100</div><span class="fs13 fw6 c-3">%</span></span>
+            <span class="fs12-5 fw65 c-ok">Valid configuration</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Worked example</h3><span class="fs12-5 c-3">Neema M. against SR-2026-0392</span></div>
+        <div class="card-body">
+          <div class="cols c-1-1" style="gap:32px">
+            <div class="match-break">
+              <div class="mb-row"><span class="ml">Skills</span><span class="meter"><i style="width:100%"></i></span><span class="mv">30 / 30</span></div>
+              <div class="mb-row"><span class="ml">Experience</span><span class="meter"><i style="width:83%"></i></span><span class="mv">15 / 18</span></div>
+              <div class="mb-row"><span class="ml">Availability</span><span class="meter"><i style="width:100%"></i></span><span class="mv">18 / 18</span></div>
+              <div class="mb-row"><span class="ml">Location</span><span class="meter"><i style="width:86%"></i></span><span class="mv">12 / 14</span></div>
+              <div class="mb-row"><span class="ml">Documents</span><span class="meter"><i style="width:100%"></i></span><span class="mv">10 / 10</span></div>
+              <div class="mb-row"><span class="ml">Rating</span><span class="meter"><i style="width:70%"></i></span><span class="mv">7 / 10</span></div>
+              <div class="mb-total"><span>Total</span><span></span><span class="mv">92 / 100</span></div>
+            </div>
+            <div>
+              <div class="fs12-5 fw65 mb8">How the score is explained to users</div>
+              <div class="why"><i data-ic="checkc"></i>All 4 required skills matched</div>
+              <div class="why"><i data-ic="checkc"></i>Available for the requested time</div>
+              <div class="why"><i data-ic="checkc"></i>Relevant work experience (10 months)</div>
+              <div class="why"><i data-ic="checkc"></i>Near the work location (2.4 km)</div>
+              <div class="why"><i data-ic="checkc"></i>Required documents verified</div>
+              <div class="why"><i data-ic="checkc"></i>Strong worker rating (4.9)</div>
+              <p class="hint mt10">The same breakdown is shown to the employer as “Why 92%?” and to the worker as “Why this match?”.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Matching behaviour</h3></div>
+        <div class="card-body">
+          <div class="f ac jb mb12"><span class="fs13 c-2">Engine type</span><span class="badge b-neutral">Rules-based</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">Machine learning</span><span class="badge b-neutral">Not used in Phase 1</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">Minimum score to match</span><span class="fs13 fw65">55%</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">Maximum candidates returned</span><span class="fs13 fw65">50 per request</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">Unverified workers included</span><span class="badge b-warn">Flagged, not excluded</span></div>
+          <div class="f ac jb"><span class="fs13 c-2">Scores stored per calculation</span><span class="badge b-ok">Yes</span></div>
+        </div>
+        <div class="card-foot"><div class="fs12 c-3 lh15">Every calculation stores the worker, staffing request, total score, factor scores and timestamp so results can be re-checked later.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Where scores appear</h3></div>
+        <div class="card-body">
+          <div class="why"><i data-ic="checkc"></i>Worker app — recommended shifts and shift details</div>
+          <div class="why"><i data-ic="checkc"></i>Employer portal — candidate matches and profiles</div>
+          <div class="why"><i data-ic="checkc"></i>Admin portal — matching history</div>
+          <div class="why" style="color:var(--err-fg)"><span style="color:var(--err-fg);display:flex"><i data-ic="ban" data-w="14"></i></span>Never on the public website or to anonymous visitors</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Configuration history</h3></div>
+        <div class="card-body">
+          <ul class="tl">
+            <li><div class="tt">Weights approved for Phase 1</div><div class="tm">1 Mar 2026 &middot; Project sign-off</div></li>
+            <li class="mut"><div class="tt">Minimum match score set to 55%</div><div class="tm">1 Mar 2026 &middot; Joseph Mtei</div></li>
+            <li class="mut"><div class="tt">Matching engine enabled</div><div class="tm">28 Feb 2026 &middot; System</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

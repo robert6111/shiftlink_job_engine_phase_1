@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Rate Worker — ShiftLink TZ Employer Portal</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .bigstars{display:flex;gap:10px}
+  .bigstars svg{width:36px;height:36px;fill:var(--gold-500);stroke:none}
+  .bigstars svg.off{fill:#DDE3EB}
+  .crit{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+  .crit:last-child{border-bottom:0}
+  .crit .cl{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .crit .cd{font-size:12px;color:var(--ink-3);margin-top:2px}
+  .ministars{display:flex;gap:4px}
+  .ministars svg{width:20px;height:20px;fill:var(--gold-500);stroke:none}
+  .ministars svg.off{fill:#DDE3EB}
+  .pend{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line-2)}
+  .pend:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="ratings"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Ratings","Rate worker"]' data-search="Search ratings"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Rate worker</h1>
+      <p class="psub">Rating is linked to a completed booking with approved attendance. Your rating contributes to this worker's future match score.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#">Skip for now</a>
+      <a class="btn btn-primary" href="#"><i data-ic="check"></i>Submit Rating</a>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 360px">
+
+    <div class="card">
+      <div class="card-head">
+        <div class="f ac g14">
+          <span class="av av-lg av-2">NM</span>
+          <div>
+            <div class="f ac g8"><span class="fs16 fw65">Neema M.</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span></div>
+            <div class="fs12-5 c-3 mt2">Warehouse Assistant &middot; BK-2026-1142 &middot; Tue 9 June 2026</div>
+          </div>
+        </div>
+        <span class="badge b-ok badge-lg"><i data-ic="check"></i>Attendance approved</span>
+      </div>
+
+      <div class="card-body">
+        <div class="t-c" style="padding:8px 0 20px;border-bottom:1px solid var(--line-2)">
+          <div class="fs13-5 fw65 mb12">Overall rating for this shift</div>
+          <div class="bigstars jc" style="justify-content:center" id="big"></div>
+          <div class="fs14 fw7 c-gold mt12">Very good</div>
+          <div class="fs12-5 c-3 mt4">Tap a star to change the overall rating</div>
+        </div>
+
+        <div class="mt16">
+          <div class="fs13-5 fw65 mb6">Rate the specific areas</div>
+          <div class="crit">
+            <div><div class="cl">Punctuality</div><div class="cd">Arrived and started on time</div></div>
+            <div class="ministars" id="c1"></div>
+            <span class="fs13 fw7 c-1">5.0</span>
+          </div>
+          <div class="crit">
+            <div><div class="cl">Quality of work</div><div class="cd">Completed the tasks to the required standard</div></div>
+            <div class="ministars" id="c2"></div>
+            <span class="fs13 fw7 c-1">4.0</span>
+          </div>
+          <div class="crit">
+            <div><div class="cl">Professionalism</div><div class="cd">Conduct with the team and any customers</div></div>
+            <div class="ministars" id="c3"></div>
+            <span class="fs13 fw7 c-1">5.0</span>
+          </div>
+          <div class="crit">
+            <div><div class="cl">Communication</div><div class="cd">Followed instructions and kept the supervisor informed</div></div>
+            <div class="ministars" id="c4"></div>
+            <span class="fs13 fw7 c-1">4.0</span>
+          </div>
+        </div>
+
+        <div class="field mt20">
+          <span class="label">Written feedback <span class="c-3 fw5">(shown on the worker's profile)</span></span>
+          <div class="textarea" style="min-height:86px">Neema worked the full shift without needing supervision and helped train two new team members on the scanner. Reliable and easy to work with — we will book her again.</div>
+          <span class="hint">Keep feedback factual and about the work. Personal remarks are not permitted.</span>
+        </div>
+
+        <div class="mt20">
+          <div class="check mb10"><span class="box on"><i data-ic="check"></i></span>Add Neema M. to our talent pool for future shifts</div>
+          <div class="check"><span class="box"></span>Do not match this worker to our future staffing requests</div>
+        </div>
+      </div>
+
+      <div class="card-foot f ac jb">
+        <div class="f ac g8 fs12-5 c-3"><i data-ic="info" data-w="14"></i>Your rating becomes visible to the worker once submitted, and cannot be edited after 7 days.</div>
+        <a class="btn btn-primary" href="#"><i data-ic="check"></i>Submit Rating</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><h3>Booking being rated</h3></div>
+        <div class="card-body">
+          <dl class="dl tight">
+            <dt>Booking</dt><dd>BK-2026-1142</dd>
+            <dt>Staffing request</dt><dd>SR-2026-0392</dd>
+            <dt>Role</dt><dd>Warehouse Assistant</dd>
+            <dt>Branch</dt><dd>Ubungo DC</dd>
+            <dt>Date</dt><dd>Tue 9 June 2026</dd>
+            <dt>Scheduled</dt><dd>08:00 – 17:00</dd>
+            <dt>Check-in</dt><dd>07:56</dd>
+            <dt>Check-out</dt><dd>17:08</dd>
+            <dt>Approved hours</dt><dd>8h 12m</dd>
+            <dt>Pay basis</dt><dd>TZS 10,000 / hour</dd>
+            <dt>Approved amount</dt><dd class="tzs">TZS 82,000</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-head"><h3>Still to rate</h3><span class="badge b-gold">6 workers</span></div>
+        <div>
+          <div class="pend">
+            <span class="av av-sm av-1">JK</span>
+            <div class="fl1"><div class="fs13 fw6">Juma K.</div><div class="fs11-5 c-3" style="font-size:11.5px">Warehouse Assistant &middot; 9 Jun</div></div>
+            <a class="btn btn-sm btn-outline" href="#">Rate</a>
+          </div>
+          <div class="pend">
+            <span class="av av-sm av-5">JS</span>
+            <div class="fl1"><div class="fs13 fw6">Juma Said</div><div class="fs11-5 c-3" style="font-size:11.5px">Loader &middot; 9 Jun</div></div>
+            <a class="btn btn-sm btn-outline" href="#">Rate</a>
+          </div>
+          <div class="pend">
+            <span class="av av-sm av-6">AM</span>
+            <div class="fl1"><div class="fs13 fw6">Asha Mohamed</div><div class="fs11-5 c-3" style="font-size:11.5px">Stock Counter &middot; 5 Jun</div></div>
+            <a class="btn btn-sm btn-outline" href="#">Rate</a>
+          </div>
+          <div class="pend">
+            <span class="av av-sm av-4">YM</span>
+            <div class="fl1"><div class="fs13 fw6">Yusuf Mwinyi</div><div class="fs11-5 c-3" style="font-size:11.5px">Delivery Rider &middot; 5 Jun</div></div>
+            <a class="btn btn-sm btn-outline" href="#">Rate</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert a-neutral mt16"><i data-ic="scale"></i>
+        <div class="fs12-5 lh15">Ratings are mutual. Neema can also rate ZanFast Logistics Ltd for this booking, which contributes to your employer rating.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  function starRow(n,total){
+    var s='';
+    for(var i=1;i<=5;i++){s+='<svg viewBox="0 0 24 24" class="'+(i<=n?'':'off')+'"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1Z"/></svg>';}
+    return s;
+  }
+  document.getElementById('big').innerHTML = starRow(4);
+  document.getElementById('c1').innerHTML = starRow(5);
+  document.getElementById('c2').innerHTML = starRow(4);
+  document.getElementById('c3').innerHTML = starRow(5);
+  document.getElementById('c4').innerHTML = starRow(4);
+});
+</script>
+</body></html>

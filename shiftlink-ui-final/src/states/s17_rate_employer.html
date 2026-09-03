@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Rate Employer — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:12px;filter:blur(1.5px);opacity:.6}
+  .scroll > *{flex:none}
+  .bigstars{display:flex;gap:12px;justify-content:center}
+  .bigstars svg{width:38px;height:38px;fill:var(--gold-500);stroke:none}
+  .bigstars svg.off{fill:#DDE3EB}
+  .crit{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .crit:last-child{border-bottom:0}
+  .crit .cl2{flex:1;font-size:13px;font-weight:600;color:var(--ink)}
+  .ministars{display:flex;gap:5px}
+  .ministars svg{width:19px;height:19px;fill:var(--gold-500);stroke:none}
+  .ministars svg.off{fill:#DDE3EB}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Ratings &amp; feedback</h1>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <div class="wcard" style="height:150px"></div>
+    <div class="wcard" style="height:120px"></div>
+    <div class="wcard" style="height:180px"></div>
+  </div>
+
+  <div class="w-overlay"></div>
+
+  <div class="w-sheet">
+    <div class="grab"></div>
+
+    <div class="f ac g12 mb16">
+      <span class="av av-lg av-sq av-3">BE</span>
+      <div class="fl1">
+        <div class="fs15 fw65">Rate Bright Events TZ</div>
+        <div class="fs12 c-3 mt2">Event Crew &middot; Completed Sat 6 June 2026</div>
+      </div>
+      <span class="btn-icon" style="border-radius:50%"><i data-ic="x"></i></span>
+    </div>
+
+    <div class="t-c mb16" style="padding:6px 0 14px;border-bottom:1px solid var(--line-2)">
+      <div class="fs12-5 c-2 mb12">How was your experience working this shift?</div>
+      <div class="bigstars" id="big"></div>
+      <div class="fs13-5 fw7 c-gold mt10">Very good</div>
+    </div>
+
+    <div class="mb14">
+      <div class="crit"><span class="cl2">Shift matched the description</span><div class="ministars" id="c1"></div></div>
+      <div class="crit"><span class="cl2">Clear instructions on the day</span><div class="ministars" id="c2"></div></div>
+      <div class="crit"><span class="cl2">Treated fairly by the team</span><div class="ministars" id="c3"></div></div>
+      <div class="crit"><span class="cl2">Hours approved without delay</span><div class="ministars" id="c4"></div></div>
+    </div>
+
+    <div class="field mb14">
+      <span class="label">Add a comment <span class="c-3 fw5">(optional)</span></span>
+      <div class="textarea" style="min-height:64px">The supervisor briefed us well and the venue was organised. Hours were approved the next day.</div>
+    </div>
+
+    <div class="check mb14"><span class="box on"><i data-ic="check"></i></span>
+      <span class="fs12-5">I would work for this employer again</span></div>
+
+    <a class="btn btn-primary btn-block btn-lg" href="#">Submit Rating</a>
+    <p class="fs11 c-3 t-c mt10 lh15">Ratings are mutual and only possible after a completed booking. Bright Events TZ can also rate you for this shift.</p>
+  </div>
+
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  function row(n){var s='';for(var i=1;i<=5;i++){s+='<svg viewBox="0 0 24 24" class="'+(i<=n?'':'off')+'"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1Z"/></svg>';}return s;}
+  document.getElementById('big').innerHTML=row(4);
+  document.getElementById('c1').innerHTML=row(5);
+  document.getElementById('c2').innerHTML=row(5);
+  document.getElementById('c3').innerHTML=row(4);
+  document.getElementById('c4').innerHTML=row(4);
+});
+</script>
+</body></html>

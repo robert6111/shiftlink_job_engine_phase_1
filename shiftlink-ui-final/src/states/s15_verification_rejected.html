@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Verification Rejected — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:13px}
+  .scroll > *{flex:none}
+  .tip{display:flex;gap:9px;font-size:12.5px;color:var(--ink-2);padding:5px 0;line-height:1.5}
+  .tip svg{width:14px;height:14px;color:var(--ok-fg);flex:none;margin-top:2px}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Verification</h1>
+      <span class="badge b-err">Action needed</span>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard t-c" style="padding:24px 18px 20px;border-color:var(--err-bd);background:linear-gradient(180deg,#FFF9F9,#fff)">
+      <span style="width:64px;height:64px;border-radius:50%;background:var(--err-bg);color:var(--err-fg);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:5px solid #FDF0EF">
+        <i data-ic="alert" data-w="28"></i></span>
+      <h3 style="font-size:17px;letter-spacing:-.018em">We could not verify this document</h3>
+      <p class="fs13 c-2 mt8 lh16">Your NIDA card was reviewed on 6 June 2026 but could not be accepted. You can upload a replacement straight away.</p>
+    </div>
+
+    <div class="wcard" style="border-color:var(--err-bd)">
+      <div class="fs11 fw7 c-err mb6" style="letter-spacing:.06em">REASON GIVEN BY THE REVIEWER</div>
+      <div class="fs14 fw65 mb8">Document image is not readable</div>
+      <p class="fs12-5 c-2 lh16">The photograph of your NIDA card is blurred and the number cannot be read. Please upload a clear, well-lit photograph showing the whole card without any part cut off.</p>
+      <div class="f ac g6 mt12" style="padding-top:11px;border-top:1px solid var(--line-2)">
+        <span class="fs11-5 c-3" style="font-size:11.5px">Reviewed 6 Jun 2026 &middot; ShiftLink TZ verification team</span>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="fs13-5 fw65 mb8">How to take a photo we can accept</div>
+      <div class="tip"><i data-ic="checkc"></i>Place the card on a flat, dark surface in good daylight</div>
+      <div class="tip"><i data-ic="checkc"></i>Make sure all four corners of the card are inside the frame</div>
+      <div class="tip"><i data-ic="checkc"></i>Hold the phone steady so the text and number are sharp</div>
+      <div class="tip"><i data-ic="checkc"></i>Avoid flash glare across the card and any shadows</div>
+    </div>
+
+    <a class="btn btn-primary btn-block btn-lg" href="#"><i data-ic="upload"></i>Upload a new document</a>
+
+    <div class="alert a-warn"><i data-ic="lock"></i>
+      <div class="fs12-5 lh15">You cannot apply for shifts until an identity document is approved. Your profile, skills and availability are all saved and unaffected.</div>
+    </div>
+
+    <div class="wcard p0">
+      <div class="p14" style="padding-bottom:10px"><h3 style="font-size:14px">Your other documents</h3></div>
+      <div class="w-listrow" style="border-top:1px solid var(--line-2)">
+        <span class="ci" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="shieldcheck"></i></span>
+        <div class="lr-m"><div class="lr-t">Profile photo</div><div class="lr-s">Verified 7 Jun 2026</div></div>
+        <span class="badge b-ok">Verified</span>
+      </div>
+      <div class="w-listrow">
+        <span class="ci" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="clock"></i></span>
+        <div class="lr-m"><div class="lr-t">CV / Résumé</div><div class="lr-s">Uploaded 6 Jun 2026</div></div>
+        <span class="badge b-warn">Pending</span>
+      </div>
+    </div>
+
+    <div style="margin-top:auto">
+      <a class="btn btn-outline btn-block" href="#"><i data-ic="life"></i>Contact support</a>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="account"></div>
+</div>
+</body></html>

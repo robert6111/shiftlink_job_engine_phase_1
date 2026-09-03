@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Company Registration — ShiftLink TZ Employer Portal</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  body{background:#F4F6FA}
+  .rtop{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px;gap:16px}
+  .rwrap{max-width:1080px;margin:0 auto;padding:28px 32px 48px}
+  .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+  .stepbar{display:flex;align-items:center;gap:0;margin-bottom:22px}
+  .sb{display:flex;align-items:center;gap:10px;flex:1}
+  .sb .n{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink-3);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .sb.on .n{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+  .sb.done .n{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-fg)}
+  .sb .t{font-size:12.5px;font-weight:650;color:var(--ink-3)}
+  .sb.on .t{color:var(--navy-800)}
+  .sb .line{flex:1;height:1px;background:var(--line);margin:0 12px}
+  .fsec{padding:20px 22px;border-bottom:1px solid var(--line-2)}
+  .fsec:last-child{border-bottom:0}
+  .fsec h3{font-size:14.5px;font-weight:650}
+  .fsec .fs-sub{font-size:12.5px;color:var(--ink-3);margin-top:3px;margin-bottom:16px}
+  .nxt{display:flex;gap:10px;padding:10px 0;font-size:13px;color:var(--ink-2);align-items:flex-start;line-height:1.5}
+  .nxt svg{width:15px;height:15px;flex:none;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="rtop">
+  <a class="logo" href="#"><span class="mk"><i data-ic="link"></i></span><span class="tx">ShiftLink<em> TZ</em></span></a>
+  <span class="badge b-neutral">Employer Portal</span>
+  <div style="flex:1"></div>
+  <span class="fs13 c-3">Already registered?</span>
+  <a class="btn btn-sm btn-outline" href="#">Log In</a>
+</div>
+
+<div class="rwrap">
+  <div class="mb20">
+    <h1 style="font-size:24px;letter-spacing:-.026em">Register your company</h1>
+    <p class="fs14 c-2 mt6">Create your ShiftLink TZ employer account. Your company is reviewed by our team before you can publish staffing requests.</p>
+  </div>
+
+  <div class="stepbar">
+    <div class="sb on"><span class="n">1</span><span class="t">Company details</span><span class="line"></span></div>
+    <div class="sb"><span class="n">2</span><span class="t">Contact person</span><span class="line"></span></div>
+    <div class="sb"><span class="n">3</span><span class="t">Business documents</span><span class="line"></span></div>
+    <div class="sb" style="flex:none"><span class="n">4</span><span class="t">Review &amp; submit</span></div>
+  </div>
+
+  <div class="rgrid">
+
+    <div class="card">
+      <div class="fsec">
+        <h3>Company information</h3>
+        <p class="fs-sub">This is how your company appears to workers on staffing requests.</p>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Registered company name <span class="req">*</span></span><div class="input">ZanFast Logistics Ltd</div></div>
+            <div class="field"><span class="label">Trading name</span><div class="input ph">If different from registered name</div></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><span class="label">Industry <span class="req">*</span></span><div class="select">Warehousing &amp; Logistics</div></div>
+            <div class="field"><span class="label">Company size</span><div class="select">51 – 200 employees</div></div>
+            <div class="field"><span class="label">Year established</span><div class="input">2018</div></div>
+          </div>
+          <div class="field"><span class="label">Business registration number <span class="req">*</span></span><div class="input">BRN-•••• ••42</div>
+            <span class="hint">Stored securely and visible only to the ShiftLink TZ verification team.</span></div>
+          <div class="field"><span class="label">Company description</span>
+            <div class="textarea" style="min-height:76px">Third-party logistics provider operating distribution centres in Dar es Salaam and Mwanza, regularly staffing short-term warehouse and dispatch shifts.</div></div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3>Location &amp; branches</h3>
+        <p class="fs-sub">Add the primary location now. More branches can be added from the portal after approval.</p>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">City <span class="req">*</span></span><div class="select">Dar es Salaam</div></div>
+            <div class="field"><span class="label">Area / ward</span><div class="input">Ubungo</div></div>
+          </div>
+          <div class="field"><span class="label">Business address <span class="req">*</span></span><div class="input">Plot 44, Nelson Mandela Road, P.O. Box 7781</div></div>
+          <div class="check"><span class="box on"><i data-ic="check"></i></span>This is our head office (HQ branch)</div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3>Contact person</h3>
+        <p class="fs-sub">The person ShiftLink TZ will contact about verification and staffing requests.</p>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Full name <span class="req">*</span></span><div class="input">Amina Juma</div></div>
+            <div class="field"><span class="label">Job title <span class="req">*</span></span><div class="input">Operations Manager</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="label">Work email <span class="req">*</span></span><div class="input">amina.juma@zanfast.co.tz</div></div>
+            <div class="field"><span class="label">Phone number <span class="req">*</span></span>
+              <div style="display:grid;grid-template-columns:88px 1fr;gap:8px"><div class="select">+255</div><div class="input">712 345 678</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="check mb14"><span class="box on"><i data-ic="check"></i></span>
+          <span>I confirm this company will use ShiftLink TZ for flexible work only — temporary, part-time, casual, shift-based, seasonal and internship / attachment roles. Permanent vacancies will not be posted.</span></div>
+        <div class="check"><span class="box on"><i data-ic="check"></i></span>
+          <span>I accept the ShiftLink TZ <a class="c-teal fw6" href="#">Employer Terms</a> and <a class="c-teal fw6" href="#">Privacy Policy</a>.</span></div>
+      </div>
+
+      <div class="card-foot f jb ac">
+        <a class="btn btn-ghost" href="#">Save and continue later</a>
+        <div class="f g10">
+          <a class="btn btn-outline" href="#">Back</a>
+          <a class="btn btn-primary" href="#">Continue to Documents<i data-ic="arrow"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><h3>What happens next?</h3></div>
+        <div class="card-body">
+          <div class="nxt"><span style="color:var(--ok-fg);display:flex"><i data-ic="checkc"></i></span><div><b class="c-1">Verify your work email</b><br>We send a confirmation link to the contact person's address.</div></div>
+          <div class="nxt"><span style="color:var(--ink-4);display:flex"><i data-ic="file"></i></span><div><b class="c-1">Submit business documents</b><br>Business registration and a contact person identity document.</div></div>
+          <div class="nxt"><span style="color:var(--ink-4);display:flex"><i data-ic="shieldcheck"></i></span><div><b class="c-1">ShiftLink TZ review</b><br>An administrator reviews your company and approves the account.</div></div>
+          <div class="nxt"><span style="color:var(--ink-4);display:flex"><i data-ic="briefcase"></i></span><div><b class="c-1">Post your first staffing request</b><br>Once approved, you can publish requests and receive matches.</div></div>
+        </div>
+        <div class="card-foot">
+          <div class="f ac g8 fs12-5 c-3"><i data-ic="clock" data-w="14"></i>Company review usually completes within 2 working days.</div>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-body">
+          <div class="f ac g10 mb10">
+            <span style="width:34px;height:34px;border-radius:var(--r-sm);background:var(--navy-050);color:var(--navy-700);display:flex;align-items:center;justify-content:center;flex:none"><i data-ic="life" data-w="16"></i></span>
+            <div><div class="fs13-5 fw65">Need help registering?</div><div class="fs12 c-3">Our team can set the account up with you.</div></div>
+          </div>
+          <a class="btn btn-sm btn-outline btn-block" href="#">Contact Support</a>
+        </div>
+      </div>
+
+      <div class="alert a-neutral mt16"><i data-ic="lock"></i>
+        <div class="fs12-5 lh15">Business registration numbers and identity documents are stored privately and are never shown to workers.</div></div>
+    </div>
+
+  </div>
+</div>
+</body></html>

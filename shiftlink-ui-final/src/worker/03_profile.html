@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Profile Setup — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .w-topbar{background:#fff}
+  .scroll{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:14px}
+  .phonefield{display:grid;grid-template-columns:82px 1fr;gap:8px}
+  .avup{display:flex;align-items:center;gap:14px}
+  .avup .ph2{width:62px;height:62px;border-radius:50%;background:var(--navy-050);color:var(--navy-600);display:flex;align-items:center;justify-content:center;flex:none;border:1.5px dashed var(--line)}
+  .avup .ph2 svg{width:24px;height:24px}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar" style="border-bottom:0">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Profile setup</h1>
+      <span class="fs12-5 fw6 c-3">Step 1 of 4</span>
+    </div>
+    <div style="padding:0 16px 12px"><div class="progress-steps"><i class="on"></i><i></i><i></i><i></i></div></div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard">
+      <div class="avup">
+        <span class="ph2"><i data-ic="user"></i></span>
+        <div class="fl1">
+          <div class="fs13-5 fw65">Profile photo</div>
+          <p class="fs12 c-3 mt2 lh15">A clear photo helps employers recognise you on the day of the shift.</p>
+          <a class="btn btn-sm btn-outline mt8" href="#"><i data-ic="upload"></i>Upload photo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="fs11 fw7 c-3 mb12" style="letter-spacing:.06em">PERSONAL DETAILS</div>
+      <div class="fc g14">
+        <div class="field"><span class="label">Full name <span class="req">*</span></span><div class="input">Juma Mwakalinga</div></div>
+        <div class="field">
+          <span class="label">Phone number <span class="req">*</span></span>
+          <div class="phonefield"><div class="select">+255</div><div class="input">712 345 678</div></div>
+          <span class="hint">Verified <i data-ic="checkc" data-w="12" style="display:inline-block;vertical-align:-2px;color:var(--ok-fg)"></i></span>
+        </div>
+        <div class="field"><span class="label">Email address</span><div class="input ph">Optional</div></div>
+        <div class="field"><span class="label">Date of birth <span class="req">*</span></span><div class="input">14 March 1999</div></div>
+        <div class="field"><span class="label">Gender</span><div class="select ph">Prefer not to say</div></div>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="fs11 fw7 c-3 mb12" style="letter-spacing:.06em">LOCATION &amp; TRAVEL</div>
+      <div class="fc g14">
+        <div class="field"><span class="label">City <span class="req">*</span></span><div class="select">Dar es Salaam</div></div>
+        <div class="field"><span class="label">Area / ward</span><div class="input">Mikocheni</div></div>
+        <div class="field">
+          <span class="label">How far can you travel for a shift?</span>
+          <div class="select">Up to 10 km</div>
+          <span class="hint">Used to match you with work near you. You can change this any time.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="padding:12px 16px 16px;background:#fff;border-top:1px solid var(--line);flex:none">
+    <a class="btn btn-primary btn-block btn-lg" href="#">Save &amp; Continue</a>
+  </div>
+
+</div>
+</body></html>

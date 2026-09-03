@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Matching History — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="history"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Matching History"]' data-search="Search calculations" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Matching history</h1>
+      <p class="psub">Stored matching calculations for troubleshooting. Every run records the worker, staffing request, factor scores and timestamp.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export</a>
+      <a class="btn btn-outline" href="#"><i data-ic="sliders"></i>Matching rules</a>
+    </div>
+  </div>
+
+  <div class="card mb16">
+    <div class="card-head">
+      <div><h3>Matching runs</h3><div class="sub">One run is created each time a staffing request is scored</div></div>
+      <div class="f g8">
+        <div class="select" style="width:150px;height:32px;font-size:12.5px">Last 7 days</div>
+        <div class="select" style="width:160px;height:32px;font-size:12.5px">All employers</div>
+      </div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Staffing request</th><th>Employer</th><th class="num">Candidates scored</th><th class="num">Above threshold</th><th class="num">Top score</th><th>Run at</th><th>Triggered by</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="strong">Warehouse Assistant &middot; SR-0392</td><td>Zan Fast Logistics</td>
+          <td class="num">148</td><td class="num">24</td><td class="num"><span class="score">92<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun 2026, 10:25</td><td>Request published</td>
+          <td class="t-r"><a class="row-link" href="#">View run</a></td>
+        </tr>
+        <tr>
+          <td class="strong">Event Crew &middot; SR-0401</td><td>Maenga Events</td>
+          <td class="num">96</td><td class="num">38</td><td class="num"><span class="score">88<span class="p">%</span></span></td>
+          <td class="tzs">9 Jun 2026, 16:44</td><td>Request published</td>
+          <td class="t-r"><a class="row-link" href="#">View run</a></td>
+        </tr>
+        <tr>
+          <td class="strong">Venue Cleaning Crew &middot; SR-0405</td><td>Bora Cleaning Co.</td>
+          <td class="num">72</td><td class="num">26</td><td class="num"><span class="score">84<span class="p">%</span></span></td>
+          <td class="tzs">9 Jun 2026, 11:02</td><td>Request published</td>
+          <td class="t-r"><a class="row-link" href="#">View run</a></td>
+        </tr>
+        <tr>
+          <td class="strong">Retail Promoter &middot; SR-0399</td><td>Zan Fast Logistics</td>
+          <td class="num">110</td><td class="num">19</td><td class="num"><span class="score">81<span class="p">%</span></span></td>
+          <td class="tzs">8 Jun 2026, 14:18</td><td>Availability updated</td>
+          <td class="t-r"><a class="row-link" href="#">View run</a></td>
+        </tr>
+        <tr>
+          <td class="strong">Housekeeping Staff &middot; SR-0396</td><td>Kilimanjaro Hotel</td>
+          <td class="num">64</td><td class="num">21</td><td class="num"><span class="score">86<span class="p">%</span></span></td>
+          <td class="tzs">8 Jun 2026, 09:37</td><td>Request published</td>
+          <td class="t-r"><a class="row-link" href="#">View run</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h3>Calculation detail &mdash; Warehouse Assistant &middot; SR-0392</h3><div class="sub">Run 10 June 2026, 10:25 &middot; 148 candidates scored &middot; threshold 55%</div></div>
+      <a class="btn btn-sm btn-outline" href="#"><i data-ic="download"></i>Export run</a>
+    </div>
+    <table class="table">
+      <thead>
+        <tr><th>Worker</th><th class="num">Skills<br><span class="c-4">/30</span></th><th class="num">Experience<br><span class="c-4">/18</span></th>
+          <th class="num">Availability<br><span class="c-4">/18</span></th><th class="num">Location<br><span class="c-4">/14</span></th>
+          <th class="num">Documents<br><span class="c-4">/10</span></th><th class="num">Rating<br><span class="c-4">/10</span></th>
+          <th class="num">Total</th><th>Calculated</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="who"><span class="av av-xs av-2">NM</span><span class="nm" style="font-size:13px">Neema M. <span class="c-3 fw5">WRK-3102</span></span></div></td>
+          <td class="num">30</td><td class="num">15</td><td class="num">18</td><td class="num">12</td><td class="num">10</td><td class="num">7</td>
+          <td class="num"><span class="score">92<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun, 10:25</td>
+          <td class="t-r"><a class="row-link" href="#">Explanation</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-xs av-1">JK</span><span class="nm" style="font-size:13px">Juma K. <span class="c-3 fw5">WRK-2884</span></span></div></td>
+          <td class="num">24</td><td class="num">18</td><td class="num">18</td><td class="num">10</td><td class="num">10</td><td class="num">7</td>
+          <td class="num"><span class="score">87<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun, 10:25</td>
+          <td class="t-r"><a class="row-link" href="#">Explanation</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-xs av-6">GJ</span><span class="nm" style="font-size:13px">Grace J. <span class="c-3 fw5">WRK-3341</span></span></div></td>
+          <td class="num">24</td><td class="num">15</td><td class="num">13</td><td class="num">11</td><td class="num">10</td><td class="num">8</td>
+          <td class="num"><span class="score">81<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun, 10:25</td>
+          <td class="t-r"><a class="row-link" href="#">Explanation</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-xs av-3">HS</span><span class="nm" style="font-size:13px">Harun S. <span class="c-3 fw5">WRK-3980</span></span></div></td>
+          <td class="num">21</td><td class="num">12</td><td class="num">18</td><td class="num">9</td><td class="num">10</td><td class="num">8</td>
+          <td class="num"><span class="score">78<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun, 10:25</td>
+          <td class="t-r"><a class="row-link" href="#">Explanation</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-xs av-4">AM</span><span class="nm" style="font-size:13px">Asha M. <span class="c-3 fw5">WRK-3110</span></span></div></td>
+          <td class="num">21</td><td class="num">14</td><td class="num">12</td><td class="num">10</td><td class="num">10</td><td class="num">9</td>
+          <td class="num"><span class="score">76<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun, 10:25</td>
+          <td class="t-r"><a class="row-link" href="#">Explanation</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-xs av-5">SO</span><span class="nm" style="font-size:13px">Salim O. <span class="c-3 fw5">WRK-4021</span></span></div></td>
+          <td class="num">15</td><td class="num">9</td><td class="num">18</td><td class="num">4</td><td class="num">10</td><td class="num">5</td>
+          <td class="num"><span class="score" style="color:var(--ink-3)">61<span class="p">%</span></span></td>
+          <td class="tzs">10 Jun, 10:25</td>
+          <td class="t-r"><a class="row-link" href="#">Explanation</a></td>
+        </tr>
+        <tr style="background:#FAFBFD">
+          <td><div class="who"><span class="av av-xs" style="background:#B9C4D2">KM</span><span class="nm c-3" style="font-size:13px">Kelvin M. <span class="c-4 fw5">WRK-3776</span></span></div></td>
+          <td class="num c-3">12</td><td class="num c-3">9</td><td class="num c-3">6</td><td class="num c-3">7</td><td class="num c-3">10</td><td class="num c-3">6</td>
+          <td class="num"><span class="score" style="color:var(--ink-4)">50<span class="p">%</span></span></td>
+          <td class="tzs c-3">10 Jun, 10:25</td>
+          <td class="t-r"><span class="badge b-neutral">Below threshold</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 7 of 148 scored candidates &middot; 24 above the 55% threshold</span>
+      <a class="fs12-5 fw6 c-teal" href="#">View all scored candidates</a>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

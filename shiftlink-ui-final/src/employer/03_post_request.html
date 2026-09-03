@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Post Staffing Request — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .fsec{padding:20px 22px;border-bottom:1px solid var(--line-2)}
+  .fsec:last-child{border-bottom:0}
+  .fsec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .fsec-h .n{width:24px;height:24px;border-radius:6px;background:var(--navy-050);color:var(--navy-700);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .fsec-h h3{font-size:14.5px;font-weight:650}
+  .fsec-h .s{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+  .wtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .wt{border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:10px;background:#fff}
+  .wt.on{border-color:var(--teal-500);background:var(--teal-050)}
+  .wt .wl{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .wt.on .wl{color:var(--teal-700)}
+  .wt.dis{background:#F7F8FA;border-style:dashed;opacity:.75}
+  .paybox{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;border:1px solid var(--teal-100);border-radius:var(--r);background:var(--teal-050)}
+  .prev{position:sticky;top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="requests"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Staffing Requests","New request"]' data-search="Search requests or workers"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Post a staffing request</h1>
+      <p class="psub">Tell ShiftLink TZ exactly what you need. Matched, verified workers are ranked as soon as the request is published.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#">Save as draft</a>
+      <a class="btn btn-primary" href="#"><i data-ic="send"></i>Publish Request</a>
+    </div>
+  </div>
+
+  <div class="cols c-3-2" style="grid-template-columns:1fr 360px">
+
+    <div class="card">
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">1</span><h3>Role &amp; work type</h3><span class="s">All fields marked * are required</span></div>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Role / job title <span class="req">*</span></span><div class="input">Warehouse Assistant</div></div>
+            <div class="field"><span class="label">Category <span class="req">*</span></span><div class="select">Warehousing &amp; Logistics</div></div>
+          </div>
+          <div class="field">
+            <span class="label">Work type <span class="req">*</span></span>
+            <div class="wtgrid mt4">
+              <div class="wt"><span class="radio"></span><span class="wl">Temporary</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Part-time</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Casual / Daily</span></div>
+              <div class="wt on"><span class="radio on"></span><span class="wl">Shift-based</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Seasonal</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Internship / Attachment</span></div>
+            </div>
+            <div class="alert a-neutral mt10"><i data-ic="ban"></i>
+              <div class="fs12-5">Permanent roles cannot be posted on ShiftLink TZ. Requests that describe permanent employment are rejected during moderation.</div></div>
+          </div>
+          <div class="field">
+            <span class="label">Description <span class="req">*</span></span>
+            <div class="textarea" style="min-height:86px">Warehouse assistants needed to support inbound container offloading, pallet scanning and put-away at our Ubungo distribution centre. Working as part of a supervised team on the warehouse floor.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">2</span><h3>When &amp; where</h3></div>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Location <span class="req">*</span></span><div class="select">Dar es Salaam</div></div>
+            <div class="field"><span class="label">Branch <span class="req">*</span></span><div class="select">Ubungo Distribution Centre</div></div>
+          </div>
+          <div class="grid-4">
+            <div class="field"><span class="label">Date <span class="req">*</span></span><div class="input">11 Jun 2026</div></div>
+            <div class="field"><span class="label">Start time <span class="req">*</span></span><div class="input">08:00</div></div>
+            <div class="field"><span class="label">End time <span class="req">*</span></span><div class="input">17:00</div></div>
+            <div class="field"><span class="label">Headcount <span class="req">*</span></span><div class="input">15</div></div>
+          </div>
+          <div class="check"><span class="box on"><i data-ic="check"></i></span>Repeat this shift on the following days &mdash; Thu, Fri, Sat</div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">3</span><h3>Pay</h3></div>
+        <div class="paybox">
+          <div class="field"><span class="label">Pay amount <span class="req">*</span></span>
+            <div style="display:grid;grid-template-columns:74px 1fr;gap:8px"><div class="select">TZS</div><div class="input">10,000</div></div></div>
+          <div class="field"><span class="label">Pay basis <span class="req">*</span></span>
+            <div class="select">Per hour</div>
+            <span class="hint">Per hour &middot; Per shift &middot; Per day</span></div>
+          <div style="grid-column:1/-1;padding-top:12px;border-top:1px solid var(--teal-100)" class="f ac jb">
+            <span class="fs12-5 c-2">Workers will see this rate as</span>
+            <span class="fs16 fw75 tzs c-navy">TZS 10,000 <span class="fs13 fw5 c-3">/ hour</span></span>
+          </div>
+          <div style="grid-column:1/-1" class="f ac jb fs12-5 c-2">
+            <span>Indicative cost for a 9-hour shift &times; 15 workers</span>
+            <span class="fw65 c-1 tzs">TZS 1,350,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">4</span><h3>Requirements</h3></div>
+        <div class="fc g16">
+          <div class="field">
+            <span class="label">Required skills</span>
+            <div class="f wrapf g7 mt4" style="gap:7px">
+              <span class="chip sel">Manual handling<i data-ic="x"></i></span>
+              <span class="chip sel">Pallet scanning<i data-ic="x"></i></span>
+              <span class="chip sel">Stock handling<i data-ic="x"></i></span>
+              <span class="chip sel">Teamwork<i data-ic="x"></i></span>
+              <span class="chip"><i data-ic="plus"></i>Add skill</span>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="label">Minimum experience</span><div class="select">6 months in a similar role</div></div>
+            <div class="field"><span class="label">Minimum worker rating</span><div class="select">4.0 and above</div></div>
+          </div>
+          <div class="field">
+            <span class="label">Required documents</span>
+            <div class="f wrapf g14 mt4">
+              <span class="check"><span class="box on"><i data-ic="check"></i></span>Verified identity document</span>
+              <span class="check"><span class="box"></span>Certificate of training</span>
+              <span class="check"><span class="box"></span>Driving licence</span>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Instructions for confirmed workers</span>
+            <div class="textarea" style="min-height:66px">Report to the security gate on Nelson Mandela Road 15 minutes before the shift. Closed shoes and long trousers required. Ask for the shift supervisor, Baraka.</div>
+            <span class="hint">Shared only with workers you confirm for this shift.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="prev">
+      <div class="card">
+        <div class="card-head"><h3>Request preview</h3><span class="badge b-neutral">Draft</span></div>
+        <div class="card-body">
+          <div class="f ac g8 mb8"><span class="badge b-teal">Shift-based</span><span class="badge b-neutral">Warehousing &amp; Logistics</span></div>
+          <div class="fs16 fw7" style="letter-spacing:-.018em">Warehouse Assistant</div>
+          <div class="fs12-5 c-2 mt3">ZanFast Logistics Ltd &middot; Ubungo DC, Dar es Salaam</div>
+          <div class="f wrapf g6 mt12">
+            <span class="mini-tag"><i data-ic="cal"></i>Thu 11 Jun 2026</span>
+            <span class="mini-tag"><i data-ic="clock"></i>08:00–17:00</span>
+            <span class="mini-tag"><i data-ic="users"></i>15 workers</span>
+          </div>
+          <div class="f ac jb mt14" style="padding-top:13px;border-top:1px solid var(--line-2)">
+            <span class="fs12-5 c-3">Rate shown to workers</span>
+            <span class="fs15 fw75 tzs">TZS 10,000 <span class="fs12 fw5 c-3">/ hour</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-head"><h3>Before you publish</h3></div>
+        <div class="card-body">
+          <div class="why"><i data-ic="checkc"></i>Role, category and work type selected</div>
+          <div class="why"><i data-ic="checkc"></i>Date, shift time and headcount set</div>
+          <div class="why"><i data-ic="checkc"></i>Pay amount and pay basis provided</div>
+          <div class="why"><i data-ic="checkc"></i>Branch selected for this request</div>
+          <div class="why" style="color:var(--ink-3)"><span style="color:var(--ink-4);display:flex"><i data-ic="clock" data-w="14"></i></span>Instructions can still be edited after publishing</div>
+        </div>
+        <div class="card-foot">
+          <div class="fs12-5 c-3 lh15">Published requests are checked by ShiftLink TZ moderation before appearing in public search.</div>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-body">
+          <div class="f ac g10 mb10">
+            <span style="width:34px;height:34px;border-radius:var(--r-sm);background:var(--teal-050);color:var(--teal-700);display:flex;align-items:center;justify-content:center;flex:none"><i data-ic="users" data-w="16"></i></span>
+            <div><div class="fs13-5 fw65">32 workers available</div><div class="fs12 c-3">Match this role, area and shift time</div></div>
+          </div>
+          <div class="fs12 c-3 lh15">Estimate based on verified workers whose availability covers Thu 11 Jun, 08:00–17:00 within 10 km of Ubungo.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+</body></html>

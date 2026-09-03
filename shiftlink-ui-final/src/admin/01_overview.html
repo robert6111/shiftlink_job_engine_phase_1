@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Platform Overview — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .status-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+  .status-row:last-child{border-bottom:0}
+  .status-row .sn{flex:1;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="overview"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Platform Overview"]' data-search="Search users, companies, cases" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Platform overview</h1>
+      <p class="psub">Wednesday 10 June 2026, 10:25 EAT &middot; Operational items requiring administrator attention.</p>
+    </div>
+    <div class="page-act">
+      <div class="select" style="width:150px">Today</div>
+      <a class="btn btn-outline" href="#"><i data-ic="refresh"></i>Refresh</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat attn">
+      <div class="sl"><i data-ic="shieldcheck"></i>Pending worker verifications</div>
+      <div class="sv">82</div>
+      <div class="sm">14 waiting over 48 hours</div>
+    </div>
+    <div class="stat attn">
+      <div class="sl"><i data-ic="building"></i>Pending employer approvals</div>
+      <div class="sv">14</div>
+      <div class="sm">3 waiting over 48 hours</div>
+    </div>
+    <div class="stat attn">
+      <div class="sl"><i data-ic="flag"></i>Requests awaiting moderation</div>
+      <div class="sv">23</div>
+      <div class="sm">2 flagged by automated checks</div>
+    </div>
+    <div class="stat urgent">
+      <div class="sl"><i data-ic="scale"></i>Open complaints &amp; disputes</div>
+      <div class="sv">9</div>
+      <div class="sm">2 high priority</div>
+    </div>
+  </div>
+
+  <div class="cols c-2-1">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Priority queues</h3><div class="sub">Work waiting for an administrator</div></div>
+          <span class="fs12-5 c-3">Updated 10:25</span>
+        </div>
+        <div style="padding:14px 18px">
+          <div class="queue">
+            <span class="qi" style="background:var(--teal-050);color:var(--teal-700)"><i data-ic="shieldcheck"></i></span>
+            <div class="fl1"><div class="qt">Worker verification queue</div><div class="qs">Identity documents, CVs and certificates awaiting review</div></div>
+            <div class="qn"><b>82</b><span>pending</span></div>
+            <a class="btn btn-sm btn-primary" style="margin-left:14px" href="#">Open queue</a>
+          </div>
+          <div class="queue">
+            <span class="qi" style="background:var(--navy-050);color:var(--navy-700)"><i data-ic="building"></i></span>
+            <div class="fl1"><div class="qt">Employer approval queue</div><div class="qs">Company and branch registrations awaiting approval</div></div>
+            <div class="qn"><b>14</b><span>pending</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Open queue</a>
+          </div>
+          <div class="queue">
+            <span class="qi" style="background:var(--gold-050);color:var(--gold-600)"><i data-ic="flag"></i></span>
+            <div class="fl1"><div class="qt">Staffing request moderation</div><div class="qs">Compliance checks before requests appear in public search</div></div>
+            <div class="qn"><b>23</b><span>pending</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Open queue</a>
+          </div>
+          <div class="queue" style="border-color:var(--err-bd);background:#FFFBFB">
+            <span class="qi" style="background:var(--err-bg);color:var(--err-fg)"><i data-ic="scale"></i></span>
+            <div class="fl1"><div class="qt">Complaint handling queue</div><div class="qs">Cases waiting for an assigned administrator</div></div>
+            <div class="qn"><b>9</b><span>open</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Open queue</a>
+          </div>
+          <div class="queue" style="margin-bottom:0">
+            <span class="qi" style="background:#EFF2F6;color:var(--ink-2)"><i data-ic="logs"></i></span>
+            <div class="fl1"><div class="qt">Audit follow-up</div><div class="qs">Actions flagged for internal review</div></div>
+            <div class="qn"><b>6</b><span>flagged</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Open queue</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Oldest items waiting</h3><div class="sub">Ordered by how long they have been in a queue</div></div>
+          <a class="btn btn-sm btn-outline" href="#">View all</a>
+        </div>
+        <table class="table">
+          <thead><tr><th>Item</th><th>Type</th><th>Submitted</th><th>Waiting</th><th>Assigned to</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="strong">Rehema Juma &middot; NIDA card</td>
+              <td><span class="badge b-teal">Worker verification</span></td>
+              <td class="tzs">6 Jun 2026, 09:12</td>
+              <td class="c-err fw6">4 days</td>
+              <td class="c-3">Unassigned</td>
+              <td class="t-r"><a class="row-link" href="#">Review</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Bora Cleaning Co.</td>
+              <td><span class="badge b-info">Employer approval</span></td>
+              <td class="tzs">7 Jun 2026, 14:40</td>
+              <td class="c-warn fw6">3 days</td>
+              <td>Amina Rashid</td>
+              <td class="t-r"><a class="row-link" href="#">Review</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Masons &middot; Tanzania Builders</td>
+              <td><span class="badge b-gold">Request moderation</span></td>
+              <td class="tzs">8 Jun 2026, 08:05</td>
+              <td class="c-warn fw6">2 days</td>
+              <td>Joseph Mtei</td>
+              <td class="t-r"><a class="row-link" href="#">Review</a></td>
+            </tr>
+            <tr>
+              <td class="strong">CMP-00123 &middot; Payment issue</td>
+              <td><span class="badge b-err">Dispute</span></td>
+              <td class="tzs">8 Jun 2026, 16:22</td>
+              <td class="c-warn fw6">2 days</td>
+              <td>Support team</td>
+              <td class="t-r"><a class="row-link" href="#">Open case</a></td>
+            </tr>
+            <tr>
+              <td class="strong">David Mtafa &middot; Driver's licence</td>
+              <td><span class="badge b-teal">Worker verification</span></td>
+              <td class="tzs">9 Jun 2026, 11:03</td>
+              <td class="c-2">1 day</td>
+              <td class="c-3">Unassigned</td>
+              <td class="t-r"><a class="row-link" href="#">Review</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>System status</h3><span class="badge b-ok"><span class="dot"></span>Operational</span></div>
+        <div class="card-body" style="padding:8px 18px 14px">
+          <div class="status-row"><span style="color:var(--ok-fg);display:flex"><i data-ic="checkc" data-w="15"></i></span><span class="sn">Core platform</span><span class="badge b-ok">Operational</span></div>
+          <div class="status-row"><span style="color:var(--ok-fg);display:flex"><i data-ic="checkc" data-w="15"></i></span><span class="sn">Notifications</span><span class="badge b-ok">Operational</span></div>
+          <div class="status-row"><span style="color:var(--ok-fg);display:flex"><i data-ic="checkc" data-w="15"></i></span><span class="sn">Audit logging</span><span class="badge b-ok">Operational</span></div>
+          <div class="status-row"><span style="color:var(--ok-fg);display:flex"><i data-ic="checkc" data-w="15"></i></span><span class="sn">Document storage</span><span class="badge b-ok">Operational</span></div>
+          <div class="status-row"><span style="color:var(--warn-fg);display:flex"><i data-ic="alert" data-w="15"></i></span><span class="sn">Payment tracking</span><span class="badge b-warn">Monitoring</span></div>
+          <div class="status-row"><span style="color:var(--ok-fg);display:flex"><i data-ic="checkc" data-w="15"></i></span><span class="sn">Matching engine</span><span class="badge b-ok">Operational</span></div>
+        </div>
+        <div class="card-foot"><a class="fs12-5 fw6 c-teal" href="#">Open system status</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Platform totals</h3><span class="fs12-5 c-3">All time</span></div>
+        <div class="card-body">
+          <dl class="dl tight">
+            <dt>Registered workers</dt><dd>4,182</dd>
+            <dt>Verified workers</dt><dd>3,146</dd>
+            <dt>Registered employers</dt><dd>287</dd>
+            <dt>Approved employers</dt><dd>241</dd>
+            <dt>Active staffing requests</dt><dd>96</dd>
+            <dt>Bookings this month</dt><dd>1,412</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Recent admin actions</h3></div>
+        <div class="card-body">
+          <ul class="tl">
+            <li><div class="tt">Amina Rashid approved an employer profile</div><div class="tm">10:25 &middot; Kilimanjaro Hotel</div></li>
+            <li><div class="tt">Joseph Mtei verified worker documents</div><div class="tm">09:41 &middot; Asha Sidi</div></li>
+            <li class="mut"><div class="tt">Support team updated a dispute record</div><div class="tm">08:58 &middot; CMP-00122</div></li>
+            <li class="mut"><div class="tt">Joseph Mtei rejected a staffing request</div><div class="tm">08:12 &middot; Masons &middot; permanent role</div></li>
+            <li class="mut"><div class="tt">Amina Rashid suspended a worker account</div><div class="tm">Yesterday 17:30 &middot; policy breach</div></li>
+          </ul>
+        </div>
+        <div class="card-foot"><a class="fs12-5 fw6 c-teal" href="#">Open audit log</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

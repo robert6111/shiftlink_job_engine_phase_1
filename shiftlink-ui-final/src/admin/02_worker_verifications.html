@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Worker Verification Queue — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="verifications"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Worker Verifications"]' data-search="Search workers" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Worker verification queue</h1>
+      <p class="psub">Review submitted identity documents, CVs and certificates. Every decision is recorded with the reviewer, timestamp and reason.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export queue</a>
+      <a class="btn btn-primary" href="#"><i data-ic="play"></i>Start Reviewing</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat attn"><div class="sl"><i data-ic="clock"></i>Pending review</div><div class="sv">82</div><div class="sm">14 waiting over 48 hours</div></div>
+    <div class="stat"><div class="sl"><i data-ic="eye"></i>In review</div><div class="sv">11</div><div class="sm">Assigned to a reviewer</div></div>
+    <div class="stat"><div class="sl"><i data-ic="checkc"></i>Approved today</div><div class="sv">37</div><div class="sm">Across 3 reviewers</div></div>
+    <div class="stat"><div class="sl"><i data-ic="xc"></i>Rejected today</div><div class="sv">4</div><div class="sm">Reason recorded on each</div></div>
+  </div>
+
+  <div class="card">
+    <div style="padding:0 18px">
+      <div class="tabs">
+        <a href="#" class="on">All <span class="cnt">342</span></a>
+        <a href="#">Identity <span class="cnt">152</span></a>
+        <a href="#">CV / Certificates <span class="cnt">126</span></a>
+        <a href="#">Other documents <span class="cnt">64</span></a>
+        <a href="#">Rejected <span class="cnt">28</span></a>
+        <a href="#">Expired <span class="cnt">17</span></a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="check"><span class="box"></span><span class="fs12-5 fw6 c-3">Select all</span></div>
+      <div class="select" style="min-width:150px">All document types</div>
+      <div class="select" style="min-width:140px">All statuses</div>
+      <div class="select" style="min-width:150px">All reviewers</div>
+      <div class="select" style="min-width:160px">Oldest first</div>
+      <div class="sp"></div>
+      <div class="input-icon" style="width:220px"><i data-ic="search"></i><div class="input ph">Search name or phone</div></div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th style="width:38px"><span class="box"></span></th><th>Worker</th><th>Contact</th><th>Document type</th><th>Submitted on</th><th>Waiting</th><th>Reviewer</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-4">RJ</span><span><span class="nm">Rehema Juma</span><span class="mt">WRK-2026-4188 &middot; Dar es Salaam</span></span></div></td>
+          <td>+255 684 111 222<br><span class="c-3">rehema.j@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>NIDA card</span></td>
+          <td class="tzs">6 Jun 2026, 09:12</td>
+          <td class="c-err fw6">4 days</td>
+          <td class="c-3">Unassigned</td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-primary" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-1">DM</span><span><span class="nm">David Mtafa</span><span class="mt">WRK-2026-4201 &middot; Mwanza</span></span></div></td>
+          <td>+255 754 223 113<br><span class="c-3">d.mtafa@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>Driver's licence</span></td>
+          <td class="tzs">9 Jun 2026, 11:03</td>
+          <td class="c-2">1 day</td>
+          <td class="c-3">Unassigned</td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-6">AS</span><span><span class="nm">Asha Sidi</span><span class="mt">WRK-2026-4204 &middot; Arusha</span></span></div></td>
+          <td>+255 712 456 987<br><span class="c-3">asha.sidi@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>Training certificate</span></td>
+          <td class="tzs">9 Jun 2026, 15:47</td>
+          <td class="c-2">19 hours</td>
+          <td>Joseph Mtei</td>
+          <td><span class="badge b-info">In Review</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-2">MK</span><span><span class="nm">Mariam Kessy</span><span class="mt">WRK-2026-4209 &middot; Dodoma</span></span></div></td>
+          <td>+255 765 330 441<br><span class="c-3">m.kessy@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>NIDA card</span></td>
+          <td class="tzs">10 Jun 2026, 07:22</td>
+          <td class="c-2">3 hours</td>
+          <td class="c-3">Unassigned</td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-5">BS</span><span><span class="nm">Baraka Shirima</span><span class="mt">WRK-2026-4211 &middot; Zanzibar</span></span></div></td>
+          <td>+255 778 902 654<br><span class="c-3">b.shirima@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>CV / Résumé</span></td>
+          <td class="tzs">10 Jun 2026, 08:40</td>
+          <td class="c-2">2 hours</td>
+          <td>Amina Rashid</td>
+          <td><span class="badge b-info">In Review</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-3">SM</span><span><span class="nm">Salim Mwanga</span><span class="mt">WRK-2026-4180 &middot; Mbeya</span></span></div></td>
+          <td>+255 719 774 019<br><span class="c-3">s.mwanga@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>NIDA card</span></td>
+          <td class="tzs">5 Jun 2026, 13:18</td>
+          <td class="c-3">—</td>
+          <td>Joseph Mtei</td>
+          <td><span class="badge b-err">Rejected</span></td>
+          <td class="t-r"><a class="row-link" href="#">View</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-1">GN</span><span><span class="nm">Grace Ndosi</span><span class="mt">WRK-2026-4102 &middot; Dar es Salaam</span></span></div></td>
+          <td>+255 745 118 220<br><span class="c-3">g.ndosi@example.tz</span></td>
+          <td><span class="badge b-neutral"><i data-ic="filetext"></i>Security licence</span></td>
+          <td class="tzs">28 May 2026, 10:05</td>
+          <td class="c-3">—</td>
+          <td>Amina Rashid</td>
+          <td><span class="badge b-neutral">Expired</span></td>
+          <td class="t-r"><a class="row-link" href="#">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 7 of 342 submissions</span>
+      <div class="f g6">
+        <span class="btn btn-sm btn-outline is-disabled"><i data-ic="chevleft"></i></span>
+        <span class="btn btn-sm btn-navy" style="min-width:32px">1</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">2</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">3</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">…</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">49</span>
+        <span class="btn btn-sm btn-outline"><i data-ic="chevron"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

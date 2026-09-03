@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Employer Approval Queue — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="employers"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Employer Approvals"]' data-search="Search companies" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Employer approval queue</h1>
+      <p class="psub">Companies cannot publish staffing requests until their registration and business identity have been approved.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export queue</a>
+      <a class="btn btn-primary" href="#"><i data-ic="play"></i>Start Reviewing</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat attn"><div class="sl"><i data-ic="clock"></i>Pending approval</div><div class="sv">14</div><div class="sm">3 waiting over 48 hours</div></div>
+    <div class="stat"><div class="sl"><i data-ic="eye"></i>In review</div><div class="sv">5</div><div class="sm">Assigned to a reviewer</div></div>
+    <div class="stat"><div class="sl"><i data-ic="checkc"></i>Approved this week</div><div class="sv">9</div><div class="sm">Now able to post requests</div></div>
+    <div class="stat"><div class="sl"><i data-ic="xc"></i>Rejected this week</div><div class="sv">2</div><div class="sm">Reason recorded on each</div></div>
+  </div>
+
+  <div class="card">
+    <div style="padding:0 18px">
+      <div class="tabs">
+        <a href="#" class="on">Pending <span class="cnt">14</span></a>
+        <a href="#">In review <span class="cnt">5</span></a>
+        <a href="#">Approved <span class="cnt">241</span></a>
+        <a href="#">Rejected <span class="cnt">12</span></a>
+        <a href="#">Suspended <span class="cnt">3</span></a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="check"><span class="box"></span><span class="fs12-5 fw6 c-3">Select all</span></div>
+      <div class="select" style="min-width:160px">All industries</div>
+      <div class="select" style="min-width:140px">All locations</div>
+      <div class="select" style="min-width:150px">All reviewers</div>
+      <div class="select" style="min-width:160px">Oldest first</div>
+      <div class="sp"></div>
+      <div class="input-icon" style="width:220px"><i data-ic="search"></i><div class="input ph">Search company name</div></div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th style="width:38px"><span class="box"></span></th><th>Company</th><th>Industry</th><th>Location</th><th>Contact person</th><th>Submitted on</th><th>Documents</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-sq av-1">ZF</span><span><span class="nm">Zan Fast Logistics</span><span class="mt">EMP-2026-0294 &middot; 51–200 staff</span></span></div></td>
+          <td><span class="badge b-neutral">Warehousing &amp; Logistics</span></td>
+          <td>Dar es Salaam</td>
+          <td>Amina Juma<br><span class="c-3">Operations Manager</span></td>
+          <td class="tzs">7 Jun 2026, 14:40</td>
+          <td><span class="badge b-ok">2 of 2</span></td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-primary" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-sq av-2">KH</span><span><span class="nm">Kilimanjaro Hotel</span><span class="mt">EMP-2026-0296 &middot; 11–50 staff</span></span></div></td>
+          <td><span class="badge b-neutral">Hospitality</span></td>
+          <td>Arusha</td>
+          <td>Peter Mushi<br><span class="c-3">HR Officer</span></td>
+          <td class="tzs">8 Jun 2026, 09:05</td>
+          <td><span class="badge b-ok">2 of 2</span></td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-sq av-6">BC</span><span><span class="nm">Bora Cleaning Co.</span><span class="mt">EMP-2026-0291 &middot; 11–50 staff</span></span></div></td>
+          <td><span class="badge b-neutral">Cleaning</span></td>
+          <td>Mwanza</td>
+          <td>Salma Ally<br><span class="c-3">Director</span></td>
+          <td class="tzs">7 Jun 2026, 11:22</td>
+          <td><span class="badge b-warn">1 of 2</span></td>
+          <td><span class="badge b-info">In Review</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-sq av-3">ME</span><span><span class="nm">Maenga Events Ltd</span><span class="mt">EMP-2026-0299 &middot; 1–10 staff</span></span></div></td>
+          <td><span class="badge b-neutral">Events</span></td>
+          <td>Dar es Salaam</td>
+          <td>Frank Maenga<br><span class="c-3">Managing Director</span></td>
+          <td class="tzs">9 Jun 2026, 16:31</td>
+          <td><span class="badge b-ok">2 of 2</span></td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-sq av-4">PR</span><span><span class="nm">Pamoja Retail</span><span class="mt">EMP-2026-0301 &middot; 201–500 staff</span></span></div></td>
+          <td><span class="badge b-neutral">Retail</span></td>
+          <td>Dodoma</td>
+          <td>Neema Kileo<br><span class="c-3">Store Operations Lead</span></td>
+          <td class="tzs">10 Jun 2026, 08:12</td>
+          <td><span class="badge b-ok">2 of 2</span></td>
+          <td><span class="badge b-warn">Pending</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Review</a></td>
+        </tr>
+        <tr>
+          <td><span class="box"></span></td>
+          <td><div class="who"><span class="av av-sm av-sq av-5">TB</span><span><span class="nm">Tanzania Builders</span><span class="mt">EMP-2026-0288 &middot; 51–200 staff</span></span></div></td>
+          <td><span class="badge b-neutral">Construction</span></td>
+          <td>Dar es Salaam</td>
+          <td>Hassan Kigoda<br><span class="c-3">Site Manager</span></td>
+          <td class="tzs">4 Jun 2026, 10:44</td>
+          <td><span class="badge b-err">0 of 2</span></td>
+          <td><span class="badge b-err">Rejected</span></td>
+          <td class="t-r"><a class="row-link" href="#">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 6 of 14 pending companies</span>
+      <div class="f g6">
+        <span class="btn btn-sm btn-outline is-disabled"><i data-ic="chevleft"></i></span>
+        <span class="btn btn-sm btn-navy" style="min-width:32px">1</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">2</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">3</span>
+        <span class="btn btn-sm btn-outline"><i data-ic="chevron"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

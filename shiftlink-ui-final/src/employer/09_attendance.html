@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Attendance / Timesheet Approval — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .att{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:14px;box-shadow:var(--sh-1)}
+  .att-h{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+  .times{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:0;align-items:stretch}
+  .tcell{padding:16px 18px;border-right:1px solid var(--line-2)}
+  .tcell:last-of-type{border-right:0}
+  .tcell .tk{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.055em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .tcell .tk svg{width:13px;height:13px}
+  .tcell .tv{font-size:21px;font-weight:750;letter-spacing:-.026em;margin-top:7px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .tcell .tn{font-size:11.5px;color:var(--ink-3);margin-top:5px}
+  .tcell.ok .tv{color:var(--ok-fg)}
+  .tcell.warn .tv{color:var(--warn-fg)}
+  .tcell.res{background:#FAFBFD;border-left:1px solid var(--line-2);display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:250px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="attendance"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Attendance Approval"]' data-search="Search worker or booking" data-alerts="3"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Attendance &amp; timesheet approval</h1>
+      <p class="psub">Compare the scheduled shift against the recorded check-in and check-out, then approve the payable hours or request a correction.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export timesheet</a>
+      <a class="btn btn-primary" href="#"><i data-ic="check"></i>Approve All Matching</a>
+    </div>
+  </div>
+
+  <div class="card mb20">
+    <div class="toolbar" style="border-bottom:0">
+      <div class="segbar">
+        <a href="#" class="on">Awaiting approval (3)</a>
+        <a href="#">Approved (28)</a>
+        <a href="#">Correction requested (1)</a>
+      </div>
+      <div class="sp"></div>
+      <div class="select" style="min-width:170px">Warehouse Assistant</div>
+      <div class="select" style="min-width:140px">Ubungo DC</div>
+      <div class="select" style="min-width:150px">Tue 9 Jun 2026</div>
+    </div>
+  </div>
+
+  <div class="att">
+    <div class="att-h">
+      <span class="av av-2">NM</span>
+      <div class="fl1">
+        <div class="f ac g8"><span class="fs14 fw65">Neema M.</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span></div>
+        <div class="fs12-5 c-3 mt2">Warehouse Assistant &middot; BK-2026-1142 &middot; Ubungo DC &middot; Tue 9 June 2026</div>
+      </div>
+      <div class="t-r">
+        <div class="fs12-5 c-3">Pay basis</div>
+        <div class="fs13-5 fw65 tzs">TZS 10,000 / hour</div>
+      </div>
+    </div>
+    <div class="times">
+      <div class="tcell">
+        <div class="tk"><i data-ic="cal"></i>Scheduled</div>
+        <div class="tv">08:00–17:00</div>
+        <div class="tn">9 hours scheduled</div>
+      </div>
+      <div class="tcell ok">
+        <div class="tk"><i data-ic="clock"></i>Check-in</div>
+        <div class="tv">07:56</div>
+        <div class="tn">4 minutes early</div>
+      </div>
+      <div class="tcell ok">
+        <div class="tk"><i data-ic="clock"></i>Check-out</div>
+        <div class="tv">17:08</div>
+        <div class="tn">8 minutes after end</div>
+      </div>
+      <div class="tcell">
+        <div class="tk"><i data-ic="checkc"></i>Payable hours</div>
+        <div class="tv">8h 12m</div>
+        <div class="tn">After 30 min unpaid break</div>
+      </div>
+      <div class="tcell res">
+        <div class="f ac jb">
+          <span class="fs12-5 c-3">Amount to approve</span>
+          <span class="fs16 fw75 tzs">TZS 82,000</span>
+        </div>
+        <div class="f g8">
+          <a class="btn btn-sm btn-outline" href="#"><i data-ic="alert"></i>Request Correction</a>
+          <a class="btn btn-sm btn-primary fl1" href="#"><i data-ic="check"></i>Approve</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="att" style="border-color:var(--warn-bd)">
+    <div class="att-h" style="background:#FFFDF8">
+      <span class="av av-1">JK</span>
+      <div class="fl1">
+        <div class="f ac g8"><span class="fs14 fw65">Juma K.</span><span class="badge b-warn"><i data-ic="alert"></i>Needs review</span></div>
+        <div class="fs12-5 c-3 mt2">Warehouse Assistant &middot; BK-2026-1143 &middot; Ubungo DC &middot; Tue 9 June 2026</div>
+      </div>
+      <div class="t-r">
+        <div class="fs12-5 c-3">Pay basis</div>
+        <div class="fs13-5 fw65 tzs">TZS 10,000 / hour</div>
+      </div>
+    </div>
+    <div class="times">
+      <div class="tcell">
+        <div class="tk"><i data-ic="cal"></i>Scheduled</div>
+        <div class="tv">08:00–17:00</div>
+        <div class="tn">9 hours scheduled</div>
+      </div>
+      <div class="tcell warn">
+        <div class="tk"><i data-ic="clock"></i>Check-in</div>
+        <div class="tv">08:34</div>
+        <div class="tn">34 minutes late</div>
+      </div>
+      <div class="tcell warn">
+        <div class="tk"><i data-ic="clock"></i>Check-out</div>
+        <div class="tv">16:52</div>
+        <div class="tn">8 minutes early</div>
+      </div>
+      <div class="tcell">
+        <div class="tk"><i data-ic="checkc"></i>Payable hours</div>
+        <div class="tv">7h 48m</div>
+        <div class="tn">After 30 min unpaid break</div>
+      </div>
+      <div class="tcell res">
+        <div class="f ac jb">
+          <span class="fs12-5 c-3">Amount to approve</span>
+          <span class="fs16 fw75 tzs">TZS 78,000</span>
+        </div>
+        <div class="f g8">
+          <a class="btn btn-sm btn-outline" href="#"><i data-ic="alert"></i>Request Correction</a>
+          <a class="btn btn-sm btn-primary fl1" href="#"><i data-ic="check"></i>Approve</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="att">
+    <div class="att-h">
+      <span class="av av-5">JS</span>
+      <div class="fl1">
+        <div class="f ac g8"><span class="fs14 fw65">Juma Said</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span></div>
+        <div class="fs12-5 c-3 mt2">Loader &middot; BK-2026-1141 &middot; Mwanza Depot &middot; Tue 9 June 2026</div>
+      </div>
+      <div class="t-r">
+        <div class="fs12-5 c-3">Pay basis</div>
+        <div class="fs13-5 fw65 tzs">TZS 60,000 / day</div>
+      </div>
+    </div>
+    <div class="times">
+      <div class="tcell">
+        <div class="tk"><i data-ic="cal"></i>Scheduled</div>
+        <div class="tv">08:00–16:00</div>
+        <div class="tn">Full day booked</div>
+      </div>
+      <div class="tcell ok">
+        <div class="tk"><i data-ic="clock"></i>Check-in</div>
+        <div class="tv">07:59</div>
+        <div class="tn">On time</div>
+      </div>
+      <div class="tcell ok">
+        <div class="tk"><i data-ic="clock"></i>Check-out</div>
+        <div class="tv">16:02</div>
+        <div class="tn">On time</div>
+      </div>
+      <div class="tcell">
+        <div class="tk"><i data-ic="checkc"></i>Day worked</div>
+        <div class="tv">1 day</div>
+        <div class="tn">Paid per day, not per hour</div>
+      </div>
+      <div class="tcell res">
+        <div class="f ac jb">
+          <span class="fs12-5 c-3">Amount to approve</span>
+          <span class="fs16 fw75 tzs">TZS 60,000</span>
+        </div>
+        <div class="f g8">
+          <a class="btn btn-sm btn-outline" href="#"><i data-ic="alert"></i>Request Correction</a>
+          <a class="btn btn-sm btn-primary fl1" href="#"><i data-ic="check"></i>Approve</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert a-info"><i data-ic="info"></i>
+    <div><span class="at">Approval closes the attendance workflow</span>
+      Once you approve, the booking is marked completed, the worker's earnings record is updated with the approved amount, ratings become available and the cost is added to your invoice tracking. Every approval and correction is written to the audit log.</div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

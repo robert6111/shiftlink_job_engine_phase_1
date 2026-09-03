@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Complaints &amp; Disputes — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="complaints"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Complaints &amp; Disputes"]' data-search="Search cases" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Complaints &amp; disputes</h1>
+      <p class="psub">Cases raised by workers and employers. Every case is linked to a booking or shift where one exists, and to an assigned administrator.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export cases</a>
+      <a class="btn btn-primary" href="#"><i data-ic="plus"></i>Open Case</a>
+    </div>
+  </div>
+
+  <div class="stats s5">
+    <div class="stat urgent"><div class="sl"><i data-ic="alert"></i>High priority</div><div class="sv">2</div><div class="sm">Escalated cases</div></div>
+    <div class="stat attn"><div class="sl"><i data-ic="scale"></i>Open</div><div class="sv">9</div><div class="sm">Awaiting first action</div></div>
+    <div class="stat"><div class="sl"><i data-ic="eye"></i>In review</div><div class="sv">6</div><div class="sm">Being investigated</div></div>
+    <div class="stat"><div class="sl"><i data-ic="checkc"></i>Resolved this month</div><div class="sv">24</div><div class="sm">Outcome recorded</div></div>
+    <div class="stat"><div class="sl"><i data-ic="clock"></i>Average time to resolve</div><div class="sv">2.4</div><div class="sm">Working days</div></div>
+  </div>
+
+  <div class="card">
+    <div style="padding:0 18px">
+      <div class="tabs">
+        <a href="#" class="on">Open <span class="cnt">9</span></a>
+        <a href="#">In review <span class="cnt">6</span></a>
+        <a href="#">Awaiting response <span class="cnt">3</span></a>
+        <a href="#">Resolved <span class="cnt">142</span></a>
+        <a href="#">Closed <span class="cnt">28</span></a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="select" style="min-width:140px">All priorities</div>
+      <div class="select" style="min-width:150px">All issue types</div>
+      <div class="select" style="min-width:150px">All administrators</div>
+      <div class="select" style="min-width:150px">Oldest first</div>
+      <div class="sp"></div>
+      <div class="input-icon" style="width:220px"><i data-ic="search"></i><div class="input ph">Search case ID or name</div></div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th>Case ID</th><th>Raised by</th><th>Against</th><th>Related booking</th><th>Issue</th><th>Priority</th><th>Assigned to</th><th>Opened</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:#FFFAFA">
+          <td class="strong">CMP-00123</td>
+          <td><div class="who"><span class="av av-xs av-2">NM</span><span class="nm" style="font-size:13px">Neema M.</span></div><span class="fs11-5 c-3" style="font-size:11.5px">Worker</span></td>
+          <td>Coastal Events TZ<br><span class="fs11-5 c-3" style="font-size:11.5px">Employer</span></td>
+          <td class="tzs">BK-2026-1096</td>
+          <td>Payment issue</td>
+          <td><span class="badge b-err">High</span></td>
+          <td class="c-3">Unassigned</td>
+          <td class="tzs">8 Jun 2026</td>
+          <td><span class="badge b-warn">Open</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-primary" href="#">Open</a></td>
+        </tr>
+        <tr style="background:#FFFAFA">
+          <td class="strong">CMP-00124</td>
+          <td><div class="who"><span class="av av-xs av-6">AS</span><span class="nm" style="font-size:13px">Asha Said</span></div><span class="fs11-5 c-3" style="font-size:11.5px">Worker</span></td>
+          <td>Kilimanjaro Logistics<br><span class="fs11-5 c-3" style="font-size:11.5px">Employer</span></td>
+          <td class="tzs">BK-2026-1101</td>
+          <td>Safety concern at site</td>
+          <td><span class="badge b-err">High</span></td>
+          <td>Amina Rashid</td>
+          <td class="tzs">9 Jun 2026</td>
+          <td><span class="badge b-info">In Review</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="strong">CMP-00122</td>
+          <td><div class="who"><span class="av av-xs av-sq av-1">ZS</span><span class="nm" style="font-size:13px">ZanSafe Solutions</span></div><span class="fs11-5 c-3" style="font-size:11.5px">Employer</span></td>
+          <td>Juma Mwinyi<br><span class="fs11-5 c-3" style="font-size:11.5px">Worker</span></td>
+          <td class="tzs">BK-2026-1088</td>
+          <td>No-show for confirmed shift</td>
+          <td><span class="badge b-warn">Medium</span></td>
+          <td>Joseph Mtei</td>
+          <td class="tzs">7 Jun 2026</td>
+          <td><span class="badge b-info">In Review</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="strong">CMP-00121</td>
+          <td><div class="who"><span class="av av-xs av-4">GN</span><span class="nm" style="font-size:13px">Grace Ndosi</span></div><span class="fs11-5 c-3" style="font-size:11.5px">Worker</span></td>
+          <td>Pamoja Retail<br><span class="fs11-5 c-3" style="font-size:11.5px">Employer</span></td>
+          <td class="tzs">BK-2026-1074</td>
+          <td>Attendance hours disputed</td>
+          <td><span class="badge b-warn">Medium</span></td>
+          <td>Amina Rashid</td>
+          <td class="tzs">6 Jun 2026</td>
+          <td><span class="badge b-warn">Open</span></td>
+          <td class="t-r"><a class="btn btn-sm btn-outline" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="strong">CMP-00120</td>
+          <td><div class="who"><span class="av av-xs av-5">SO</span><span class="nm" style="font-size:13px">Salim Omar</span></div><span class="fs11-5 c-3" style="font-size:11.5px">Worker</span></td>
+          <td>Pamoja Retail<br><span class="fs11-5 c-3" style="font-size:11.5px">Employer</span></td>
+          <td class="tzs">BK-2026-1052</td>
+          <td>Shift details did not match listing</td>
+          <td><span class="badge b-neutral">Low</span></td>
+          <td>Joseph Mtei</td>
+          <td class="tzs">4 Jun 2026</td>
+          <td><span class="badge b-ok">Resolved</span></td>
+          <td class="t-r"><a class="row-link" href="#">View</a></td>
+        </tr>
+        <tr>
+          <td class="strong">CMP-00119</td>
+          <td><div class="who"><span class="av av-xs av-3">YM</span><span class="nm" style="font-size:13px">Yusuf Mwinyi</span></div><span class="fs11-5 c-3" style="font-size:11.5px">Worker</span></td>
+          <td>Maenga Events<br><span class="fs11-5 c-3" style="font-size:11.5px">Employer</span></td>
+          <td class="tzs">BK-2026-1044</td>
+          <td>Booking cancelled at short notice</td>
+          <td><span class="badge b-warn">Medium</span></td>
+          <td>Amina Rashid</td>
+          <td class="tzs">3 Jun 2026</td>
+          <td><span class="badge b-ok">Resolved</span></td>
+          <td class="t-r"><a class="row-link" href="#">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 6 of 15 active cases &middot; Safety cases are escalated ahead of the queue</span>
+      <div class="f g6">
+        <span class="btn btn-sm btn-outline is-disabled"><i data-ic="chevleft"></i></span>
+        <span class="btn btn-sm btn-navy" style="min-width:32px">1</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">2</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">3</span>
+        <span class="btn btn-sm btn-outline"><i data-ic="chevron"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

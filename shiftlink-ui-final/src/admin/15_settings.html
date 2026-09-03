@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>System Settings — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .srow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+  .srow:last-child{border-bottom:0}
+  .srow .sm2{flex:1}
+  .srow .st{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .srow .sd{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+  .srow .sc{flex:none;width:220px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="settings"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Settings"]' data-search="Search settings" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>System settings</h1>
+      <p class="psub">Platform configuration for ShiftLink TZ. Secrets, API keys and credentials are held in environment configuration and are never shown here.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#">Discard changes</a>
+      <a class="btn btn-primary" href="#"><i data-ic="check"></i>Save Settings</a>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 340px">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Platform</h3></div>
+        <div class="card-body">
+          <div class="srow">
+            <div class="sm2"><div class="st">Platform name</div><div class="sd">Shown in the interface, emails and notifications.</div></div>
+            <div class="sc"><div class="input">ShiftLink TZ</div></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Default language</div><div class="sd">Users can switch between English and Kiswahili.</div></div>
+            <div class="sc"><div class="select">English</div></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Time zone</div><div class="sd">All shift times and timestamps use this zone.</div></div>
+            <div class="sc"><div class="select">EAT — East Africa Time</div></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Currency</div><div class="sd">Every pay amount is stored and displayed in this currency.</div></div>
+            <div class="sc"><div class="select">TZS — Tanzanian Shilling</div></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Date format</div><div class="sd">Applied across the public site and portals.</div></div>
+            <div class="sc"><div class="select">DD MMM YYYY</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Work types &amp; pay</h3></div>
+        <div class="card-body">
+          <div class="srow">
+            <div class="sm2"><div class="st">Supported work types</div><div class="sd">Permanent employment is out of scope and cannot be enabled.</div></div>
+            <div class="sc t-r"><span class="badge b-neutral">6 enabled</span></div>
+          </div>
+          <div class="f wrapf g7 mb14" style="gap:7px">
+            <span class="chip sel">Temporary</span><span class="chip sel">Part-time</span><span class="chip sel">Casual / Daily</span>
+            <span class="chip sel">Shift-based</span><span class="chip sel">Seasonal</span><span class="chip sel">Internship / Attachment</span>
+            <span class="chip" style="opacity:.55;text-decoration:line-through">Permanent — not permitted</span>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Supported pay bases</div><div class="sd">Every staffing request must select one of these.</div></div>
+            <div class="sc t-r"><span class="badge b-neutral">3 enabled</span></div>
+          </div>
+          <div class="f wrapf g7 mb14" style="gap:7px">
+            <span class="chip sel">Per hour</span><span class="chip sel">Per shift</span><span class="chip sel">Per day</span>
+            <span class="chip" style="opacity:.55;text-decoration:line-through">Per month — not permitted</span>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Require pay basis on every request</div><div class="sd">Requests without a pay basis cannot be published.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Verification &amp; moderation</h3></div>
+        <div class="card-body">
+          <div class="srow">
+            <div class="sm2"><div class="st">Workers must be verified before applying</div><div class="sd">Unverified workers can browse but not submit applications.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Employers must be approved before publishing</div><div class="sd">Companies cannot publish staffing requests until approved.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Moderate every staffing request</div><div class="sd">Requests are reviewed before appearing in public search.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Automatic permanent-role screening</div><div class="sd">Flags requests containing permanent-employment wording.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Document retention period</div><div class="sd">How long rejected documents are kept before deletion.</div></div>
+            <div class="sc"><div class="select">90 days</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Security</h3></div>
+        <div class="card-body">
+          <div class="srow">
+            <div class="sm2"><div class="st">Two-factor authentication for administrators</div><div class="sd">Required for every account with admin access.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Session timeout</div><div class="sd">Inactive admin sessions are ended automatically.</div></div>
+            <div class="sc"><div class="select">30 minutes</div></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Failed login lockout</div><div class="sd">Attempts before an account is temporarily locked.</div></div>
+            <div class="sc"><div class="select">5 attempts</div></div>
+          </div>
+          <div class="srow">
+            <div class="sm2"><div class="st">Log document access</div><div class="sd">Every document view is written to the audit log.</div></div>
+            <div class="sc f je"><span class="switch on"></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Categories &amp; locations</h3></div>
+        <div class="card-body">
+          <div class="f ac jb mb10"><span class="fs13 c-2">Work categories</span><span class="fs13 fw65">8 configured</span></div>
+          <div class="f ac jb mb10"><span class="fs13 c-2">Cities / locations</span><span class="fs13 fw65">6 configured</span></div>
+          <div class="f ac jb mb10"><span class="fs13 c-2">Skills library</span><span class="fs13 fw65">142 skills</span></div>
+          <div class="f ac jb"><span class="fs13 c-2">Document types</span><span class="fs13 fw65">7 types</span></div>
+          <a class="btn btn-sm btn-outline btn-block mt14" href="#">Manage reference data</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Integrations</h3></div>
+        <div class="card-body">
+          <div class="f ac jb mb12"><span class="fs13 c-2">Email delivery</span><span class="badge b-ok"><span class="dot"></span>Connected</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">SMS gateway</span><span class="badge b-info">Configured</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">WhatsApp Business</span><span class="badge b-info">Configured</span></div>
+          <div class="f ac jb mb12"><span class="fs13 c-2">Document storage</span><span class="badge b-ok"><span class="dot"></span>Connected</span></div>
+          <div class="f ac jb"><span class="fs13 c-2">Payment gateway</span><span class="badge b-neutral">Not enabled</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="f ac g8 fs12 c-3"><i data-ic="lock" data-w="14"></i>Credentials are stored in environment configuration, never in this interface.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Maintenance</h3></div>
+        <div class="card-body">
+          <div class="srow" style="padding-top:0">
+            <div class="sm2"><div class="st">Maintenance mode</div><div class="sd">Shows a maintenance page to all non-admin users.</div></div>
+            <div class="sc f je" style="width:auto"><span class="switch"></span></div>
+          </div>
+          <div class="srow" style="padding-bottom:0;border-bottom:0">
+            <div class="sm2"><div class="st">Public registration open</div><div class="sd">New workers and employers can register.</div></div>
+            <div class="sc f je" style="width:auto"><span class="switch on"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert a-warn"><i data-ic="alert"></i>
+        <div class="fs12-5 lh15">Changes to verification, moderation and pay-basis settings affect the whole platform and are recorded in the audit log.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

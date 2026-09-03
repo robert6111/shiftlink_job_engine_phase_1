@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Check-In / Check-Out — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:14px}
+  .bigclock{background:linear-gradient(158deg,#0A2342,#123256);border-radius:var(--r-lg);padding:22px 18px;text-align:center;color:#fff;position:relative;overflow:hidden}
+  .bigclock::after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(16,156,149,.28),rgba(16,156,149,0) 68%)}
+  .bigclock .now{font-size:42px;font-weight:750;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.05;position:relative;z-index:2}
+  .tstep{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .tstep:last-child{border-bottom:0}
+  .tstep .ti{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .tstep .ti svg{width:16px;height:16px}
+  .tstep .tl2{flex:1}
+  .tstep .tt2{font-size:13px;font-weight:600;color:var(--ink)}
+  .tstep .ts2{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+  .tstep .tv{font-size:14px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .tstep.pending .tt2,.tstep.pending .tv{color:var(--ink-4)}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Check-in / Check-out</h1>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard">
+      <div class="f ac jb mb8">
+        <span class="fs11 fw7 c-3" style="letter-spacing:.07em">CURRENT SHIFT</span>
+        <span class="badge b-ok"><span class="dot"></span>Checked in</span>
+      </div>
+      <div class="fs16 fw7" style="letter-spacing:-.018em">Retail Assistant</div>
+      <div class="fs12-5 c-2 mt3">QuickMart Stores &middot; Mikocheni, Dar es Salaam</div>
+      <div class="f g6 mt10">
+        <span class="mini-tag"><i data-ic="cal"></i>Wed 10 Jun</span>
+        <span class="mini-tag"><i data-ic="clock"></i>Scheduled 10:00–18:00</span>
+      </div>
+      <div class="f ac jb mt12" style="padding-top:11px;border-top:1px solid var(--line-2)">
+        <span class="fs12-5 c-3">Pay for this shift</span>
+        <span class="fs15 fw75 tzs">TZS 6,000 <span class="fs12 fw5 c-3">/ hour</span></span>
+      </div>
+    </div>
+
+    <div class="bigclock">
+      <div class="fs11 fw6" style="color:rgba(255,255,255,.60);letter-spacing:.08em;position:relative;z-index:2">TIME ON SHIFT</div>
+      <div class="now mt6">04:12:38</div>
+      <div class="fs12-5 mt6" style="color:rgba(255,255,255,.68);position:relative;z-index:2">Checked in at 09:56 &middot; Wed 10 June 2026</div>
+    </div>
+
+    <a class="btn btn-lg btn-block" href="#" style="background:#A62520;color:#fff;border-color:#A62520;height:52px;font-size:15.5px"><i data-ic="clock"></i>Check Out</a>
+
+    <div class="wcard">
+      <div class="fs13-5 fw65 mb4">Attendance record</div>
+      <div class="tstep">
+        <span class="ti" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="check"></i></span>
+        <div class="tl2"><div class="tt2">Checked in</div><div class="ts2">Recorded on this device</div></div>
+        <span class="tv">09:56</span>
+      </div>
+      <div class="tstep pending">
+        <span class="ti" style="background:#F2F5F9;color:var(--ink-4)"><i data-ic="clock"></i></span>
+        <div class="tl2"><div class="tt2">Check out</div><div class="ts2">Tap Check Out when you finish</div></div>
+        <span class="tv">—:—</span>
+      </div>
+      <div class="tstep pending">
+        <span class="ti" style="background:#F2F5F9;color:var(--ink-4)"><i data-ic="shieldcheck"></i></span>
+        <div class="tl2"><div class="tt2">Employer approval</div><div class="ts2">Required before the shift is complete</div></div>
+        <span class="badge b-neutral">Waiting</span>
+      </div>
+    </div>
+
+    <div class="alert a-info"><i data-ic="info"></i>
+      <div class="fs12-5 lh15">Your employer reviews the recorded times and approves the payable hours. Once approved, this shift is added to your earnings.</div>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="schedule"></div>
+</div>
+</body></html>

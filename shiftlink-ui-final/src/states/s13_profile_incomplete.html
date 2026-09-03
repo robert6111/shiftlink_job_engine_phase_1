@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>No Recommendations Yet — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:13px}
+  .scroll > *{flex:none}
+  .todo{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .todo:last-child{border-bottom:0}
+  .todo .ti2{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+  .todo .tt3{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .todo .ts3{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .todo.done .tt3{color:var(--ink-3)}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar" style="border-bottom:0">
+      <h1>Recommended for you</h1>
+      <span class="btn-icon"><i data-ic="sliders"></i></span>
+    </div>
+    <div style="padding:0 16px 12px" class="w-tabs">
+      <a href="#" class="on">All</a><a href="#">Today</a><a href="#">Near me</a><a href="#">Seasonal</a>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard t-c" style="padding:26px 18px 20px">
+      <span style="width:56px;height:56px;border-radius:50%;background:var(--navy-050);color:var(--navy-600);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+        <i data-ic="target" data-w="26"></i></span>
+      <h3 style="font-size:16px;letter-spacing:-.018em">No recommendations yet</h3>
+      <p class="fs13 c-2 mt8 lh16">Matching needs a little more information about you. Finish the steps below and shifts that suit you will appear here.</p>
+    </div>
+
+    <div class="wcard">
+      <div class="f ac jb mb10">
+        <span class="fs13-5 fw65">Profile completeness</span>
+        <span class="fs13 fw75 c-teal">60%</span>
+      </div>
+      <div class="meter" style="height:8px"><i style="width:60%"></i></div>
+      <p class="hint mt8">Workers with a complete profile are matched to around four times more shifts.</p>
+    </div>
+
+    <div class="wcard p0">
+      <div class="p14" style="padding-bottom:2px"><h3 style="font-size:14px">Finish your profile</h3></div>
+      <div style="padding:0 14px 12px">
+        <div class="todo done">
+          <span class="ti2" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="check" data-w="15"></i></span>
+          <div class="fl1"><div class="tt3">Personal details</div><div class="ts3">Name, city and travel distance</div></div>
+          <span class="badge b-ok">Done</span>
+        </div>
+        <div class="todo done">
+          <span class="ti2" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="check" data-w="15"></i></span>
+          <div class="fl1"><div class="tt3">Phone verified</div><div class="ts3">+255 712 345 678</div></div>
+          <span class="badge b-ok">Done</span>
+        </div>
+        <div class="todo">
+          <span class="ti2" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="spark" data-w="15"></i></span>
+          <div class="fl1"><div class="tt3">Add your skills</div><div class="ts3">Skills carry 30% of the match score</div></div>
+          <a class="btn btn-sm btn-primary" href="#">Add</a>
+        </div>
+        <div class="todo">
+          <span class="ti2" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="cal" data-w="15"></i></span>
+          <div class="fl1"><div class="tt3">Set your availability</div><div class="ts3">You are only matched to times you open</div></div>
+          <a class="btn btn-sm btn-outline" href="#">Set</a>
+        </div>
+        <div class="todo">
+          <span class="ti2" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="filetext" data-w="15"></i></span>
+          <div class="fl1"><div class="tt3">Upload your identity document</div><div class="ts3">Required before you can apply</div></div>
+          <a class="btn btn-sm btn-outline" href="#">Upload</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert a-info"><i data-ic="info"></i>
+      <div class="fs12-5 lh15">You can still browse and search all available shifts while you finish your profile.</div>
+    </div>
+
+    <a class="btn btn-outline btn-block" href="#"><i data-ic="search"></i>Browse all available shifts</a>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="shifts"></div>
+</div>
+</body></html>

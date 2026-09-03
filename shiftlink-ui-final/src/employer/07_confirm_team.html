@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Confirm Team — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .wsel{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line-2)}
+  .wsel:last-child{border-bottom:0}
+  .flowbar{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 18px;margin-bottom:18px}
+  .fb{flex:1;display:flex;align-items:center;gap:11px}
+  .fb .n{width:26px;height:26px;border-radius:50%;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;background:var(--ok-bg);color:var(--ok-fg);border:1px solid var(--ok-bd)}
+  .fb.cur .n{background:var(--teal-600);color:#fff;border-color:var(--teal-600)}
+  .fb.next .n{background:#fff;color:var(--ink-4);border:1px solid var(--line)}
+  .fb .t{font-size:12.5px;font-weight:650;color:var(--ink-2)}
+  .fb.cur .t{color:var(--navy-800)}
+  .fb.next .t{color:var(--ink-4)}
+  .fb .ln{flex:1;height:1px;background:var(--line);margin:0 14px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="bookings"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Staffing Requests","Warehouse Assistant","Confirm team"]' data-search="Search workers"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Confirm team &amp; send shift instructions</h1>
+      <p class="psub">Confirming creates a booking for each worker and sends them the instructions below.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#">Back to shortlist</a>
+      <a class="btn btn-primary" href="#"><i data-ic="send"></i>Confirm &amp; Send Instructions</a>
+    </div>
+  </div>
+
+  <div class="flowbar">
+    <div class="fb"><span class="n"><i data-ic="check" data-w="13"></i></span><span class="t">Requested</span><span class="ln"></span></div>
+    <div class="fb"><span class="n"><i data-ic="check" data-w="13"></i></span><span class="t">Matching</span><span class="ln"></span></div>
+    <div class="fb cur"><span class="n">3</span><span class="t">Confirm team</span><span class="ln"></span></div>
+    <div class="fb next"><span class="n">4</span><span class="t">Upcoming shift</span><span class="ln"></span></div>
+    <div class="fb next"><span class="n">5</span><span class="t">Attendance approval</span><span class="ln"></span></div>
+    <div class="fb next" style="flex:none"><span class="n">6</span><span class="t">Completed</span></div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 400px">
+
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Selected workers</h3><div class="sub">3 workers being confirmed &middot; 11 already booked &middot; 15 requested</div></div>
+        <a class="btn btn-sm btn-outline" href="#"><i data-ic="plus"></i>Add worker</a>
+      </div>
+
+      <div class="wsel">
+        <span class="av av-2">NM</span>
+        <div class="fl1">
+          <div class="f ac g8"><span class="fs13-5 fw65">Neema M.</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span><span class="badge b-gold">Talent pool</span></div>
+          <div class="fs12 c-3 mt2">1 year warehouse experience &middot; Ubungo &middot; 4.9 &#9733;</div>
+        </div>
+        <span class="score" style="font-size:15px">92<span class="p">%</span></span>
+        <div class="t-r" style="width:150px">
+          <div class="fs13 fw65 tzs">TZS 10,000 <span class="c-3 fw5">/ hour</span></div>
+          <div class="fs11-5 c-3" style="font-size:11.5px">9 scheduled hours</div>
+        </div>
+        <span class="btn-icon"><i data-ic="x"></i></span>
+      </div>
+
+      <div class="wsel">
+        <span class="av av-1">JK</span>
+        <div class="fl1">
+          <div class="f ac g8"><span class="fs13-5 fw65">Juma K.</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span></div>
+          <div class="fs12 c-3 mt2">2 years warehouse experience &middot; Kimara &middot; 4.6 &#9733;</div>
+        </div>
+        <span class="score" style="font-size:15px">87<span class="p">%</span></span>
+        <div class="t-r" style="width:150px">
+          <div class="fs13 fw65 tzs">TZS 10,000 <span class="c-3 fw5">/ hour</span></div>
+          <div class="fs11-5 c-3" style="font-size:11.5px">9 scheduled hours</div>
+        </div>
+        <span class="btn-icon"><i data-ic="x"></i></span>
+      </div>
+
+      <div class="wsel">
+        <span class="av av-6">GJ</span>
+        <div class="fl1">
+          <div class="f ac g8"><span class="fs13-5 fw65">Grace J.</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span></div>
+          <div class="fs12 c-3 mt2">1 year warehouse experience &middot; Sinza &middot; 4.4 &#9733;</div>
+        </div>
+        <span class="score" style="font-size:15px">81<span class="p">%</span></span>
+        <div class="t-r" style="width:150px">
+          <div class="fs13 fw65 tzs">TZS 10,000 <span class="c-3 fw5">/ hour</span></div>
+          <div class="fs11-5 c-3" style="font-size:11.5px">9 scheduled hours</div>
+        </div>
+        <span class="btn-icon"><i data-ic="x"></i></span>
+      </div>
+
+      <div class="card-body" style="border-top:1px solid var(--line-2)">
+        <h3 style="font-size:14px;margin-bottom:14px">Shift instructions</h3>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Venue / branch <span class="req">*</span></span><div class="input">Ubungo Distribution Centre &mdash; Gate 2</div></div>
+            <div class="field"><span class="label">Arrival time <span class="req">*</span></span><div class="input">07:45</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><span class="label">Dress code</span><div class="input">Closed shoes, long trousers, no loose jewellery</div></div>
+            <div class="field"><span class="label">Supervisor contact <span class="req">*</span></span><div class="input">Baraka Mushi &middot; +255 754 220 118</div></div>
+          </div>
+          <div class="field"><span class="label">Additional notes</span>
+            <div class="textarea" style="min-height:66px">High-visibility vests and gloves are provided on site. Bring your ID for gate registration. A 30-minute unpaid break is scheduled at 13:00.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><h3>Booking summary</h3></div>
+        <div class="card-body">
+          <dl class="dl tight">
+            <dt>Staffing request</dt><dd>SR-2026-0392</dd>
+            <dt>Role</dt><dd>Warehouse Assistant</dd>
+            <dt>Work type</dt><dd>Shift-based</dd>
+            <dt>Branch</dt><dd>Ubungo DC</dd>
+            <dt>Date</dt><dd>Thu 11 Jun 2026</dd>
+            <dt>Shift time</dt><dd>08:00 – 17:00</dd>
+            <dt>Scheduled hours</dt><dd>9 hours per worker</dd>
+            <dt>Pay amount</dt><dd class="tzs">TZS 10,000</dd>
+            <dt>Pay basis</dt><dd>Per hour</dd>
+          </dl>
+        </div>
+        <div class="card-foot">
+          <div class="f ac jb mb8"><span class="fs13 c-2">Workers being confirmed</span><span class="fs13 fw65">3</span></div>
+          <div class="f ac jb mb8"><span class="fs13 c-2">Total after confirming</span><span class="fs13 fw65">14 of 15</span></div>
+          <div class="f ac jb" style="padding-top:10px;border-top:1px solid var(--line)">
+            <span class="fs13 fw65">Indicative cost, these 3</span>
+            <span class="fs15 fw75 tzs">TZS 270,000</span>
+          </div>
+          <div class="fs11-5 c-3 mt4" style="font-size:11.5px">3 workers &times; 9 hours &times; TZS 10,000 / hour. Final cost follows approved attendance hours.</div>
+        </div>
+      </div>
+
+      <div class="alert a-warn mt16"><i data-ic="alert"></i>
+        <div><span class="at">Confirming creates real bookings</span>
+          Each worker receives a booking confirmation and the shift instructions immediately. Cancelling a confirmed booking is recorded against your company.</div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-head"><h3>Notifications that will be sent</h3></div>
+        <div class="card-body">
+          <div class="why"><i data-ic="checkc"></i>Booking confirmed &mdash; in-app and SMS</div>
+          <div class="why"><i data-ic="checkc"></i>Shift instructions &mdash; in-app message</div>
+          <div class="why"><i data-ic="checkc"></i>Shift reminder &mdash; 12 hours before start</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+</body></html>

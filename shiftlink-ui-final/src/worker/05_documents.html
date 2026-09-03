@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Identity &amp; Documents — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .doc{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:13px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--sh-1)}
+  .doc .di{width:38px;height:38px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
+  .doc .di svg{width:18px;height:18px}
+  .doc h4{font-size:13.5px;font-weight:650}
+  .doc .ds{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar" style="border-bottom:0">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Verify identity</h1>
+      <span class="fs12-5 fw6 c-3">Step 3 of 4</span>
+    </div>
+    <div style="padding:0 16px 12px"><div class="progress-steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="alert a-ok"><i data-ic="shieldcheck"></i>
+      <div><span class="at">Your account is verified</span>
+      <span class="fs12-5">Verified on 4 June 2026 by the ShiftLink TZ review team.</span></div>
+    </div>
+
+    <div class="doc">
+      <span class="di" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="shieldcheck"></i></span>
+      <div class="fl1">
+        <div class="f ac jb g8"><h4>National ID (NIDA)</h4><span class="badge b-ok">Verified</span></div>
+        <div class="ds">Uploaded 2 Jun 2026 &middot; Reviewed 4 Jun 2026</div>
+        <div class="ds">Document number is hidden and stored securely.</div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <span class="di" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="clock"></i></span>
+      <div class="fl1">
+        <div class="f ac jb g8"><h4>CV / Résumé</h4><span class="badge b-warn">Pending review</span></div>
+        <div class="ds">Uploaded 9 Jun 2026 &middot; PDF &middot; 480 KB</div>
+        <div class="ds">Usually reviewed within 2 working days.</div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <span class="di" style="background:var(--err-bg);color:var(--err-fg)"><i data-ic="alert"></i></span>
+      <div class="fl1">
+        <div class="f ac jb g8"><h4>Food handling certificate</h4><span class="badge b-err">Rejected</span></div>
+        <div class="ds">Reviewed 6 Jun 2026 &middot; Reason: image was not readable</div>
+        <a class="btn btn-sm btn-outline mt8" href="#"><i data-ic="upload"></i>Upload again</a>
+      </div>
+    </div>
+
+    <div class="doc">
+      <span class="di" style="background:var(--neutral-bg);color:var(--neutral-fg)"><i data-ic="cal"></i></span>
+      <div class="fl1">
+        <div class="f ac jb g8"><h4>Security guard licence</h4><span class="badge b-neutral">Expired</span></div>
+        <div class="ds">Expired 31 May 2026 &middot; Renew to be matched to security roles</div>
+        <a class="btn btn-sm btn-outline mt8" href="#"><i data-ic="refresh"></i>Replace document</a>
+      </div>
+    </div>
+
+    <div class="doc" style="border-style:dashed;background:#FBFCFE;box-shadow:none">
+      <span class="di" style="background:var(--navy-050);color:var(--navy-600)"><i data-ic="upload"></i></span>
+      <div class="fl1">
+        <h4>Add another document</h4>
+        <div class="ds">Certificates and training records help you match to more roles.</div>
+        <a class="btn btn-sm btn-primary mt8" href="#"><i data-ic="upload"></i>Upload Document</a>
+      </div>
+    </div>
+
+    <div class="f g9" style="gap:9px;padding:2px 2px 0">
+      <span style="color:var(--ink-3);display:flex;flex:none;margin-top:1px"><i data-ic="lock" data-w="14"></i></span>
+      <p class="fs11-5 c-3 lh15" style="font-size:11.5px">Your documents are stored privately. Employers see only your verification status — never the document itself or its number.</p>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="account"></div>
+</div>
+</body></html>

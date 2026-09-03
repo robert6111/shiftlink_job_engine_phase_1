@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Notification Events — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .chgrp{display:flex;gap:6px}
+  .ch{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:600;border:1px solid}
+  .ch.on{color:var(--teal-700);background:var(--teal-050);border-color:var(--teal-100)}
+  .ch.off{color:var(--ink-4);background:#F5F7FA;border-color:var(--line-2)}
+  .ch.ready{color:var(--info-fg);background:var(--info-bg);border-color:var(--info-bd)}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="events"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Notification Events"]' data-search="Search events" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Notification events</h1>
+      <p class="psub">Platform events and the channels they are delivered on. In-app and email are live in Phase 1; SMS and WhatsApp are configured and ready.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="file"></i>Manage templates</a>
+      <a class="btn btn-primary" href="#"><i data-ic="check"></i>Save Events</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="sl"><i data-ic="bell"></i>Configured events</div><div class="sv">27</div><div class="sm">Across three roles</div></div>
+    <div class="stat"><div class="sl"><i data-ic="checkc"></i>Enabled</div><div class="sv">24</div><div class="sm">Currently sending</div></div>
+    <div class="stat"><div class="sl"><i data-ic="send"></i>Sent in last 24 hours</div><div class="sv">3,842</div><div class="sm">In-app and email</div></div>
+    <div class="stat attn"><div class="sl"><i data-ic="alert"></i>Delivery failures</div><div class="sv">11</div><div class="sm">Retried automatically</div></div>
+  </div>
+
+  <div class="card mb16">
+    <div class="card-head">
+      <div><h3>Worker events</h3><div class="sub">Sent to workers about their profile, applications and shifts</div></div>
+      <span class="badge b-teal">10 events</span>
+    </div>
+    <table class="table">
+      <thead><tr><th>Event</th><th>Trigger</th><th>Channels</th><th>Template</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="strong">Verification approved</td><td>Admin approves a document</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span><span class="ch ready">SMS ready</span></div></td>
+          <td>worker.verification.approved</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Verification rejected</td><td>Admin rejects a document</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span><span class="ch ready">SMS ready</span></div></td>
+          <td>worker.verification.rejected</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">New matching shift available</td><td>Matching run finds a shift above threshold</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch ready">SMS ready</span><span class="ch ready">WhatsApp ready</span></div></td>
+          <td>worker.shift.matched</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Application status updated</td><td>Employer changes an application status</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>worker.application.updated</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Booking confirmed</td><td>Employer confirms the team</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span><span class="ch ready">SMS ready</span></div></td>
+          <td>worker.booking.confirmed</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Upcoming shift reminder</td><td>12 hours before shift start</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch ready">SMS ready</span></div></td>
+          <td>worker.shift.reminder</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Attendance approved</td><td>Employer approves the timesheet</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>worker.attendance.approved</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Rating request</td><td>Booking marked completed</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch off">Email off</span></div></td>
+          <td>worker.rating.requested</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mb16">
+    <div class="card-head">
+      <div><h3>Employer events</h3><div class="sub">Sent to company admins, branch managers and recruiters</div></div>
+      <span class="badge b-teal">9 events</span>
+    </div>
+    <table class="table">
+      <thead><tr><th>Event</th><th>Trigger</th><th>Channels</th><th>Template</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="strong">Company approved</td><td>Admin approves the company</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>employer.company.approved</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">New application received</td><td>Worker applies to a request</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>employer.application.received</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Candidates available</td><td>Matching run completes</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>employer.candidates.available</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Worker checked in</td><td>Worker records a check-in</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch off">Email off</span></div></td>
+          <td>employer.worker.checkedin</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Attendance awaiting approval</td><td>Worker checks out</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>employer.attendance.pending</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Request rejected at moderation</td><td>Admin rejects a staffing request</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>employer.request.rejected</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Dispute update</td><td>A case involving the company changes</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>employer.dispute.updated</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h3>Administrator events</h3><div class="sub">Internal alerts for the platform operations team</div></div>
+      <span class="badge b-teal">8 events</span>
+    </div>
+    <table class="table">
+      <thead><tr><th>Event</th><th>Trigger</th><th>Channels</th><th>Template</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="strong">Verification queue threshold</td><td>Pending verifications exceed 75</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>admin.queue.verification</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Employer approval waiting</td><td>Company pending over 48 hours</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>admin.queue.employer</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Moderation flag raised</td><td>Automatic check flags a request</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span></div></td>
+          <td>admin.moderation.flag</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Dispute escalated</td><td>Case marked high priority</td>
+          <td><div class="chgrp"><span class="ch on">In-app</span><span class="ch on">Email</span><span class="ch ready">SMS ready</span></div></td>
+          <td>admin.dispute.escalated</td><td><span class="badge b-ok">Enabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+        <tr><td class="strong">Weekly platform summary</td><td>Every Monday, 07:00 EAT</td>
+          <td><div class="chgrp"><span class="ch off">In-app off</span><span class="ch on">Email</span></div></td>
+          <td>admin.summary.weekly</td><td><span class="badge b-neutral">Disabled</span></td><td class="t-r"><a class="row-link" href="#">Edit</a></td></tr>
+      </tbody>
+    </table>
+    <div class="card-foot">
+      <div class="f ac g8 fs12-5 c-3"><i data-ic="info" data-w="14"></i>Notification delivery is provider-agnostic. Channels can be switched without changing the event definitions.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Cost &amp; Invoice Tracking — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="costs"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Cost &amp; Invoices"]' data-search="Search cost records"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Cost &amp; invoice tracking</h1>
+      <p class="psub">Approved staffing costs by request and booking. Each record keeps the pay basis it was booked on.</p>
+    </div>
+    <div class="page-act">
+      <div class="select" style="width:170px">June 2026</div>
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Download Statement</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="sl"><i data-ic="wallet"></i>Approved costs</div><div class="sv sm" style="font-size:22px">TZS 5,759,000</div><div class="sm">65 approved bookings</div></div>
+    <div class="stat attn"><div class="sl"><i data-ic="clock"></i>Pending approval</div><div class="sv sm" style="font-size:22px">TZS 220,000</div><div class="sm">3 bookings awaiting review</div></div>
+    <div class="stat"><div class="sl"><i data-ic="file"></i>Invoiced</div><div class="sv sm" style="font-size:22px">TZS 4,215,000</div><div class="sm">Across 3 invoices</div></div>
+    <div class="stat"><div class="sl"><i data-ic="checkc"></i>Recorded as settled</div><div class="sv sm" style="font-size:22px">TZS 2,795,000</div><div class="sm">2 invoices marked settled</div></div>
+  </div>
+
+  <div class="alert a-neutral mb20"><i data-ic="info"></i>
+    <div><span class="at">Phase 1 tracks costs — it does not process payments</span>
+      ShiftLink TZ records approved amounts and invoice status so both sides have the same figures. Payment itself is arranged between your company and the workers or through your finance process.</div>
+  </div>
+
+  <div class="card mb16">
+    <div class="card-head">
+      <div><h3>Cost records by booking</h3><div class="sub">Generated when attendance is approved</div></div>
+      <div class="f g8">
+        <div class="select" style="width:150px;height:32px;font-size:12.5px">All branches</div>
+        <div class="select" style="width:150px;height:32px;font-size:12.5px">All pay bases</div>
+      </div>
+    </div>
+    <table class="table">
+      <thead>
+        <tr><th>Booking</th><th>Staffing request</th><th>Worker</th><th>Date</th><th>Pay basis</th><th class="num">Approved units</th><th class="num">Cost</th><th>Tracking status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strong">BK-2026-1142</td><td>Warehouse Assistant &middot; SR-0392</td>
+          <td>Neema M.</td><td class="tzs">9 Jun 2026</td>
+          <td class="tzs">TZS 10,000 / hour</td><td class="num">8h 12m</td>
+          <td class="num strong tzs">TZS 82,000</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Pending approval</span></td>
+        </tr>
+        <tr>
+          <td class="strong">BK-2026-1141</td><td>Loader &middot; SR-0385</td>
+          <td>Juma Said</td><td class="tzs">9 Jun 2026</td>
+          <td class="tzs">TZS 60,000 / day</td><td class="num">1 day</td>
+          <td class="num strong tzs">TZS 60,000</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Pending approval</span></td>
+        </tr>
+        <tr>
+          <td class="strong">BK-2026-1120</td><td>Stock Counter &middot; SR-0381</td>
+          <td>Asha Mohamed</td><td class="tzs">5 Jun 2026</td>
+          <td class="tzs">TZS 48,000 / shift</td><td class="num">1 shift</td>
+          <td class="num strong tzs">TZS 48,000</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Approved &middot; Invoiced</span></td>
+        </tr>
+        <tr>
+          <td class="strong">BK-2026-1118</td><td>Delivery Rider &middot; SR-0388</td>
+          <td>Yusuf Mwinyi</td><td class="tzs">5 Jun 2026</td>
+          <td class="tzs">TZS 55,000 / day</td><td class="num">1 day</td>
+          <td class="num strong tzs">TZS 55,000</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Approved &middot; Invoiced</span></td>
+        </tr>
+        <tr>
+          <td class="strong">BK-2026-1109</td><td>Warehouse Assistant &middot; SR-0392</td>
+          <td>Bakari Juma</td><td class="tzs">4 Jun 2026</td>
+          <td class="tzs">TZS 10,000 / hour</td><td class="num">8h 30m</td>
+          <td class="num strong tzs">TZS 85,000</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Approved &middot; Settled</span></td>
+        </tr>
+        <tr>
+          <td class="strong">BK-2026-1104</td><td>Retail Promoter &middot; SR-0399</td>
+          <td>Neema Salum</td><td class="tzs">3 Jun 2026</td>
+          <td class="tzs">TZS 45,000 / shift</td><td class="num">1 shift</td>
+          <td class="num strong tzs">TZS 45,000</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Approved &middot; Settled</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 6 of 68 cost records</span>
+      <a class="fs12-5 fw6 c-teal" href="#">View all cost records</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h3>Invoices</h3><div class="sub">Weekly statements generated from approved costs</div></div>
+      <a class="btn btn-sm btn-outline" href="#"><i data-ic="print"></i>Print all</a>
+    </div>
+    <table class="table">
+      <thead><tr><th>Invoice</th><th>Issued</th><th>Period</th><th class="num">Bookings</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="strong">INV-2026-054</td><td class="tzs">8 Jun 2026</td><td class="tzs">1 – 7 Jun 2026</td>
+          <td class="num">22</td><td class="num strong tzs">TZS 1,420,000</td>
+          <td><span class="badge b-warn">Issued</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="strong">INV-2026-053</td><td class="tzs">1 Jun 2026</td><td class="tzs">25 – 31 May 2026</td>
+          <td class="num">24</td><td class="num strong tzs">TZS 1,515,000</td>
+          <td><span class="badge b-ok">Settled</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td class="strong">INV-2026-052</td><td class="tzs">25 May 2026</td><td class="tzs">18 – 24 May 2026</td>
+          <td class="num">19</td><td class="num strong tzs">TZS 1,280,000</td>
+          <td><span class="badge b-ok">Settled</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Invoices are records of approved staffing cost. They are not payment instructions.</span>
+      <span class="fs13 fw65">Outstanding: <span class="tzs">TZS 1,420,000</span></span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

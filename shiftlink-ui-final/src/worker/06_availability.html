@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Availability — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:13px}
+  .blk{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+  .blk:last-child{border-bottom:0}
+  .blk .bi{width:32px;height:32px;border-radius:var(--r-sm);background:#F2F5F9;color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex:none}
+  .blk .bi svg{width:15px;height:15px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap}
+  .lg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}
+  .lg i{width:11px;height:11px;border-radius:3px;display:block;font-style:normal;flex:none}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Availability</h1>
+      <span class="badge b-teal">12 days open</span>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard">
+      <div class="f ac jb mb12">
+        <span class="btn-icon" style="width:28px;height:28px"><i data-ic="chevleft" data-w="14"></i></span>
+        <span class="fs14 fw7">June 2026</span>
+        <span class="btn-icon" style="width:28px;height:28px"><i data-ic="chevron" data-w="14"></i></span>
+      </div>
+      <div class="w-cal">
+        <div class="dh">M</div><div class="dh">T</div><div class="dh">W</div><div class="dh">T</div><div class="dh">F</div><div class="dh">S</div><div class="dh">S</div>
+        <div class="dc off">1</div><div class="dc off">2</div><div class="dc off">3</div><div class="dc off">4</div>
+        <div class="dc off">5</div><div class="dc off">6</div><div class="dc off">7</div>
+        <div class="dc">8</div><div class="dc sel">9</div><div class="dc sel">10</div><div class="dc bk">11<span class="dot"></span></div>
+        <div class="dc bk">12<span class="dot"></span></div><div class="dc sel">13</div><div class="dc part">14</div>
+        <div class="dc sel">15</div><div class="dc sel">16</div><div class="dc">17</div><div class="dc sel">18</div>
+        <div class="dc sel">19</div><div class="dc sel">20</div><div class="dc part">21</div>
+        <div class="dc">22</div><div class="dc sel">23</div><div class="dc sel">24</div><div class="dc">25</div>
+        <div class="dc sel">26</div><div class="dc sel">27</div><div class="dc">28</div>
+        <div class="dc">29</div><div class="dc">30</div><div class="dc off">1</div><div class="dc off">2</div>
+        <div class="dc off">3</div><div class="dc off">4</div><div class="dc off">5</div>
+      </div>
+      <div class="legend mt12">
+        <span class="lg"><i style="background:var(--teal-600)"></i>Available all day</span>
+        <span class="lg"><i style="background:var(--teal-050);border:1px solid var(--teal-100)"></i>Part of the day</span>
+        <span class="lg"><i style="background:var(--navy-800)"></i>Booked shift</span>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="f ac jb mb6">
+        <div>
+          <div class="fs13-5 fw65">Thursday 11 June</div>
+          <div class="fs12 c-3 mt2">Set the times you can work on this day</div>
+        </div>
+        <a class="fs12 fw6 c-teal" href="#">Apply to all</a>
+      </div>
+      <div class="blk">
+        <span class="bi"><i data-ic="sun"></i></span>
+        <div class="fl1"><div class="fs13 fw6">Morning</div><div class="fs11-5 c-3" style="font-size:11.5px">06:00 – 12:00</div></div>
+        <span class="switch on"></span>
+      </div>
+      <div class="blk">
+        <span class="bi"><i data-ic="sun"></i></span>
+        <div class="fl1"><div class="fs13 fw6">Afternoon</div><div class="fs11-5 c-3" style="font-size:11.5px">12:00 – 18:00</div></div>
+        <span class="switch on"></span>
+      </div>
+      <div class="blk">
+        <span class="bi"><i data-ic="clock"></i></span>
+        <div class="fl1"><div class="fs13 fw6">Evening</div><div class="fs11-5 c-3" style="font-size:11.5px">18:00 – 00:00</div></div>
+        <span class="switch"></span>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="fs11 fw7 c-3 mb10" style="letter-spacing:.06em">REPEAT WEEKLY</div>
+      <div class="f wrapf g7" style="gap:7px">
+        <span class="chip sel">Mon</span><span class="chip sel">Tue</span><span class="chip">Wed</span>
+        <span class="chip sel">Thu</span><span class="chip sel">Fri</span><span class="chip sel">Sat</span><span class="chip">Sun</span>
+      </div>
+      <p class="hint mt10">Availability is one of the six matching factors. You will not be matched to a shift outside the times you have opened.</p>
+    </div>
+
+  </div>
+
+  <div style="padding:12px 16px 16px;background:#fff;border-top:1px solid var(--line);flex:none">
+    <a class="btn btn-primary btn-block btn-lg" href="#">Save Availability</a>
+  </div>
+
+</div>
+</body></html>

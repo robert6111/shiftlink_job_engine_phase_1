@@ -1,0 +1,853 @@
+[
+ {
+  "src": "public/01_home.html",
+  "out": "public/01_public_home.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/01_home.html",
+  "out": "full-page/01_public_home_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/02_find_work.html",
+  "out": "public/02_public_find_work.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/02_find_work.html",
+  "out": "full-page/02_public_find_work_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/03_search_results.html",
+  "out": "public/03_public_search_results.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/03_search_results.html",
+  "out": "full-page/03_public_search_results_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/04_shift_details.html",
+  "out": "public/04_public_shift_details.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/04_shift_details.html",
+  "out": "full-page/04_public_shift_details_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/05_hire_workers.html",
+  "out": "public/05_public_hire_workers.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/05_hire_workers.html",
+  "out": "full-page/05_public_hire_workers_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/06_how_it_works.html",
+  "out": "public/06_public_how_it_works.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/06_how_it_works.html",
+  "out": "full-page/06_public_how_it_works_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/07_industries.html",
+  "out": "public/07_public_industries.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/07_industries.html",
+  "out": "full-page/07_public_industries_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/08_pricing.html",
+  "out": "public/08_public_pricing.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/08_pricing.html",
+  "out": "full-page/08_public_pricing_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/09_help.html",
+  "out": "public/09_public_help.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/09_help.html",
+  "out": "full-page/09_public_help_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "public/10_role_entry.html",
+  "out": "public/10_public_role_entry.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "public/11_login.html",
+  "out": "public/11_public_login.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "worker/01_dashboard.html",
+  "out": "worker/worker_01_dashboard.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/02_login.html",
+  "out": "worker/worker_02_login.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/02b_otp.html",
+  "out": "worker/worker_02b_verification_code.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/03_profile.html",
+  "out": "worker/worker_03_profile_setup.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/04_skills.html",
+  "out": "worker/worker_04_skills_experience.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/05_documents.html",
+  "out": "worker/worker_05_documents.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/06_availability.html",
+  "out": "worker/worker_06_availability.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/07_recommended.html",
+  "out": "worker/worker_07_recommended_shifts.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/08_shift_details.html",
+  "out": "worker/worker_08_shift_details.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/09_applications.html",
+  "out": "worker/worker_09_applications.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/10_schedule.html",
+  "out": "worker/worker_10_schedule.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/11_checkin.html",
+  "out": "worker/worker_11_check_in_out.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/12_earnings.html",
+  "out": "worker/worker_12_earnings.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/13_messages.html",
+  "out": "worker/worker_13_messages.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/13b_conversation.html",
+  "out": "worker/worker_13b_conversation.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/14_notifications.html",
+  "out": "worker/worker_14_notifications.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/15_ratings.html",
+  "out": "worker/worker_15_ratings.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "worker/16_account.html",
+  "out": "worker/worker_16_account.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "employer/01_registration.html",
+  "out": "employer/employer_01_registration.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/01_registration.html",
+  "out": "full-page/employer_01_registration_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/02_dashboard.html",
+  "out": "employer/employer_02_dashboard.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/02_dashboard.html",
+  "out": "full-page/employer_02_dashboard_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/03_post_request.html",
+  "out": "employer/employer_03_post_staffing_request.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/03_post_request.html",
+  "out": "full-page/employer_03_post_staffing_request_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/04_candidate_matches.html",
+  "out": "employer/employer_04_candidate_matches.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/04_candidate_matches.html",
+  "out": "full-page/employer_04_candidate_matches_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/05_candidate_profile.html",
+  "out": "employer/employer_05_candidate_profile.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/05_candidate_profile.html",
+  "out": "full-page/employer_05_candidate_profile_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/06_shortlist.html",
+  "out": "employer/employer_06_application_shortlist.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/06_shortlist.html",
+  "out": "full-page/employer_06_application_shortlist_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/07_confirm_team.html",
+  "out": "employer/employer_07_confirm_team.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/07_confirm_team.html",
+  "out": "full-page/employer_07_confirm_team_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/08_bookings.html",
+  "out": "employer/employer_08_bookings_shifts.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/08_bookings.html",
+  "out": "full-page/employer_08_bookings_shifts_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/09_attendance.html",
+  "out": "employer/employer_09_attendance_approval.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/09_attendance.html",
+  "out": "full-page/employer_09_attendance_approval_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/10_messages.html",
+  "out": "employer/employer_10_messages.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/10_messages.html",
+  "out": "full-page/employer_10_messages_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/11_talent_pool.html",
+  "out": "employer/employer_11_talent_pool.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/11_talent_pool.html",
+  "out": "full-page/employer_11_talent_pool_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/12_reports.html",
+  "out": "employer/employer_12_reports.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/12_reports.html",
+  "out": "full-page/employer_12_reports_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/13_costs.html",
+  "out": "employer/employer_13_cost_invoices.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/13_costs.html",
+  "out": "full-page/employer_13_cost_invoices_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/14_company.html",
+  "out": "employer/employer_14_company_profile.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/14_company.html",
+  "out": "full-page/employer_14_company_profile_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/15_branches.html",
+  "out": "employer/employer_15_branches.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/15_branches.html",
+  "out": "full-page/employer_15_branches_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/16_team.html",
+  "out": "employer/employer_16_team_permissions.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/16_team.html",
+  "out": "full-page/employer_16_team_permissions_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/17_rate_worker.html",
+  "out": "employer/employer_17_rate_worker.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/17_rate_worker.html",
+  "out": "full-page/employer_17_rate_worker_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "employer/18_notifications.html",
+  "out": "employer/employer_18_notifications.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "employer/18_notifications.html",
+  "out": "full-page/employer_18_notifications_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/01_overview.html",
+  "out": "admin/admin_01_platform_overview.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/01_overview.html",
+  "out": "full-page/admin_01_platform_overview_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/02_worker_verifications.html",
+  "out": "admin/admin_02_worker_verification_queue.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/02_worker_verifications.html",
+  "out": "full-page/admin_02_worker_verification_queue_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/03_verification_detail.html",
+  "out": "admin/admin_03_verification_detail.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/03_verification_detail.html",
+  "out": "full-page/admin_03_verification_detail_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/04_employer_approvals.html",
+  "out": "admin/admin_04_employer_approval_queue.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/04_employer_approvals.html",
+  "out": "full-page/admin_04_employer_approval_queue_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/05_employer_detail.html",
+  "out": "admin/admin_05_employer_approval_detail.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/05_employer_detail.html",
+  "out": "full-page/admin_05_employer_approval_detail_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/06_moderation.html",
+  "out": "admin/admin_06_staffing_request_moderation.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/06_moderation.html",
+  "out": "full-page/admin_06_staffing_request_moderation_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/07_matching_rules.html",
+  "out": "admin/admin_07_matching_rules.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/07_matching_rules.html",
+  "out": "full-page/admin_07_matching_rules_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/08_matching_history.html",
+  "out": "admin/admin_08_matching_history.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/08_matching_history.html",
+  "out": "full-page/admin_08_matching_history_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/09_users.html",
+  "out": "admin/admin_09_user_management.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/09_users.html",
+  "out": "full-page/admin_09_user_management_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/10_complaints.html",
+  "out": "admin/admin_10_complaints_disputes.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/10_complaints.html",
+  "out": "full-page/admin_10_complaints_disputes_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/11_complaint_detail.html",
+  "out": "admin/admin_11_dispute_detail.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/11_complaint_detail.html",
+  "out": "full-page/admin_11_dispute_detail_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/12_reports.html",
+  "out": "admin/admin_12_reports_analytics.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/12_reports.html",
+  "out": "full-page/admin_12_reports_analytics_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/13_notification_events.html",
+  "out": "admin/admin_13_notification_events.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/13_notification_events.html",
+  "out": "full-page/admin_13_notification_events_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/14_audit_logs.html",
+  "out": "admin/admin_14_audit_logs.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/14_audit_logs.html",
+  "out": "full-page/admin_14_audit_logs_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/15_settings.html",
+  "out": "admin/admin_15_system_settings.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/15_settings.html",
+  "out": "full-page/admin_15_system_settings_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/16_admin_users.html",
+  "out": "admin/admin_16_admin_users.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/16_admin_users.html",
+  "out": "full-page/admin_16_admin_users_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "admin/17_system_status.html",
+  "out": "admin/admin_17_system_status.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "admin/17_system_status.html",
+  "out": "full-page/admin_17_system_status_full.png",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "src": "states/s01_why_match.html",
+  "out": "states/state_01_why_92_match_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s02_confirm_team.html",
+  "out": "states/state_02_confirm_team_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s03_approve_attendance.html",
+  "out": "states/state_03_approve_attendance_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s04_request_correction.html",
+  "out": "states/state_04_request_correction_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s05_booking_confirmed.html",
+  "out": "states/state_05_booking_confirmed.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s06_reject_verification.html",
+  "out": "states/state_06_reject_verification_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s07_suspend_user.html",
+  "out": "states/state_07_suspend_user_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s08_resolve_dispute.html",
+  "out": "states/state_08_resolve_dispute_modal.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s09_no_search_results.html",
+  "out": "states/state_09_public_no_search_results.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s10_validation_error.html",
+  "out": "states/state_10_validation_error.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s11_employer_empty.html",
+  "out": "states/state_11_employer_empty_state.png",
+  "w": 1440,
+  "h": 900,
+  "scrollok": true
+ },
+ {
+  "src": "states/s12_application_submitted.html",
+  "out": "states/state_12_application_submitted.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "states/s13_profile_incomplete.html",
+  "out": "states/state_13_no_recommendations_yet.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "states/s14_verification_pending.html",
+  "out": "states/state_14_verification_pending.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "states/s15_verification_rejected.html",
+  "out": "states/state_15_verification_rejected.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "states/s16_shift_completed.html",
+  "out": "states/state_16_shift_completed.png",
+  "w": 390,
+  "h": 844
+ },
+ {
+  "src": "states/s17_rate_employer.html",
+  "out": "states/state_17_rate_employer.png",
+  "w": 390,
+  "h": 844
+ }
+]

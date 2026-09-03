@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Suspend User — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="users"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","User Management"]' data-search="Search users" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>User management</h1>
+      <p class="psub">Workers, employers and administrators across the platform. Account actions require confirmation and are written to the audit log.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export</a>
+      <a class="btn btn-outline" href="#"><i data-ic="filter"></i>Advanced filters</a>
+    </div>
+  </div>
+
+  <div class="stats s5">
+    <div class="stat"><div class="sl"><i data-ic="users"></i>Total accounts</div><div class="sv">4,478</div><div class="sm">Workers, employers and admins</div></div>
+    <div class="stat"><div class="sl"><i data-ic="user"></i>Workers</div><div class="sv">4,182</div><div class="sm">3,146 verified</div></div>
+    <div class="stat"><div class="sl"><i data-ic="building"></i>Employers</div><div class="sv">287</div><div class="sm">241 approved</div></div>
+    <div class="stat attn"><div class="sl"><i data-ic="pause"></i>Suspended</div><div class="sv">17</div><div class="sm">Under review</div></div>
+    <div class="stat urgent"><div class="sl"><i data-ic="ban"></i>Blocked</div><div class="sv">6</div><div class="sm">Permanently restricted</div></div>
+  </div>
+
+  <div class="card">
+    <div style="padding:0 18px">
+      <div class="tabs">
+        <a href="#" class="on">All users <span class="cnt">4,478</span></a>
+        <a href="#">Workers <span class="cnt">4,182</span></a>
+        <a href="#">Employers <span class="cnt">287</span></a>
+        <a href="#">Administrators <span class="cnt">9</span></a>
+        <a href="#">Suspended <span class="cnt">17</span></a>
+        <a href="#">Blocked <span class="cnt">6</span></a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="input-icon" style="width:250px"><i data-ic="search"></i><div class="input ph">Search name, phone or email</div></div>
+      <div class="select" style="min-width:130px">All roles</div>
+      <div class="select" style="min-width:140px">All statuses</div>
+      <div class="select" style="min-width:150px">All verification</div>
+      <div class="select" style="min-width:140px">All locations</div>
+      <div class="sp"></div>
+      <span class="fs12-5 c-3">4,478 accounts</span>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th>User</th><th>Role</th><th>Contact</th><th>Location</th><th>Verification</th><th>Joined</th><th>Last active</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-2">NM</span><span><span class="nm">Neema Mgaya</span><span class="mt">WRK-2026-3102</span></span></div></td>
+          <td><span class="badge b-teal">Worker</span></td>
+          <td>+255 712 990 114<br><span class="c-3">neema.m@example.tz</span></td>
+          <td>Dar es Salaam</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Verified</span></td>
+          <td class="tzs">14 Feb 2026</td>
+          <td class="tzs">Today, 09:12</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-sq av-1">ZF</span><span><span class="nm">Zan Fast Logistics Ltd</span><span class="mt">EMP-2026-0117 &middot; Amina Juma</span></span></div></td>
+          <td><span class="badge b-info">Employer</span></td>
+          <td>+255 712 345 678<br><span class="c-3">amina.juma@zanfast.co.tz</span></td>
+          <td>Dar es Salaam</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Approved</span></td>
+          <td class="tzs">12 Mar 2026</td>
+          <td class="tzs">Today, 09:41</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-4">RJ</span><span><span class="nm">Rehema Juma</span><span class="mt">WRK-2026-4188</span></span></div></td>
+          <td><span class="badge b-teal">Worker</span></td>
+          <td>+255 684 111 222<br><span class="c-3">rehema.j@example.tz</span></td>
+          <td>Dar es Salaam</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Pending</span></td>
+          <td class="tzs">2 Jun 2026</td>
+          <td class="tzs">Yesterday, 20:04</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-3">AR</span><span><span class="nm">Amina Rashid</span><span class="mt">ADM-2026-0003</span></span></div></td>
+          <td><span class="badge b-gold">Administrator</span></td>
+          <td>+255 754 001 209<br><span class="c-3">amina@shiftlinktz.co.tz</span></td>
+          <td>Dar es Salaam</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Verified</span></td>
+          <td class="tzs">1 Feb 2026</td>
+          <td class="tzs">Today, 10:25</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr style="background:#FFFDF8">
+          <td><div class="who"><span class="av av-sm av-5">SO</span><span><span class="nm">Salim Omary</span><span class="mt">WRK-2026-4021</span></span></div></td>
+          <td><span class="badge b-teal">Worker</span></td>
+          <td>+255 719 774 019<br><span class="c-3">s.omary@example.tz</span></td>
+          <td>Mbeya</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Verified</span></td>
+          <td class="tzs">20 Apr 2026</td>
+          <td class="tzs">6 Jun 2026</td>
+          <td><span class="badge b-warn"><i data-ic="pause"></i>Suspended</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-sq av-6">BC</span><span><span class="nm">Bora Cleaning Co.</span><span class="mt">EMP-2026-0291 &middot; Salma Ally</span></span></div></td>
+          <td><span class="badge b-info">Employer</span></td>
+          <td>+255 282 501 180<br><span class="c-3">salma@boraclean.co.tz</span></td>
+          <td>Mwanza</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Pending</span></td>
+          <td class="tzs">7 Jun 2026</td>
+          <td class="tzs">Yesterday, 11:22</td>
+          <td><span class="badge b-info">Awaiting approval</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr style="background:#FFFAFA">
+          <td><div class="who"><span class="av av-sm" style="background:#8A4B4B">HK</span><span><span class="nm">Hassan Kigoda</span><span class="mt">EMP-2026-0288 &middot; Tanzania Builders</span></span></div></td>
+          <td><span class="badge b-info">Employer</span></td>
+          <td>+255 763 442 907<br><span class="c-3">h.kigoda@example.tz</span></td>
+          <td>Dar es Salaam</td>
+          <td><span class="badge b-err"><i data-ic="x"></i>Rejected</span></td>
+          <td class="tzs">4 Jun 2026</td>
+          <td class="tzs">8 Jun 2026</td>
+          <td><span class="badge b-err"><i data-ic="ban"></i>Blocked</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 7 of 4,478 accounts</span>
+      <div class="f g6">
+        <span class="btn btn-sm btn-outline is-disabled"><i data-ic="chevleft"></i></span>
+        <span class="btn btn-sm btn-navy" style="min-width:32px">1</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">2</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">3</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">…</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">640</span>
+        <span class="btn btn-sm btn-outline"><i data-ic="chevron"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert a-neutral mt16"><i data-ic="shield"></i>
+    <div><span class="at">Account actions are protected</span>
+      Suspending or blocking an account requires a reason and a confirmation step. Suspended users keep their data and completed booking history; nothing is deleted.</div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="scrim">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3>Suspend this account?</h3>
+        <div class="ms">Salim Omary &middot; WRK-2026-4021 &middot; Worker &middot; Mbeya</div>
+      </div>
+      <span class="btn-icon"><i data-ic="x"></i></span>
+    </div>
+    <div class="modal-body">
+      <div class="alert a-err mb16"><i data-ic="alert"></i>
+        <div><span class="at">This action restricts a live account</span>
+          The worker will be signed out and cannot apply for shifts or be matched while suspended. Existing confirmed bookings are cancelled and the affected employers are notified.</div>
+      </div>
+      <div class="bdr p14 mb16">
+        <div class="f ac jb mb8"><span class="fs13 c-2">Confirmed bookings to be cancelled</span><span class="fs13 fw65">2 bookings</span></div>
+        <div class="f ac jb mb8"><span class="fs13 c-2">Employers notified</span><span class="fs13 fw65">2 companies</span></div>
+        <div class="f ac jb"><span class="fs13 c-2">Completed history</span><span class="fs13 fw65">Retained &mdash; nothing is deleted</span></div>
+      </div>
+      <div class="field mb16">
+        <span class="label">Reason for suspension <span class="req">*</span></span>
+        <div class="select">Repeated no-shows for confirmed shifts</div>
+      </div>
+      <div class="field mb16">
+        <span class="label">Suspension period <span class="req">*</span></span>
+        <div class="select">30 days &middot; until 10 July 2026</div>
+      </div>
+      <div class="field mb16">
+        <span class="label">Message to the user</span>
+        <div class="textarea" style="min-height:64px">Your account has been suspended for 30 days following three no-shows for confirmed shifts. You may contact support if you believe this is an error.</div>
+      </div>
+      <div class="field">
+        <span class="label">Type <b>SUSPEND</b> to confirm <span class="req">*</span></span>
+        <div class="input is-focus" style="max-width:200px">SUSPEND</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <a class="btn btn-outline" href="#">Cancel</a>
+      <a class="btn btn-danger-solid" href="#"><i data-ic="pause"></i>Suspend Account</a>
+    </div>
+  </div>
+</div>
+
+</body></html>

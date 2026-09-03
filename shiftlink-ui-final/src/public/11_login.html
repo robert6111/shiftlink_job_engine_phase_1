@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Log In — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  body{background:#F4F6FA}
+  .auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+  .auth-left{background:linear-gradient(158deg,#071D36,#0A2342 52%,#123256);color:#fff;padding:44px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .auth-left::after{content:"";position:absolute;right:-180px;bottom:-200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(16,156,149,.20),rgba(16,156,149,0) 66%)}
+  .auth-left .inner{position:relative;z-index:2;margin:auto 0}
+  .auth-left h2{font-size:29px;color:#fff;letter-spacing:-.03em;line-height:1.22}
+  .auth-right{display:flex;align-items:center;justify-content:center;padding:44px}
+  .form{width:100%;max-width:396px}
+  .roletabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+  .rtab{border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .rtab .ri{width:32px;height:32px;border-radius:var(--r-sm);background:#F2F5F9;color:var(--ink-3);display:flex;align-items:center;justify-content:center;flex:none}
+  .rtab .ri svg{width:16px;height:16px}
+  .rtab .rl{font-size:13px;font-weight:650;color:var(--ink-2);line-height:1.2}
+  .rtab .rs{font-size:11px;color:var(--ink-4);margin-top:1px}
+  .rtab.on{border-color:var(--teal-500);background:var(--teal-050);box-shadow:0 0 0 3px rgba(16,156,149,.12)}
+  .rtab.on .ri{background:var(--teal-600);color:#fff}
+  .rtab.on .rl{color:var(--teal-700)}
+  .rtab.on .rs{color:var(--teal-700);opacity:.8}
+  .sepr{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--ink-4);font-size:12px}
+  .sepr::before,.sepr::after{content:"";flex:1;height:1px;background:var(--line)}
+  .phonefield{display:grid;grid-template-columns:96px 1fr;gap:8px}
+  .stepnote{display:flex;gap:10px;padding:11px 13px;border-radius:var(--r);background:#F7F9FC;border:1px solid var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .stepnote svg{width:15px;height:15px;color:var(--ink-3);flex:none;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="auth">
+
+  <div class="auth-left">
+    <a class="logo" href="#" style="position:relative;z-index:2">
+      <span class="mk" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)"><i data-ic="link"></i></span>
+      <span class="tx" style="color:#fff">ShiftLink<em style="color:#7FD3CE"> TZ</em></span></a>
+    <div class="inner">
+      <h2>Welcome back.</h2>
+      <p style="font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.74);margin-top:12px;max-width:400px">
+        Log in to see your shifts, applications and attendance — or to manage your company's staffing requests and bookings.</p>
+      <div class="mt28" style="max-width:400px">
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:16px">
+          <div class="f ac g9" style="gap:9px"><span style="color:#7FD3CE;display:flex"><i data-ic="lock" data-w="16"></i></span>
+            <span class="fs13 fw65 c-w">Keeping your account secure</span></div>
+          <p class="fs12-5 c-w7 mt8 lh15">ShiftLink TZ will never ask for your password or verification code by phone or message. Verification codes are only entered on this website or in the worker app.</p>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;z-index:2;font-size:12.5px;color:rgba(255,255,255,.45)">&copy; 2026 ShiftLink TZ &middot; Dar es Salaam, Tanzania</div>
+  </div>
+
+  <div class="auth-right">
+    <div class="form">
+      <h1 style="font-size:24px;letter-spacing:-.026em">Log in to ShiftLink TZ</h1>
+      <p class="fs13-5 c-2 mt6 mb20">Select your account type, then continue.</p>
+
+      <div class="roletabs">
+        <div class="rtab on"><span class="ri"><i data-ic="user"></i></span><div><div class="rl">Worker</div><div class="rs">Find and work shifts</div></div></div>
+        <div class="rtab"><span class="ri"><i data-ic="building"></i></span><div><div class="rl">Employer</div><div class="rs">Hire and manage staff</div></div></div>
+      </div>
+
+      <div class="fc g14">
+        <div class="field">
+          <span class="label">Phone number</span>
+          <div class="phonefield">
+            <div class="select">+255</div>
+            <div class="input is-focus">712 345 678</div>
+          </div>
+          <span class="hint">Use the Tanzanian mobile number registered on your account.</span>
+        </div>
+
+        <div class="field">
+          <div class="f ac jb"><span class="label">Password</span><a class="fs12 fw6 c-teal" href="#">Forgot password?</a></div>
+          <div class="input-icon"><i data-ic="lock"></i><div class="input ph" style="padding-left:36px">••••••••••</div></div>
+        </div>
+
+        <div class="check"><span class="box on"><i data-ic="check"></i></span>Keep me logged in on this device</div>
+
+        <a class="btn btn-primary btn-block btn-lg" href="#">Log In</a>
+
+        <div class="stepnote"><i data-ic="phone"></i>
+          <div>A one-time verification code can be sent to your phone as a second step. SMS and WhatsApp delivery are supported by the notification system.</div></div>
+
+        <div class="sepr">or</div>
+
+        <a class="btn btn-outline btn-block" href="#"><i data-ic="mail"></i>Continue with email address</a>
+        <a class="btn btn-outline btn-block" href="#"><i data-ic="google"></i>Continue with Google</a>
+
+        <div class="f ac jc g6 fs13 c-2 mt8">New to ShiftLink TZ?<a class="fw6 c-teal" href="#">Create an account</a></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body></html>

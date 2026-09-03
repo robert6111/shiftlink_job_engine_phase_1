@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>System Status — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .svc{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line-2)}
+  .svc:last-child{border-bottom:0}
+  .svc .si{width:38px;height:38px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
+  .svc .si svg{width:18px;height:18px}
+  .svc .sm2{flex:1}
+  .svc .sn{font-size:13.5px;font-weight:650}
+  .svc .sd{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+  .svc .sr{flex:none;text-align:right}
+  .svc .sv2{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="status"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","System Status"]' data-search="Search services" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>System status</h1>
+      <p class="psub">Operational state of the ShiftLink TZ platform services. Last checked 10 June 2026, 10:25 EAT.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="refresh"></i>Re-check now</a>
+      <a class="btn btn-outline" href="#"><i data-ic="bell"></i>Alert settings</a>
+    </div>
+  </div>
+
+  <div class="card mb16" style="border-color:var(--ok-bd);background:linear-gradient(180deg,#F4FBF8,#fff)">
+    <div class="card-body f ac g16">
+      <span style="width:46px;height:46px;border-radius:50%;background:var(--ok-bg);color:var(--ok-fg);display:flex;align-items:center;justify-content:center;flex:none"><i data-ic="checkc" data-w="22"></i></span>
+      <div class="fl1">
+        <div class="fs17 fw7" style="font-size:17px;letter-spacing:-.02em">All core services are operational</div>
+        <div class="fs13 c-2 mt3">One service is being monitored. No incidents are currently affecting workers or employers.</div>
+      </div>
+      <div class="t-r">
+        <div class="fs12-5 c-3">Uptime, last 30 days</div>
+        <div class="fs22 fw75 c-ok tnum" style="font-size:22px;letter-spacing:-.02em">99.94%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 340px">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Platform services</h3><span class="fs12-5 c-3">6 services monitored</span></div>
+
+        <div class="svc">
+          <span class="si" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="server"></i></span>
+          <div class="sm2"><div class="sn">Core platform</div><div class="sd">Public website, worker app and portals</div></div>
+          <div class="sr"><span class="badge b-ok badge-lg"><span class="dot"></span>Operational</span><div class="sv2">Response 182 ms</div></div>
+        </div>
+
+        <div class="svc">
+          <span class="si" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="bell"></i></span>
+          <div class="sm2"><div class="sn">Notifications</div><div class="sd">In-app and email delivery</div></div>
+          <div class="sr"><span class="badge b-ok badge-lg"><span class="dot"></span>Operational</span><div class="sv2">3,842 sent in 24 h</div></div>
+        </div>
+
+        <div class="svc">
+          <span class="si" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="logs"></i></span>
+          <div class="sm2"><div class="sn">Audit logging</div><div class="sd">Append-only record of platform actions</div></div>
+          <div class="sr"><span class="badge b-ok badge-lg"><span class="dot"></span>Operational</span><div class="sv2">18,442 entries stored</div></div>
+        </div>
+
+        <div class="svc">
+          <span class="si" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="db"></i></span>
+          <div class="sm2"><div class="sn">Document storage</div><div class="sd">Private storage for identity documents and CVs</div></div>
+          <div class="sr"><span class="badge b-ok badge-lg"><span class="dot"></span>Operational</span><div class="sv2">62% capacity used</div></div>
+        </div>
+
+        <div class="svc">
+          <span class="si" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="target"></i></span>
+          <div class="sm2"><div class="sn">Matching engine</div><div class="sd">Scoring and ranking of candidates</div></div>
+          <div class="sr"><span class="badge b-ok badge-lg"><span class="dot"></span>Operational</span><div class="sv2">241 runs this period</div></div>
+        </div>
+
+        <div class="svc">
+          <span class="si" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="wallet"></i></span>
+          <div class="sm2"><div class="sn">Payment tracking</div><div class="sd">Cost records and invoice status</div></div>
+          <div class="sr"><span class="badge b-warn badge-lg"><span class="dot"></span>Monitoring</span><div class="sv2">Slower invoice generation</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Background jobs</h3><span class="fs12-5 c-3">Queue health</span></div>
+        <table class="table">
+          <thead><tr><th>Job</th><th>Schedule</th><th class="num">Queued</th><th class="num">Processed (24 h)</th><th class="num">Failed</th><th>Last run</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Matching runs</td><td>On publish / availability change</td><td class="num">2</td><td class="num">241</td><td class="num">0</td><td class="tzs">10 Jun, 10:25</td><td><span class="badge b-ok">Healthy</span></td></tr>
+            <tr><td class="strong">Notification dispatch</td><td>Continuous</td><td class="num">14</td><td class="num">3,842</td><td class="num">11</td><td class="tzs">10 Jun, 10:25</td><td><span class="badge b-ok">Healthy</span></td></tr>
+            <tr><td class="strong">Shift reminders</td><td>Hourly</td><td class="num">0</td><td class="num">612</td><td class="num">0</td><td class="tzs">10 Jun, 10:00</td><td><span class="badge b-ok">Healthy</span></td></tr>
+            <tr><td class="strong">Invoice generation</td><td>Weekly, Monday 06:00</td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="tzs">8 Jun, 06:04</td><td><span class="badge b-warn">Slow</span></td></tr>
+            <tr><td class="strong">Document retention cleanup</td><td>Daily, 02:00</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="tzs">10 Jun, 02:00</td><td><span class="badge b-ok">Healthy</span></td></tr>
+            <tr><td class="strong">Database backup</td><td>Daily, 01:00</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="tzs">10 Jun, 01:06</td><td><span class="badge b-ok">Healthy</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Current notice</h3></div>
+        <div class="card-body">
+          <div class="alert a-warn"><i data-ic="alert"></i>
+            <div><span class="at">Payment tracking under monitoring</span>
+              Weekly invoice generation took longer than expected on 8 June. Cost records are complete and accurate; only the invoice batch was delayed. The team is monitoring the next run.</div>
+          </div>
+          <div class="fs12-5 c-3 mt12">Opened 8 June 2026, 07:20 &middot; Updated 10 June 2026, 09:00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Recent incidents</h3></div>
+        <div class="card-body">
+          <ul class="tl">
+            <li><div class="tt">Invoice generation delay</div><div class="tm">8 Jun 2026 &middot; Monitoring &middot; no data affected</div></li>
+            <li class="mut"><div class="tt">Email delivery degraded for 22 minutes</div><div class="tm">28 May 2026 &middot; Resolved &middot; provider incident</div></li>
+            <li class="mut"><div class="tt">Scheduled maintenance window</div><div class="tm">17 May 2026 &middot; Completed &middot; 40 minutes</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Environment</h3></div>
+        <div class="card-body">
+          <dl class="dl tight">
+            <dt>Environment</dt><dd>Production</dd>
+            <dt>Application version</dt><dd>1.0.0</dd>
+            <dt>Deployed</dt><dd>3 June 2026, 22:10</dd>
+            <dt>Region</dt><dd>Africa (Tanzania)</dd>
+            <dt>Last backup</dt><dd>10 June 2026, 01:06</dd>
+            <dt>Backup retention</dt><dd>30 days</dd>
+            <dt>SSL certificate</dt><dd>Valid to 14 Feb 2027</dd>
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

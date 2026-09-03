@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Notifications — ShiftLink TZ Employer Portal</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .nrow{display:flex;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line-2);align-items:flex-start}
+  .nrow:last-child{border-bottom:0}
+  .nrow.unread{background:#F6FAFA}
+  .nrow .ni{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .nrow .ni svg{width:17px;height:17px}
+  .nrow .nm2{flex:1;min-width:0}
+  .nrow .nt2{font-size:13.5px;font-weight:650;color:var(--ink)}
+  .nrow .nb2{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+  .nrow .nr{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .nrow .ntm{font-size:11.5px;color:var(--ink-4)}
+  .daysep{padding:10px 20px;background:#FBFCFE;border-bottom:1px solid var(--line-2);font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="notifications"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Notifications"]' data-search="Search notifications" data-alerts="6"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Notifications</h1>
+      <p class="psub">Company, staffing and attendance events for ZanFast Logistics Ltd.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="check"></i>Mark all as read</a>
+      <a class="btn btn-outline" href="#"><i data-ic="gear"></i>Notification settings</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="segbar">
+        <a href="#" class="on">All</a><a href="#">Unread (6)</a><a href="#">Applications</a><a href="#">Bookings</a><a href="#">Attendance</a><a href="#">Company</a>
+      </div>
+      <div class="sp"></div>
+      <div class="select" style="min-width:150px">All branches</div>
+      <div class="select" style="min-width:140px">Last 30 days</div>
+    </div>
+
+    <div class="daysep">TODAY &middot; WEDNESDAY 10 JUNE 2026</div>
+
+    <div class="nrow unread">
+      <span class="ni" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="clock"></i></span>
+      <div class="nm2">
+        <div class="nt2">Attendance awaiting your approval</div>
+        <div class="nb2">3 completed bookings from Tue 9 June are waiting for timesheet approval — Neema M., Juma K. and Juma Said.</div>
+      </div>
+      <div class="nr"><span class="ntm">10:05</span><a class="btn btn-sm btn-primary" href="#">Review</a></div>
+    </div>
+
+    <div class="nrow unread">
+      <span class="ni" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="checkc"></i></span>
+      <div class="nm2">
+        <div class="nt2">Worker checked in</div>
+        <div class="nb2">Neema Salum checked in at 10:02 for Retail Promoter at Mlimani City Store.</div>
+      </div>
+      <div class="nr"><span class="ntm">10:02</span><a class="btn btn-sm btn-outline" href="#">Open booking</a></div>
+    </div>
+
+    <div class="nrow unread">
+      <span class="ni" style="background:var(--info-bg);color:var(--info-fg)"><i data-ic="inbox"></i></span>
+      <div class="nm2">
+        <div class="nt2">New applications received</div>
+        <div class="nb2">18 workers applied to Warehouse Assistant at Ubungo DC. 12 are verified and available for the requested time.</div>
+      </div>
+      <div class="nr"><span class="ntm">09:48</span><a class="btn btn-sm btn-outline" href="#">Shortlist</a></div>
+    </div>
+
+    <div class="nrow unread">
+      <span class="ni" style="background:var(--teal-050);color:var(--teal-700)"><i data-ic="msg"></i></span>
+      <div class="nm2">
+        <div class="nt2">Message from Bakari Juma</div>
+        <div class="nb2">“I have checked in at gate 2.” — Warehouse Assistant, Ubungo DC.</div>
+      </div>
+      <div class="nr"><span class="ntm">09:02</span><a class="btn btn-sm btn-outline" href="#">Reply</a></div>
+    </div>
+
+    <div class="daysep">YESTERDAY &middot; TUESDAY 9 JUNE 2026</div>
+
+    <div class="nrow unread">
+      <span class="ni" style="background:var(--teal-050);color:var(--teal-700)"><i data-ic="target"></i></span>
+      <div class="nm2">
+        <div class="nt2">Candidates available for your request</div>
+        <div class="nb2">24 verified workers matched Warehouse Assistant at Ubungo DC. Top match scored 92%.</div>
+      </div>
+      <div class="nr"><span class="ntm">17:44</span><a class="btn btn-sm btn-outline" href="#">View matches</a></div>
+    </div>
+
+    <div class="nrow unread">
+      <span class="ni" style="background:var(--err-bg);color:var(--err-fg)"><i data-ic="scale"></i></span>
+      <div class="nm2">
+        <div class="nt2">Dispute update</div>
+        <div class="nb2">Case CMP-00118 regarding a cancelled Loader booking has been updated by the ShiftLink TZ support team.</div>
+      </div>
+      <div class="nr"><span class="ntm">16:30</span><a class="btn btn-sm btn-outline" href="#">Open case</a></div>
+    </div>
+
+    <div class="nrow">
+      <span class="ni" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="users"></i></span>
+      <div class="nm2">
+        <div class="nt2">Booking confirmed</div>
+        <div class="nb2">6 workers confirmed for Delivery Rider on Fri 12 June, 07:00–15:00 at Ubungo DC. Shift instructions were sent.</div>
+      </div>
+      <div class="nr"><span class="ntm">14:11</span><a class="btn btn-sm btn-outline" href="#">Open booking</a></div>
+    </div>
+
+    <div class="nrow">
+      <span class="ni" style="background:var(--gold-050);color:var(--gold-600)"><i data-ic="star"></i></span>
+      <div class="nm2">
+        <div class="nt2">Ratings requested</div>
+        <div class="nb2">6 workers with approved attendance are waiting to be rated for shifts between 5 and 9 June.</div>
+      </div>
+      <div class="nr"><span class="ntm">09:00</span><a class="btn btn-sm btn-outline" href="#">Rate workers</a></div>
+    </div>
+
+    <div class="daysep">EARLIER</div>
+
+    <div class="nrow">
+      <span class="ni" style="background:var(--navy-050);color:var(--navy-700)"><i data-ic="flag"></i></span>
+      <div class="nm2">
+        <div class="nt2">Staffing request approved by moderation</div>
+        <div class="nb2">Event Crew at Mwanza Depot passed ShiftLink TZ moderation and is now visible in public search.</div>
+      </div>
+      <div class="nr"><span class="ntm">8 Jun &middot; 11:26</span><a class="btn btn-sm btn-outline" href="#">Open request</a></div>
+    </div>
+
+    <div class="nrow">
+      <span class="ni" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="shieldcheck"></i></span>
+      <div class="nm2">
+        <div class="nt2">Company approved</div>
+        <div class="nb2">ZanFast Logistics Ltd was verified and approved by ShiftLink TZ. You can now publish staffing requests.</div>
+      </div>
+      <div class="nr"><span class="ntm">12 Mar &middot; 10:14</span></div>
+    </div>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Notifications are delivered in-app and by email. SMS and WhatsApp channels are supported by the platform.</span>
+      <a class="fs12-5 fw6 c-teal" href="#">Manage notification settings</a>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

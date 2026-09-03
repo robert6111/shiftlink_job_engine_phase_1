@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Verification Detail — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .docview{background:#20303F;border-radius:var(--r);height:300px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .docview .placeholder{text-align:center;color:rgba(255,255,255,.72)}
+  .docview .placeholder svg{width:34px;height:34px;margin:0 auto 10px}
+  .docview .toolbar2{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(10,25,42,.85);border-radius:var(--r);padding:5px;display:flex;gap:3px}
+  .docview .toolbar2 span{width:30px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .docview .toolbar2 span svg{width:15px;height:15px}
+  .chk{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13px;color:var(--ink-2)}
+  .chk:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="verifications"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Worker Verifications","Rehema Juma"]' data-search="Search workers" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <div class="f ac g10 mb6">
+        <h1>Rehema Juma</h1>
+        <span class="badge b-warn badge-lg"><i data-ic="clock"></i>Pending verification</span>
+        <span class="badge b-err badge-lg">Waiting 4 days</span>
+      </div>
+      <p class="psub">WRK-2026-4188 &middot; Submitted 6 June 2026, 09:12 &middot; Dar es Salaam &middot; Unassigned</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="chevleft"></i>Back to queue</a>
+      <a class="btn btn-danger" href="#"><i data-ic="x"></i>Reject</a>
+      <a class="btn btn-outline" href="#"><i data-ic="refresh"></i>Request Correction</a>
+      <a class="btn btn-primary" href="#"><i data-ic="check"></i>Approve Verification</a>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 380px">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Submitted document</h3><div class="sub">NIDA card &middot; uploaded 6 Jun 2026, 09:12 &middot; JPG, 1.8 MB</div></div>
+          <div class="f g8">
+            <a class="btn btn-sm btn-outline" href="#"><i data-ic="download"></i>Download</a>
+            <span class="badge b-neutral"><i data-ic="lock"></i>Access logged</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="docview">
+            <div class="placeholder">
+              <span style="display:flex;justify-content:center"><i data-ic="filetext"></i></span>
+              <div class="fs13 fw6">Secure document viewer</div>
+              <div class="fs12" style="color:rgba(255,255,255,.5);margin-top:4px">Document is streamed from private storage and never cached locally</div>
+            </div>
+            <div class="toolbar2">
+              <span><i data-ic="search"></i></span>
+              <span><i data-ic="refresh"></i></span>
+              <span><i data-ic="eye"></i></span>
+              <span><i data-ic="download"></i></span>
+            </div>
+          </div>
+          <div class="grid-3 mt16">
+            <div class="bdr p12"><div class="fs11 fw7 c-3" style="letter-spacing:.05em">DOCUMENT TYPE</div><div class="fs13-5 fw65 mt4">National ID (NIDA)</div></div>
+            <div class="bdr p12"><div class="fs11 fw7 c-3" style="letter-spacing:.05em">DOCUMENT NUMBER</div><div class="fs13-5 fw65 mt4">•••• •••• •••• 4812</div></div>
+            <div class="bdr p12"><div class="fs11 fw7 c-3" style="letter-spacing:.05em">EXPIRY</div><div class="fs13-5 fw65 mt4">14 Mar 2031</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Review checklist</h3><span class="fs12-5 c-3">4 of 5 confirmed</span></div>
+        <div class="card-body">
+          <div class="chk"><span class="box on"><i data-ic="check"></i></span>Document is legible and not cropped</div>
+          <div class="chk"><span class="box on"><i data-ic="check"></i></span>Name on the document matches the profile name</div>
+          <div class="chk"><span class="box on"><i data-ic="check"></i></span>Date of birth matches the profile (14 March 1999)</div>
+          <div class="chk"><span class="box on"><i data-ic="check"></i></span>Document is within its validity period</div>
+          <div class="chk"><span class="box"></span>Profile photo resembles the document photo</div>
+        </div>
+        <div class="card-foot">
+          <div class="field">
+            <span class="label">Reviewer note <span class="c-3 fw5">(internal, not shown to the worker)</span></span>
+            <div class="textarea ph mt6" style="min-height:60px">Add a note about this review…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Other documents on this account</h3></div>
+        <table class="table">
+          <thead><tr><th>Document</th><th>Submitted</th><th>Reviewed by</th><th>Reviewed on</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Profile photo</td><td class="tzs">6 Jun 2026</td><td>Amina Rashid</td><td class="tzs">7 Jun 2026</td><td><span class="badge b-ok">Verified</span></td><td class="t-r"><a class="row-link" href="#">View</a></td></tr>
+            <tr><td class="strong">CV / Résumé</td><td class="tzs">6 Jun 2026</td><td class="c-3">—</td><td class="c-3">—</td><td><span class="badge b-warn">Pending</span></td><td class="t-r"><a class="row-link" href="#">View</a></td></tr>
+            <tr><td class="strong">Food handling certificate</td><td class="tzs">2 Jun 2026</td><td>Joseph Mtei</td><td class="tzs">4 Jun 2026</td><td><span class="badge b-err">Rejected</span></td><td class="t-r"><a class="row-link" href="#">View</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Worker profile</h3></div>
+        <div class="card-body">
+          <div class="f ac g12 mb14">
+            <span class="av av-lg av-4">RJ</span>
+            <div><div class="fs15 fw65">Rehema Juma</div><div class="fs12-5 c-3 mt2">Joined 2 June 2026</div></div>
+          </div>
+          <dl class="dl tight">
+            <dt>Worker ID</dt><dd>WRK-2026-4188</dd>
+            <dt>Phone</dt><dd>+255 684 111 222 <span class="badge b-ok" style="margin-left:4px">Verified</span></dd>
+            <dt>Email</dt><dd>rehema.j@example.tz</dd>
+            <dt>Date of birth</dt><dd>14 March 1999</dd>
+            <dt>City</dt><dd>Dar es Salaam</dd>
+            <dt>Area</dt><dd>Kinondoni</dd>
+            <dt>Profile complete</dt><dd>Yes &middot; skills and availability set</dd>
+            <dt>Applications</dt><dd>0 (blocked until verified)</dd>
+            <dt>Account status</dt><dd><span class="badge b-warn">Awaiting verification</span></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Decision</h3></div>
+        <div class="card-body">
+          <div class="field mb14">
+            <span class="label">Outcome</span>
+            <div class="fc g8 mt4">
+              <div class="bdr p12 f ac g10" style="border-color:var(--teal-500);background:var(--teal-050)">
+                <span class="radio on"></span><span class="fs13 fw6 c-teal">Approve — mark worker verified</span></div>
+              <div class="bdr p12 f ac g10"><span class="radio"></span><span class="fs13 fw6 c-2">Request correction — ask for a new upload</span></div>
+              <div class="bdr p12 f ac g10"><span class="radio"></span><span class="fs13 fw6 c-2">Reject — document not acceptable</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Reason <span class="c-3 fw5">(shared with the worker)</span></span>
+            <div class="select mt4">Document verified successfully</div>
+          </div>
+          <a class="btn btn-primary btn-block mt16" href="#"><i data-ic="check"></i>Submit Decision</a>
+        </div>
+        <div class="card-foot">
+          <div class="f ac g8 fs12 c-3"><i data-ic="logs" data-w="14"></i>This decision is written to the audit log with your admin ID.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Audit trail</h3></div>
+        <div class="card-body">
+          <ul class="tl">
+            <li><div class="tt">Document opened by Joseph Mtei</div><div class="tm">10 Jun 2026, 10:24 &middot; 197.250.4.21</div></li>
+            <li class="mut"><div class="tt">Submission entered pending queue</div><div class="tm">6 Jun 2026, 09:12</div></li>
+            <li class="mut"><div class="tt">Document uploaded by worker</div><div class="tm">6 Jun 2026, 09:11 &middot; Android PWA</div></li>
+            <li class="mut"><div class="tt">Phone number verified by OTP</div><div class="tm">2 Jun 2026, 18:40</div></li>
+            <li class="mut"><div class="tt">Account created</div><div class="tm">2 Jun 2026, 18:38</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

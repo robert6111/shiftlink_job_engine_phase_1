@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Validation Error — Post Staffing Request — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .fsec{padding:20px 22px;border-bottom:1px solid var(--line-2)}
+  .fsec:last-child{border-bottom:0}
+  .fsec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .fsec-h .n{width:24px;height:24px;border-radius:6px;background:var(--navy-050);color:var(--navy-700);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .fsec-h .n.err{background:var(--err-bg);color:var(--err-fg)}
+  .fsec-h h3{font-size:14.5px;font-weight:650}
+  .fsec-h .s{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+  .wtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .wt{border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:10px;background:#fff}
+  .wt.on{border-color:var(--teal-500);background:var(--teal-050)}
+  .wt .wl{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .wt.on .wl{color:var(--teal-700)}
+  .errlist li{display:flex;gap:9px;font-size:13px;padding:4px 0;line-height:1.5}
+  .errlist svg{width:14px;height:14px;flex:none;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="requests"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Staffing Requests","New request"]' data-search="Search requests or workers"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Post a staffing request</h1>
+      <p class="psub">Tell ShiftLink TZ exactly what you need. Matched, verified workers are ranked as soon as the request is published.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#">Save as draft</a>
+      <a class="btn btn-primary" href="#"><i data-ic="send"></i>Publish Request</a>
+    </div>
+  </div>
+
+  <div class="alert a-err mb20"><i data-ic="alert"></i>
+    <div>
+      <span class="at">This request cannot be published yet &mdash; 3 problems need your attention</span>
+      <ul class="errlist mt6">
+        <li><i data-ic="xc"></i><span><b>Pay basis is required.</b> Every staffing request must state whether the amount is per hour, per shift or per day.</span></li>
+        <li><i data-ic="xc"></i><span><b>End time must be after the start time.</b> You entered a shift starting 17:00 and ending 08:00.</span></li>
+        <li><i data-ic="xc"></i><span><b>The description mentions permanent employment.</b> ShiftLink TZ supports flexible work only; remove this wording to continue.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols c-3-2" style="grid-template-columns:1fr 360px">
+
+    <div class="card">
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n err">1</span><h3>Role &amp; work type</h3><span class="s">1 problem in this section</span></div>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Role / job title <span class="req">*</span></span><div class="input">Warehouse Supervisor</div></div>
+            <div class="field"><span class="label">Category <span class="req">*</span></span><div class="select">Warehousing &amp; Logistics</div></div>
+          </div>
+          <div class="field">
+            <span class="label">Work type <span class="req">*</span></span>
+            <div class="wtgrid mt4">
+              <div class="wt"><span class="radio"></span><span class="wl">Temporary</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Part-time</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Casual / Daily</span></div>
+              <div class="wt on"><span class="radio on"></span><span class="wl">Shift-based</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Seasonal</span></div>
+              <div class="wt"><span class="radio"></span><span class="wl">Internship / Attachment</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Description <span class="req">*</span></span>
+            <div class="textarea is-error" style="min-height:86px">We are looking for a warehouse supervisor to join our team on a <mark style="background:#F8D7D5;color:#7C1D18;padding:0 2px;border-radius:2px">permanent full-time contract</mark> after a short trial period at our Ubungo distribution centre.</div>
+            <span class="err-msg"><i data-ic="alert"></i>Permanent employment cannot be advertised on ShiftLink TZ. Remove &ldquo;permanent full-time contract&rdquo; or post this as a temporary engagement.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n err">2</span><h3>When &amp; where</h3><span class="s">1 problem in this section</span></div>
+        <div class="fc g16">
+          <div class="grid-2">
+            <div class="field"><span class="label">Location <span class="req">*</span></span><div class="select">Dar es Salaam</div></div>
+            <div class="field"><span class="label">Branch <span class="req">*</span></span><div class="select">Ubungo Distribution Centre</div></div>
+          </div>
+          <div class="grid-4">
+            <div class="field"><span class="label">Date <span class="req">*</span></span><div class="input">11 Jun 2026</div></div>
+            <div class="field"><span class="label">Start time <span class="req">*</span></span><div class="input is-error">17:00</div></div>
+            <div class="field"><span class="label">End time <span class="req">*</span></span><div class="input is-error">08:00</div>
+              <span class="err-msg"><i data-ic="alert"></i>Must be after the start time</span></div>
+            <div class="field"><span class="label">Headcount <span class="req">*</span></span><div class="input">4</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n err">3</span><h3>Pay</h3><span class="s">1 problem in this section</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;border:1px solid var(--err-bd);border-radius:var(--r);background:#FFFBFB">
+          <div class="field"><span class="label">Pay amount <span class="req">*</span></span>
+            <div style="display:grid;grid-template-columns:74px 1fr;gap:8px"><div class="select">TZS</div><div class="input">80,000</div></div></div>
+          <div class="field"><span class="label">Pay basis <span class="req">*</span></span>
+            <div class="select ph is-error is-focus">Select a pay basis</div>
+            <span class="err-msg"><i data-ic="alert"></i>Choose per hour, per shift or per day</span></div>
+          <div style="grid-column:1/-1;padding-top:12px;border-top:1px solid var(--err-bd)" class="f ac jb">
+            <span class="fs12-5 c-2">Workers will see this rate as</span>
+            <span class="fs14 fw65 c-err">TZS 80,000 &mdash; incomplete, pay basis missing</span>
+          </div>
+        </div>
+        <div class="alert a-neutral mt14"><i data-ic="info"></i>
+          <div class="fs12-5">ShiftLink TZ never shows an amount without its basis. A rate of TZS 80,000 must be published as <b>/ hour</b>, <b>/ shift</b> or <b>/ day</b> so workers know exactly what they are being offered.</div></div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">4</span><h3>Requirements</h3><span class="s">No problems</span></div>
+        <div class="field">
+          <span class="label">Required skills</span>
+          <div class="f wrapf g7 mt4" style="gap:7px">
+            <span class="chip sel">Stock handling<i data-ic="x"></i></span>
+            <span class="chip sel">Team supervision<i data-ic="x"></i></span>
+            <span class="chip"><i data-ic="plus"></i>Add skill</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot f ac jb">
+        <span class="f ac g8 fs12-5 c-err"><i data-ic="alert" data-w="14"></i>Fix the 3 problems above before publishing. Your entries have been kept.</span>
+        <div class="f g10">
+          <a class="btn btn-outline" href="#">Save as draft</a>
+          <a class="btn btn-primary is-disabled" href="#"><i data-ic="send"></i>Publish Request</a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><h3>Request preview</h3><span class="badge b-err">Cannot publish</span></div>
+        <div class="card-body">
+          <div class="f ac g8 mb8"><span class="badge b-teal">Shift-based</span><span class="badge b-neutral">Warehousing &amp; Logistics</span></div>
+          <div class="fs16 fw7" style="letter-spacing:-.018em">Warehouse Supervisor</div>
+          <div class="fs12-5 c-2 mt3">ZanFast Logistics Ltd &middot; Ubungo DC, Dar es Salaam</div>
+          <div class="f wrapf g6 mt12">
+            <span class="mini-tag"><i data-ic="cal"></i>Thu 11 Jun 2026</span>
+            <span class="mini-tag" style="border-color:var(--err-bd);color:var(--err-fg);background:var(--err-bg)"><i data-ic="alert"></i>17:00–08:00 invalid</span>
+            <span class="mini-tag"><i data-ic="users"></i>4 workers</span>
+          </div>
+          <div class="f ac jb mt14" style="padding-top:13px;border-top:1px solid var(--line-2)">
+            <span class="fs12-5 c-3">Rate shown to workers</span>
+            <span class="fs14 fw65 c-err">Incomplete</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-head"><h3>Before you publish</h3><span class="badge b-err">3 to fix</span></div>
+        <div class="card-body">
+          <div class="why"><i data-ic="checkc"></i>Role, category and work type selected</div>
+          <div class="why" style="color:var(--err-fg)"><span style="color:var(--err-fg);display:flex"><i data-ic="xc" data-w="14"></i></span>Description contains permanent-employment wording</div>
+          <div class="why" style="color:var(--err-fg)"><span style="color:var(--err-fg);display:flex"><i data-ic="xc" data-w="14"></i></span>Shift end time is before the start time</div>
+          <div class="why" style="color:var(--err-fg)"><span style="color:var(--err-fg);display:flex"><i data-ic="xc" data-w="14"></i></span>Pay basis has not been selected</div>
+          <div class="why"><i data-ic="checkc"></i>Branch selected for this request</div>
+        </div>
+      </div>
+
+      <div class="alert a-warn mt16"><i data-ic="ban"></i>
+        <div class="fs12-5 lh15">Requests describing permanent employment are rejected at moderation even if published, and repeated attempts are recorded against the company account.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+</body></html>

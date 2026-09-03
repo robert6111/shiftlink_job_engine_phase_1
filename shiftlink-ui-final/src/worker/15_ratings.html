@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Ratings &amp; Feedback — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .scroll{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+  .bigrate{text-align:center;padding:6px 0 4px}
+  .bigrate .v{font-size:40px;font-weight:750;letter-spacing:-.035em;line-height:1.05}
+  .rvw{padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .rvw:last-child{border-bottom:0}
+  .rvw .rt{font-size:13px;font-weight:650}
+  .rvw .rb{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.5}
+  .rvw .rm{font-size:11px;color:var(--ink-4);margin-top:5px}
+  .dist{display:grid;grid-template-columns:14px 1fr 26px;align-items:center;gap:9px;font-size:11px;color:var(--ink-3);padding:2px 0}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Ratings &amp; feedback</h1>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard">
+      <div class="bigrate">
+        <div class="v">4.7</div>
+        <div class="mt6" id="st"></div>
+        <div class="fs12-5 c-3 mt6">Based on 15 completed shifts</div>
+      </div>
+      <div class="mt12" style="padding-top:12px;border-top:1px solid var(--line-2)">
+        <div class="dist"><span>5</span><span class="meter gold"><i style="width:80%"></i></span><span class="t-r">12</span></div>
+        <div class="dist"><span>4</span><span class="meter gold"><i style="width:13%"></i></span><span class="t-r">2</span></div>
+        <div class="dist"><span>3</span><span class="meter gold"><i style="width:7%"></i></span><span class="t-r">1</span></div>
+        <div class="dist"><span>2</span><span class="meter gold"><i style="width:0%"></i></span><span class="t-r">0</span></div>
+        <div class="dist"><span>1</span><span class="meter gold"><i style="width:0%"></i></span><span class="t-r">0</span></div>
+      </div>
+    </div>
+
+    <div class="wcard" style="border-color:var(--gold-100);background:linear-gradient(180deg,#FFFDF7,#fff)">
+      <div class="f ac jb mb10">
+        <span class="fs13 fw7">Rate your employer</span>
+        <span class="badge b-gold">1 pending</span>
+      </div>
+      <div class="f ac g11" style="gap:11px">
+        <span class="av av-sq av-3">BE</span>
+        <div class="fl1">
+          <div class="fs13-5 fw65">Bright Events TZ</div>
+          <div class="fs11-5 c-3 mt2" style="font-size:11.5px">Event Crew &middot; Completed Sat 6 Jun</div>
+        </div>
+      </div>
+      <a class="btn btn-primary btn-block mt12" href="#"><i data-ic="star"></i>Rate Employer</a>
+    </div>
+
+    <div class="wcard p0">
+      <div class="p14" style="padding-bottom:2px"><h3 style="font-size:14px">Feedback received</h3></div>
+      <div style="padding:0 14px 12px">
+        <div class="rvw">
+          <div class="f ac jb"><span class="rt">Bright Events TZ</span><span id="s1"></span></div>
+          <div class="rb">“Excellent teamwork and professionalism. Handled the guest registration desk very well.”</div>
+          <div class="rm">Event Crew &middot; 6 Jun 2026</div>
+        </div>
+        <div class="rvw">
+          <div class="f ac jb"><span class="rt">ZanFast Logistics Ltd</span><span id="s2"></span></div>
+          <div class="rb">“Arrived on time and worked hard through the whole shift. Would book again.”</div>
+          <div class="rm">Warehouse Assistant &middot; 30 May 2026</div>
+        </div>
+        <div class="rvw">
+          <div class="f ac jb"><span class="rt">QuickMart Stores</span><span id="s3"></span></div>
+          <div class="rb">“Polite with customers and quick to learn the till system.”</div>
+          <div class="rm">Retail Assistant &middot; 24 May 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="account"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('st').innerHTML = stars(5,'20px');
+  document.getElementById('s1').innerHTML = stars(5);
+  document.getElementById('s2').innerHTML = stars(5);
+  document.getElementById('s3').innerHTML = stars(4);
+});
+</script>
+</body></html>

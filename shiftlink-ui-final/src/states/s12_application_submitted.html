@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Application Submitted — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .body2{flex:1;overflow:hidden;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+  .body2 > *{flex:none}
+  .okhero{text-align:center;padding:14px 0 4px}
+  .okhero .oi{width:78px;height:78px;border-radius:50%;background:var(--ok-bg);color:var(--ok-fg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:6px solid #EFF8F3}
+  .okhero .oi svg{width:38px;height:38px;stroke-width:2}
+  .stepr{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+  .stepr:last-child{border-bottom:0}
+  .stepr .sd{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}
+  .stepr .sd.on{background:var(--teal-600);color:#fff}
+  .stepr .sd.off{background:#EEF2F7;color:var(--ink-4)}
+  .stepr .st2{font-size:13px;font-weight:600;color:var(--ink)}
+  .stepr .ss2{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+  .stepr.off .st2{color:var(--ink-3);font-weight:550}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="x"></i></span>
+      <h1>Application sent</h1>
+    </div>
+  </div>
+
+  <div class="body2">
+
+    <div class="okhero">
+      <span class="oi"><i data-ic="check"></i></span>
+      <h2 style="font-size:20px;letter-spacing:-.022em">Application submitted</h2>
+      <p class="fs13 c-2 mt8 lh16" style="padding:0 8px">Coastal Events TZ has received your application. You will be notified as soon as they review it.</p>
+    </div>
+
+    <div class="wcard">
+      <div class="f as jb g10">
+        <div class="fl1">
+          <div class="fs14-5 fw65" style="font-size:14.5px">Waiter / Waitress</div>
+          <div class="fs12-5 c-2 mt2">Coastal Events TZ &middot; Oysterbay</div>
+        </div>
+        <span class="matchpill"><i data-ic="target"></i>92%</span>
+      </div>
+      <div class="f g6 mt10">
+        <span class="mini-tag"><i data-ic="cal"></i>Fri 12 Jun</span>
+        <span class="mini-tag"><i data-ic="clock"></i>17:00–23:00</span>
+      </div>
+      <div class="f ac jb mt12" style="padding-top:11px;border-top:1px solid var(--line-2)">
+        <span class="fs15 fw75 tzs">TZS 45,000 <span class="fs12 fw5 c-3">/ shift</span></span>
+        <span class="badge b-neutral">Applied</span>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="fs13-5 fw65 mb4">What happens next</div>
+      <div class="stepr">
+        <span class="sd on"><i data-ic="check" data-w="12"></i></span>
+        <div><div class="st2">Applied</div><div class="ss2">Today at 10:42</div></div>
+      </div>
+      <div class="stepr off">
+        <span class="sd off">2</span>
+        <div><div class="st2">Under review</div><div class="ss2">The employer checks your profile against the shift</div></div>
+      </div>
+      <div class="stepr off">
+        <span class="sd off">3</span>
+        <div><div class="st2">Shortlisted</div><div class="ss2">You may be messaged with questions about the shift</div></div>
+      </div>
+      <div class="stepr off">
+        <span class="sd off">4</span>
+        <div><div class="st2">Confirmed</div><div class="ss2">You receive the booking and the shift instructions</div></div>
+      </div>
+    </div>
+
+    <div class="alert a-info"><i data-ic="bell"></i>
+      <div class="fs12-5 lh15">Keep notifications on so you do not miss the employer's decision. Applications for this shift close on Thursday 11 June at 18:00.</div>
+    </div>
+
+    <div style="margin-top:auto" class="fc g8">
+      <a class="btn btn-primary btn-block btn-lg" href="#">View my applications</a>
+      <a class="btn btn-outline btn-block" href="#">Find more shifts</a>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="apps"></div>
+</div>
+</body></html>

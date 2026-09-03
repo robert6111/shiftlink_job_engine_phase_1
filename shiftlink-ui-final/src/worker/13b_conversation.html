@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Conversation — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#F4F6FA}
+  .thread{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+  .daytag{align-self:center;font-size:11px;font-weight:600;color:var(--ink-3);background:#E7ECF3;padding:3px 10px;border-radius:10px}
+  .mrow{display:flex;flex-direction:column;max-width:100%}
+  .mtime{font-size:10.5px;color:var(--ink-4);margin-top:3px}
+  .mrow.out{align-items:flex-end}
+  .composer{flex:none;padding:10px 12px 14px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px}
+  .composer .cin{flex:1;height:40px;border:1px solid var(--line);border-radius:20px;background:#F7F9FC;display:flex;align-items:center;padding:0 15px;font-size:13.5px;color:var(--ink-4)}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <span class="av av-sm av-1">QM</span>
+      <div class="fl1">
+        <div class="fs13-5 fw65">QuickMart Stores</div>
+        <div class="fs11 c-3">Retail Assistant &middot; Wed 10 Jun</div>
+      </div>
+      <span class="btn-icon"><i data-ic="dots"></i></span>
+    </div>
+  </div>
+
+  <div class="thread">
+    <div class="daytag">Tuesday 9 June</div>
+
+    <div class="mrow">
+      <div class="msg-bubble msg-in">Hello Juma, your booking for the Retail Assistant shift on Wednesday has been confirmed.</div>
+      <div class="mtime">14:02</div>
+    </div>
+
+    <div class="mrow">
+      <div class="msg-bubble msg-in">Please arrive 15 minutes early and report to the duty manager at the staff entrance.</div>
+      <div class="mtime">14:03</div>
+    </div>
+
+    <div class="mrow out">
+      <div class="msg-bubble msg-out">Thank you. I will be there by 09:45.</div>
+      <div class="mtime">14:20</div>
+    </div>
+
+    <div class="daytag">Today</div>
+
+    <div class="mrow">
+      <div class="msg-bubble msg-in">Good morning. The team is at till area 3 today. Uniform shirt will be provided on arrival.</div>
+      <div class="mtime">09:12</div>
+    </div>
+
+    <div class="mrow out">
+      <div class="msg-bubble msg-out">Understood, I have checked in.</div>
+      <div class="mtime">09:56</div>
+    </div>
+
+    <div style="margin-top:auto">
+      <div class="wcard" style="padding:11px 12px;background:#FBFCFE">
+        <div class="f ac g10">
+          <span style="width:30px;height:30px;border-radius:var(--r-sm);background:var(--navy-050);color:var(--navy-700);display:flex;align-items:center;justify-content:center;flex:none"><i data-ic="briefcase" data-w="15"></i></span>
+          <div class="fl1">
+            <div class="fs12-5 fw65">Retail Assistant &middot; Booked</div>
+            <div class="fs11 c-3 mt2">Wed 10 Jun &middot; 10:00–18:00 &middot; TZS 6,000 / hour</div>
+          </div>
+          <a class="btn btn-sm btn-outline" href="#">Open</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="composer">
+    <span class="btn-icon" style="border-radius:50%"><i data-ic="clip"></i></span>
+    <div class="cin">Type a message…</div>
+    <span class="btn btn-primary" style="width:40px;height:40px;padding:0;border-radius:50%"><i data-ic="send"></i></span>
+  </div>
+
+</div>
+</body></html>

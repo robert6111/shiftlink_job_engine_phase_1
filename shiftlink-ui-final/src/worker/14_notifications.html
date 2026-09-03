@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Notifications — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .device{background:#fff}
+  .scroll{flex:1;overflow:hidden;display:flex;flex-direction:column}
+  .nt{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-2);align-items:flex-start}
+  .nt.unread{background:#F5FAFA}
+  .nt .ni{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .nt .ni svg{width:16px;height:16px}
+  .nt .nm2{flex:1;min-width:0}
+  .nt .nt2{font-size:13px;font-weight:650;color:var(--ink);line-height:1.35}
+  .nt .nb2{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+  .nt .ntm{font-size:11px;color:var(--ink-4);margin-top:5px}
+  .nt .dotu{width:7px;height:7px;border-radius:50%;background:var(--teal-600);flex:none;margin-top:6px}
+  .daylab{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;padding:12px 16px 6px;background:#FBFCFE;border-bottom:1px solid var(--line-2)}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div style="background:#fff;flex:none">
+    <div data-part="statusbar" data-dark></div>
+    <div class="w-topbar">
+      <span class="bk"><i data-ic="chevleft"></i></span>
+      <h1>Notifications</h1>
+      <a class="fs12-5 fw6 c-teal" href="#">Mark all read</a>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <div class="daylab">TODAY</div>
+
+    <div class="nt unread">
+      <span class="ni" style="background:var(--teal-050);color:var(--teal-700)"><i data-ic="target"></i></span>
+      <div class="nm2">
+        <div class="nt2">New shift matched to your profile</div>
+        <div class="nb2">Hotel Cleaner at Kilimanjaro Hotel, Mikocheni — Thu 11 Jun, 09:00–15:00, TZS 40,000 / shift.</div>
+        <div class="ntm">09:30</div>
+      </div>
+      <span class="dotu"></span>
+    </div>
+
+    <div class="nt unread">
+      <span class="ni" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="checkc"></i></span>
+      <div class="nm2">
+        <div class="nt2">Booking confirmed</div>
+        <div class="nb2">Coastal Events TZ confirmed you for Waiter / Waitress on Fri 12 Jun, 17:00–23:00.</div>
+        <div class="ntm">08:47</div>
+      </div>
+      <span class="dotu"></span>
+    </div>
+
+    <div class="nt unread">
+      <span class="ni" style="background:var(--info-bg);color:var(--info-fg)"><i data-ic="msg"></i></span>
+      <div class="nm2">
+        <div class="nt2">Message from QuickMart Stores</div>
+        <div class="nb2">“The team is at till area 3 today. Uniform shirt will be provided on arrival.”</div>
+        <div class="ntm">09:12</div>
+      </div>
+      <span class="dotu"></span>
+    </div>
+
+    <div class="daylab">YESTERDAY</div>
+
+    <div class="nt">
+      <span class="ni" style="background:var(--warn-bg);color:var(--warn-fg)"><i data-ic="clock"></i></span>
+      <div class="nm2">
+        <div class="nt2">Shift reminder</div>
+        <div class="nb2">Your Retail Assistant shift starts tomorrow at 10:00. Arrive 15 minutes early.</div>
+        <div class="ntm">18:00</div>
+      </div>
+    </div>
+
+    <div class="nt">
+      <span class="ni" style="background:var(--navy-050);color:var(--navy-700)"><i data-ic="inbox"></i></span>
+      <div class="nm2">
+        <div class="nt2">Application update</div>
+        <div class="nb2">You have been shortlisted for Retail Assistant at QuickMart Stores.</div>
+        <div class="ntm">15:22</div>
+      </div>
+    </div>
+
+    <div class="nt">
+      <span class="ni" style="background:var(--ok-bg);color:var(--ok-fg)"><i data-ic="shieldcheck"></i></span>
+      <div class="nm2">
+        <div class="nt2">Verification approved</div>
+        <div class="nb2">Your identity document was reviewed and your account is now verified.</div>
+        <div class="ntm">11:05</div>
+      </div>
+    </div>
+
+    <div class="daytag daylab">EARLIER</div>
+
+    <div class="nt">
+      <span class="ni" style="background:var(--teal-050);color:var(--teal-700)"><i data-ic="money"></i></span>
+      <div class="nm2">
+        <div class="nt2">Attendance approved</div>
+        <div class="nb2">Bright Events TZ approved your hours for Event Crew. TZS 60,000 / day added to your earnings.</div>
+        <div class="ntm">7 Jun &middot; 16:41</div>
+      </div>
+    </div>
+
+    <div class="nt">
+      <span class="ni" style="background:var(--gold-050);color:var(--gold-600)"><i data-ic="star"></i></span>
+      <div class="nm2">
+        <div class="nt2">Rating requested</div>
+        <div class="nb2">Rate your experience working with Bright Events TZ.</div>
+        <div class="ntm">7 Jun &middot; 16:42</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="home"></div>
+</div>
+</body></html>

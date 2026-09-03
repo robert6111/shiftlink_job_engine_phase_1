@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Admin Users — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .permtable td:not(:first-child),.permtable th:not(:first-child){text-align:center}
+  .yes{color:var(--ok-fg);display:inline-flex}
+  .no{color:var(--ink-4);display:inline-flex}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="adminusers"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Admin Users"]' data-search="Search administrators" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Admin users</h1>
+      <p class="psub">Accounts with administrative access to ShiftLink TZ. Two-factor authentication is required for every administrator.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="logs"></i>Admin activity</a>
+      <a class="btn btn-primary" href="#"><i data-ic="plus"></i>Invite Administrator</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="sl"><i data-ic="key"></i>Administrators</div><div class="sv">9</div><div class="sm">Across 4 roles</div></div>
+    <div class="stat"><div class="sl"><i data-ic="shieldcheck"></i>Two-factor enabled</div><div class="sv">9</div><div class="sm">100% of accounts</div></div>
+    <div class="stat"><div class="sl"><i data-ic="activity"></i>Active today</div><div class="sv">4</div><div class="sm">Signed in within 24 hours</div></div>
+    <div class="stat attn"><div class="sl"><i data-ic="clock"></i>Pending invitations</div><div class="sv">1</div><div class="sm">Awaiting acceptance</div></div>
+  </div>
+
+  <div class="card mb16">
+    <div class="toolbar">
+      <div class="input-icon" style="width:250px"><i data-ic="search"></i><div class="input ph">Search name or email</div></div>
+      <div class="select" style="min-width:160px">All admin roles</div>
+      <div class="select" style="min-width:140px">All statuses</div>
+      <div class="sp"></div>
+      <span class="fs12-5 c-3">9 administrators &middot; 1 invitation pending</span>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>Administrator</th><th>Admin role</th><th>Scope</th><th>Two-factor</th><th>Last sign-in</th><th>Actions (30 days)</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-1">JM</span><span><span class="nm">Joseph Mtei</span><span class="mt">joseph@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-gold">Super Administrator</span></td>
+          <td>Full platform</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Enabled</span></td>
+          <td class="tzs">Today, 10:25</td>
+          <td class="num">412</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-3">AR</span><span><span class="nm">Amina Rashid</span><span class="mt">amina@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-teal">Verification Officer</span></td>
+          <td>Verifications, employers</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Enabled</span></td>
+          <td class="tzs">Today, 10:25</td>
+          <td class="num">688</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-6">ST</span><span><span class="nm">Sarah Temba</span><span class="mt">sarah@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-info">Support Officer</span></td>
+          <td>Complaints, messaging</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Enabled</span></td>
+          <td class="tzs">Today, 08:58</td>
+          <td class="num">241</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-4">PK</span><span><span class="nm">Peter Kessy</span><span class="mt">peter@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-neutral">Moderator</span></td>
+          <td>Staffing request moderation</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Enabled</span></td>
+          <td class="tzs">Yesterday, 17:12</td>
+          <td class="num">196</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-5">LM</span><span><span class="nm">Lucy Mwakyusa</span><span class="mt">lucy@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-neutral">Read-only Analyst</span></td>
+          <td>Reports only</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Enabled</span></td>
+          <td class="tzs">8 Jun 2026</td>
+          <td class="num">31</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr style="background:#FFFDF8">
+          <td><div class="who"><span class="av av-sm av-2">EM</span><span><span class="nm">Editha Mollel</span><span class="mt">editha@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-teal">Verification Officer</span></td>
+          <td>Verifications</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Not set up</span></td>
+          <td class="c-3">Never</td>
+          <td class="num">0</td>
+          <td><span class="badge b-warn">Invitation sent</span></td>
+          <td class="t-r"><a class="row-link" href="#">Resend</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm" style="background:#B9C4D2">HN</span><span><span class="nm c-3">Hamisi Ndege</span><span class="mt">hamisi@shiftlinktz.co.tz</span></span></div></td>
+          <td><span class="badge b-neutral">Moderator</span></td>
+          <td>Staffing request moderation</td>
+          <td><span class="badge b-neutral">Revoked</span></td>
+          <td class="tzs">14 May 2026</td>
+          <td class="num">88</td>
+          <td><span class="badge b-neutral">Deactivated</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h3>Admin role permissions</h3><div class="sub">What each administrative role can access</div></div>
+      <a class="btn btn-sm btn-outline" href="#"><i data-ic="pen"></i>Edit roles</a>
+    </div>
+    <table class="table permtable">
+      <thead><tr><th>Capability</th><th>Super Administrator</th><th>Verification Officer</th><th>Moderator</th><th>Support Officer</th><th>Read-only Analyst</th></tr></thead>
+      <tbody>
+        <tr><td>Review worker verifications</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Approve employer registrations</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Moderate staffing requests</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Handle complaints and disputes</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Suspend or block accounts</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>View reports and analytics</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td></tr>
+        <tr><td>View audit logs</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Change matching rules</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Change system settings</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Manage administrator accounts</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+      </tbody>
+    </table>
+    <div class="card-foot">
+      <div class="f ac g8 fs12-5 c-3"><i data-ic="shield" data-w="14"></i>Administrator permissions are enforced by server-side policies. Every privileged action is written to the audit log.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

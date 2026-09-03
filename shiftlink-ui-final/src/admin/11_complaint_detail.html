@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Dispute Detail — ShiftLink TZ Admin</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .party{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start}
+  .evid{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);align-items:center}
+  .evid:last-child{border-bottom:0}
+  .evid .ei{width:34px;height:34px;border-radius:var(--r-sm);background:var(--navy-050);color:var(--navy-700);display:flex;align-items:center;justify-content:center;flex:none}
+  .evid .ei svg{width:16px;height:16px}
+  .note{border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;margin-bottom:10px;background:#fff}
+  .note.admin{background:#F7FAFB;border-color:var(--teal-100)}
+  .note .nh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="adm-side" data-active="complaints"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Admin Portal","Complaints &amp; Disputes","CMP-00123"]' data-search="Search cases" data-alerts="9"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <div class="f ac g10 mb6">
+        <h1>CMP-00123 &mdash; Payment issue</h1>
+        <span class="badge b-err badge-lg">High priority</span>
+        <span class="badge b-warn badge-lg">Open</span>
+      </div>
+      <p class="psub">Opened 8 June 2026, 16:22 &middot; Raised by Neema M. (worker) against Coastal Events TZ &middot; Related booking BK-2026-1096 &middot; Unassigned</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="chevleft"></i>Back to queue</a>
+      <a class="btn btn-outline" href="#"><i data-ic="user"></i>Assign to me</a>
+      <a class="btn btn-primary" href="#"><i data-ic="checkc"></i>Resolve Case</a>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1fr 380px">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Parties</h3></div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="party">
+              <span class="av av-lg av-2">NM</span>
+              <div class="fl1">
+                <div class="fs11 fw7 c-3 mb3" style="letter-spacing:.06em">RAISED BY</div>
+                <div class="f ac g8"><span class="fs14 fw65">Neema Mgaya</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Verified</span></div>
+                <div class="fs12-5 c-3 mt3">Worker &middot; WRK-2026-3102 &middot; Dar es Salaam</div>
+                <div class="fs12-5 c-3 mt2">18 completed shifts &middot; 4.9 &#9733; &middot; no previous cases</div>
+                <a class="btn btn-sm btn-outline mt10" href="#">Open worker account</a>
+              </div>
+            </div>
+            <div class="party">
+              <span class="av av-lg av-sq av-1">CE</span>
+              <div class="fl1">
+                <div class="fs11 fw7 c-3 mb3" style="letter-spacing:.06em">CASE AGAINST</div>
+                <div class="f ac g8"><span class="fs14 fw65">Coastal Events TZ</span><span class="badge b-ok"><i data-ic="shieldcheck"></i>Approved</span></div>
+                <div class="fs12-5 c-3 mt3">Employer &middot; EMP-2026-0142 &middot; Dar es Salaam</div>
+                <div class="fs12-5 c-3 mt2">96 bookings &middot; 4.4 &#9733; &middot; 1 previous case (resolved)</div>
+                <a class="btn btn-sm btn-outline mt10" href="#">Open company account</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Complaint</h3><span class="fs12-5 c-3">Submitted 8 Jun 2026, 16:22</span></div>
+        <div class="card-body">
+          <div class="f ac g8 mb10">
+            <span class="badge b-neutral">Issue type: Payment</span>
+            <span class="badge b-neutral">Channel: Worker app</span>
+          </div>
+          <p class="fs13-5 c-2 lh16">“I completed the Event Support shift at Masaki on 5 June from 16:00 to 22:00. My check-in and check-out were recorded on the app and the employer approved the attendance on 6 June, but I have not received the agreed TZS 45,000 / shift. I have messaged the employer twice with no reply.”</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Related booking</h3><a class="btn btn-sm btn-outline" href="#">Open booking</a></div>
+        <div class="card-body">
+          <div class="cols c-1-1" style="gap:28px">
+            <dl class="dl tight">
+              <dt>Booking</dt><dd>BK-2026-1096</dd>
+              <dt>Staffing request</dt><dd>SR-2026-0361 &middot; Event Support Assistant</dd>
+              <dt>Date</dt><dd>Fri 5 June 2026</dd>
+              <dt>Scheduled</dt><dd>16:00 – 22:00</dd>
+            </dl>
+            <dl class="dl tight">
+              <dt>Check-in</dt><dd>15:54</dd>
+              <dt>Check-out</dt><dd>22:06</dd>
+              <dt>Pay basis</dt><dd>TZS 45,000 / shift</dd>
+              <dt>Approved amount</dt><dd class="tzs">TZS 45,000 &middot; approved 6 Jun 2026</dd>
+            </dl>
+          </div>
+          <div class="alert a-info mt14"><i data-ic="checkc"></i>
+            <div class="fs12-5">Platform records confirm the shift was worked and the employer approved the attendance. The cost record exists and is marked <b>Approved &middot; Invoiced</b>, not settled.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Evidence</h3><a class="btn btn-sm btn-outline" href="#"><i data-ic="upload"></i>Add evidence</a></div>
+        <div class="card-body">
+          <div class="evid">
+            <span class="ei"><i data-ic="clock"></i></span>
+            <div class="fl1"><div class="fs13 fw6">Attendance record</div><div class="fs12 c-3 mt2">Check-in 15:54, check-out 22:06, approved by employer 6 Jun</div></div>
+            <a class="btn btn-sm btn-outline" href="#">View</a>
+          </div>
+          <div class="evid">
+            <span class="ei"><i data-ic="msg"></i></span>
+            <div class="fl1"><div class="fs13 fw6">Message thread</div><div class="fs12 c-3 mt2">2 messages from the worker on 6 and 7 June, no employer reply</div></div>
+            <a class="btn btn-sm btn-outline" href="#">View</a>
+          </div>
+          <div class="evid">
+            <span class="ei"><i data-ic="wallet"></i></span>
+            <div class="fl1"><div class="fs13 fw6">Cost record</div><div class="fs12 c-3 mt2">TZS 45,000 / shift &middot; approved &middot; on invoice INV-2026-051</div></div>
+            <a class="btn btn-sm btn-outline" href="#">View</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Case notes &amp; updates</h3></div>
+        <div class="card-body">
+          <div class="note admin">
+            <div class="nh"><span class="av av-xs av-3">AR</span><span class="fs12-5 fw65">Amina Rashid</span><span class="badge b-neutral">Admin note</span><span class="fs11-5 c-4" style="font-size:11.5px;margin-left:auto">9 Jun 2026, 09:15</span></div>
+            <p class="fs13 c-2 lh15">Contacted the employer by phone. They confirm the shift was worked and say payment was delayed by their internal finance run. Requested written confirmation of the payment date.</p>
+          </div>
+          <div class="note">
+            <div class="nh"><span class="av av-xs av-sq av-1">CE</span><span class="fs12-5 fw65">Coastal Events TZ</span><span class="badge b-info">Employer response</span><span class="fs11-5 c-4" style="font-size:11.5px;margin-left:auto">9 Jun 2026, 14:02</span></div>
+            <p class="fs13 c-2 lh15">“Apologies for the delay. The amount will be paid on 11 June with our weekly run. We have replied to the worker directly.”</p>
+          </div>
+          <div class="note">
+            <div class="nh"><span class="av av-xs av-2">NM</span><span class="fs12-5 fw65">Neema Mgaya</span><span class="badge b-teal">Worker response</span><span class="fs11-5 c-4" style="font-size:11.5px;margin-left:auto">9 Jun 2026, 18:30</span></div>
+            <p class="fs13 c-2 lh15">“Thank you. I am happy to wait until 11 June. Please keep the case open until I confirm receipt.”</p>
+          </div>
+          <div class="field mt14">
+            <span class="label">Add a note</span>
+            <div class="textarea ph mt4" style="min-height:64px">Record an action, a call or a decision…</div>
+            <div class="f g8 mt10">
+              <a class="btn btn-sm btn-outline" href="#">Save internal note</a>
+              <a class="btn btn-sm btn-outline" href="#"><i data-ic="msg"></i>Message both parties</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Case management</h3></div>
+        <div class="card-body">
+          <div class="field mb14"><span class="label">Assigned administrator</span><div class="select mt4">Amina Rashid</div></div>
+          <div class="field mb14"><span class="label">Priority</span><div class="select mt4">High</div></div>
+          <div class="field mb14"><span class="label">Status</span><div class="select mt4">Awaiting worker confirmation</div></div>
+          <div class="field"><span class="label">Follow-up date</span><div class="input mt4">11 June 2026</div></div>
+          <a class="btn btn-outline btn-block mt16" href="#">Update case</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Resolution</h3></div>
+        <div class="card-body">
+          <div class="field mb14">
+            <span class="label">Outcome</span>
+            <div class="fc g8 mt4">
+              <div class="bdr p12 f ac g10" style="border-color:var(--teal-500);background:var(--teal-050)">
+                <span class="radio on"></span><span class="fs13 fw6 c-teal">Resolved — employer to pay by agreed date</span></div>
+              <div class="bdr p12 f ac g10"><span class="radio"></span><span class="fs13 fw6 c-2">Resolved — no action required</span></div>
+              <div class="bdr p12 f ac g10"><span class="radio"></span><span class="fs13 fw6 c-2">Escalate — restrict employer account</span></div>
+              <div class="bdr p12 f ac g10"><span class="radio"></span><span class="fs13 fw6 c-2">Close — insufficient evidence</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Resolution summary <span class="c-3 fw5">(shared with both parties)</span></span>
+            <div class="textarea mt4" style="min-height:70px">Employer confirmed the approved amount of TZS 45,000 / shift will be paid on 11 June 2026. Case to be closed once the worker confirms receipt.</div>
+          </div>
+          <a class="btn btn-primary btn-block mt16" href="#"><i data-ic="checkc"></i>Resolve Case</a>
+        </div>
+        <div class="card-foot"><div class="f ac g8 fs12 c-3"><i data-ic="logs" data-w="14"></i>Resolution is recorded in the audit log and sent to both parties.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Case timeline</h3></div>
+        <div class="card-body">
+          <ul class="tl">
+            <li><div class="tt">Worker accepted the proposed date</div><div class="tm">9 Jun 2026, 18:30</div></li>
+            <li><div class="tt">Employer responded</div><div class="tm">9 Jun 2026, 14:02</div></li>
+            <li><div class="tt">Admin note added by Amina Rashid</div><div class="tm">9 Jun 2026, 09:15</div></li>
+            <li class="mut"><div class="tt">Case flagged high priority</div><div class="tm">8 Jun 2026, 16:40</div></li>
+            <li class="mut"><div class="tt">Case opened by Neema Mgaya</div><div class="tm">8 Jun 2026, 16:22</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Bookings &amp; Shifts — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="bookings"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Bookings &amp; Shifts"]' data-search="Search bookings"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Bookings &amp; shifts</h1>
+      <p class="psub">Every booking created from your staffing requests, from first request through to completion.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export</a>
+      <a class="btn btn-primary" href="#"><i data-ic="plus"></i>Post Staffing Request</a>
+    </div>
+  </div>
+
+  <div class="stats s5">
+    <div class="stat"><div class="sl"><i data-ic="briefcase"></i>Requested</div><div class="sv">4</div><div class="sm">Awaiting matches</div></div>
+    <div class="stat"><div class="sl"><i data-ic="target"></i>Matching</div><div class="sv">7</div><div class="sm">Candidates being reviewed</div></div>
+    <div class="stat"><div class="sl"><i data-ic="users"></i>Fully booked</div><div class="sv">9</div><div class="sm">Teams confirmed</div></div>
+    <div class="stat attn"><div class="sl"><i data-ic="clock"></i>Awaiting approval</div><div class="sv">3</div><div class="sm">Attendance to review</div></div>
+    <div class="stat"><div class="sl"><i data-ic="checkc"></i>Completed (June)</div><div class="sv">31</div><div class="sm">Approved and closed</div></div>
+  </div>
+
+  <div class="card">
+    <div style="padding:0 18px">
+      <div class="tabs">
+        <a href="#" class="on">All bookings <span class="cnt">54</span></a>
+        <a href="#">Upcoming <span class="cnt">11</span></a>
+        <a href="#">In progress <span class="cnt">3</span></a>
+        <a href="#">Awaiting attendance approval <span class="cnt">3</span></a>
+        <a href="#">Completed <span class="cnt">31</span></a>
+        <a href="#">Cancelled <span class="cnt">6</span></a>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="select" style="min-width:150px">All branches</div>
+      <div class="select" style="min-width:140px">All roles</div>
+      <div class="select" style="min-width:150px">All work types</div>
+      <div class="select" style="min-width:150px">This month</div>
+      <div class="sp"></div>
+      <div class="input-icon" style="width:220px"><i data-ic="search"></i><div class="input ph">Search worker or role</div></div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th>Booking</th><th>Worker</th><th>Branch</th><th>Date &amp; time</th><th>Pay basis</th><th class="num">Hours</th><th class="num">Cost</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Warehouse Assistant</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1148</span></td>
+          <td><div class="who"><span class="av av-xs av-1">BJ</span><span class="nm" style="font-size:13px">Bakari Juma</span></div></td>
+          <td>Ubungo DC</td>
+          <td class="tzs">Wed 10 Jun &middot; 08:00–16:00</td>
+          <td class="tzs">TZS 10,000 / hour</td>
+          <td class="num">8h 00m</td>
+          <td class="num strong tzs">TZS 80,000</td>
+          <td><span class="badge b-teal"><span class="dot"></span>In Progress</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Retail Promoter</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1147</span></td>
+          <td><div class="who"><span class="av av-xs av-2">NS</span><span class="nm" style="font-size:13px">Neema Salum</span></div></td>
+          <td>Mlimani City</td>
+          <td class="tzs">Wed 10 Jun &middot; 10:00–18:00</td>
+          <td class="tzs">TZS 45,000 / shift</td>
+          <td class="num">1 shift</td>
+          <td class="num strong tzs">TZS 45,000</td>
+          <td><span class="badge b-teal"><span class="dot"></span>In Progress</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Warehouse Assistant</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1142</span></td>
+          <td><div class="who"><span class="av av-xs av-2">NM</span><span class="nm" style="font-size:13px">Neema M.</span></div></td>
+          <td>Ubungo DC</td>
+          <td class="tzs">Tue 9 Jun &middot; 08:00–17:00</td>
+          <td class="tzs">TZS 10,000 / hour</td>
+          <td class="num">8h 12m</td>
+          <td class="num strong tzs">TZS 82,000</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Awaiting Approval</span></td>
+          <td class="t-r"><a class="row-link" href="#">Approve</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Loader</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1141</span></td>
+          <td><div class="who"><span class="av av-xs av-5">JS</span><span class="nm" style="font-size:13px">Juma Said</span></div></td>
+          <td>Mwanza Depot</td>
+          <td class="tzs">Tue 9 Jun &middot; 08:00–16:00</td>
+          <td class="tzs">TZS 60,000 / day</td>
+          <td class="num">1 day</td>
+          <td class="num strong tzs">TZS 60,000</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Awaiting Approval</span></td>
+          <td class="t-r"><a class="row-link" href="#">Approve</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Delivery Rider</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1155</span></td>
+          <td><div class="who"><span class="av av-xs av-4">YM</span><span class="nm" style="font-size:13px">Yusuf Mwinyi</span></div></td>
+          <td>Ubungo DC</td>
+          <td class="tzs">Fri 12 Jun &middot; 07:00–15:00</td>
+          <td class="tzs">TZS 55,000 / day</td>
+          <td class="num">1 day</td>
+          <td class="num strong tzs">TZS 55,000</td>
+          <td><span class="badge b-info">Upcoming</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Event Crew</span><span class="fs11-5 c-3" style="font-size:11.5px">SR-2026-0401</span></td>
+          <td><span class="c-3">20 workers requested</span></td>
+          <td>Mwanza Depot</td>
+          <td class="tzs">Mon 15 Jun &middot; 08:00–17:00</td>
+          <td class="tzs">TZS 60,000 / day</td>
+          <td class="num">—</td>
+          <td class="num c-3">—</td>
+          <td><span class="badge b-neutral">Requested</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Retail Promoter</span><span class="fs11-5 c-3" style="font-size:11.5px">SR-2026-0399</span></td>
+          <td><span class="c-3">2 of 8 confirmed</span></td>
+          <td>Mlimani City</td>
+          <td class="tzs">Sat 13 Jun &middot; 10:00–18:00</td>
+          <td class="tzs">TZS 45,000 / shift</td>
+          <td class="num">—</td>
+          <td class="num c-3">—</td>
+          <td><span class="badge b-info">Partially Filled</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Stock Counter</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1120</span></td>
+          <td><div class="who"><span class="av av-xs av-6">AM</span><span class="nm" style="font-size:13px">Asha Mohamed</span></div></td>
+          <td>Ubungo DC</td>
+          <td class="tzs">Fri 5 Jun &middot; 09:00–17:00</td>
+          <td class="tzs">TZS 48,000 / shift</td>
+          <td class="num">1 shift</td>
+          <td class="num strong tzs">TZS 48,000</td>
+          <td><span class="badge b-ok"><i data-ic="check"></i>Completed</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+        <tr>
+          <td><span class="strong" style="display:block;color:var(--ink)">Warehouse Assistant</span><span class="fs11-5 c-3" style="font-size:11.5px">BK-2026-1114</span></td>
+          <td><div class="who"><span class="av av-xs av-3">KM</span><span class="nm" style="font-size:13px">Kelvin Mrema</span></div></td>
+          <td>Ubungo DC</td>
+          <td class="tzs">Thu 4 Jun &middot; 08:00–17:00</td>
+          <td class="tzs">TZS 10,000 / hour</td>
+          <td class="num">—</td>
+          <td class="num c-3">—</td>
+          <td><span class="badge b-err">Cancelled</span></td>
+          <td class="t-r"><a class="row-link" href="#">Open</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Showing 9 of 54 bookings &middot; Cost is calculated from the pay basis and approved attendance</span>
+      <div class="f g6">
+        <span class="btn btn-sm btn-outline is-disabled"><i data-ic="chevleft"></i></span>
+        <span class="btn btn-sm btn-navy" style="min-width:32px">1</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">2</span>
+        <span class="btn btn-sm btn-outline" style="min-width:32px">3</span>
+        <span class="btn btn-sm btn-outline"><i data-ic="chevron"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

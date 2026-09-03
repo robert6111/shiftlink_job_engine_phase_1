@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Team &amp; Permissions — ShiftLink TZ Employer Portal</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .permtable td:not(:first-child){text-align:center}
+  .permtable th:not(:first-child){text-align:center}
+  .yes{color:var(--ok-fg);display:inline-flex}
+  .no{color:var(--ink-4);display:inline-flex}
+</style>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="team"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Company","Team &amp; Permissions"]' data-search="Search team members"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Team &amp; permissions</h1>
+      <p class="psub">Control who in your organisation can post staffing requests, confirm bookings, approve attendance and see cost records.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="shield"></i>Manage roles</a>
+      <a class="btn btn-primary" href="#"><i data-ic="plus"></i>Invite Member</a>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:0 22px;border-bottom:0">
+    <div class="tabs">
+      <a href="#">Company Profile</a>
+      <a href="#">Branches <span class="cnt">3</span></a>
+      <a href="#" class="on">Team &amp; Permissions <span class="cnt">5</span></a>
+      <a href="#">Verification</a>
+      <a href="#">Plan &amp; Billing</a>
+    </div>
+  </div>
+
+  <div class="card mb16" style="border-radius:0 0 var(--r-lg) var(--r-lg)">
+    <div class="toolbar">
+      <div class="input-icon" style="width:250px"><i data-ic="search"></i><div class="input ph">Search name or email</div></div>
+      <div class="select" style="min-width:150px">All roles</div>
+      <div class="select" style="min-width:150px">All branches</div>
+      <div class="sp"></div>
+      <span class="fs12-5 c-3">5 members &middot; 1 invitation pending</span>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>Team member</th><th>Role</th><th>Branch access</th><th>Permissions</th><th>Last active</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-3">AJ</span><span><span class="nm">Amina Juma</span><span class="mt">amina.juma@zanfast.co.tz</span></span></div></td>
+          <td><span class="badge b-navy" style="color:var(--navy-800);background:var(--navy-050);border-color:#D5DFEC">Company Admin</span></td>
+          <td>All branches</td>
+          <td class="c-2">Full access</td>
+          <td class="tzs">Today, 09:41</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-1">AK</span><span><span class="nm">Amani Kimaro</span><span class="mt">amani.kimaro@zanfast.co.tz</span></span></div></td>
+          <td><span class="badge b-teal">Branch Manager</span></td>
+          <td>Ubungo DC</td>
+          <td class="c-2">Requests, bookings, attendance</td>
+          <td class="tzs">Today, 08:15</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-4">SJ</span><span><span class="nm">Salma Juma</span><span class="mt">salma.juma@zanfast.co.tz</span></span></div></td>
+          <td><span class="badge b-teal">Branch Manager</span></td>
+          <td>Mlimani City</td>
+          <td class="c-2">Requests, bookings, attendance</td>
+          <td class="tzs">Yesterday, 17:02</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-5">DM</span><span><span class="nm">David Mroso</span><span class="mt">david.mroso@zanfast.co.tz</span></span></div></td>
+          <td><span class="badge b-gold">Finance</span></td>
+          <td>All branches</td>
+          <td class="c-2">Costs, invoices, reports</td>
+          <td class="tzs">Yesterday, 16:10</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td><div class="who"><span class="av av-sm av-6">GN</span><span><span class="nm">Grace Ndosi</span><span class="mt">grace.ndosi@zanfast.co.tz</span></span></div></td>
+          <td><span class="badge b-neutral">Recruiter</span></td>
+          <td>Ubungo DC, Mwanza Depot</td>
+          <td class="c-2">Requests, candidates, messaging</td>
+          <td class="tzs">8 Jun 2026</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr style="background:#FBFCFE">
+          <td><div class="who"><span class="av av-sm" style="background:#E4E9F0;color:var(--ink-3)"><i data-ic="mail" data-w="14"></i></span><span><span class="nm c-3">peter.mgaya@zanfast.co.tz</span><span class="mt">Invited 9 Jun 2026</span></span></div></td>
+          <td><span class="badge b-neutral">Recruiter</span></td>
+          <td>Mwanza Depot</td>
+          <td class="c-3">Awaiting acceptance</td>
+          <td class="c-3">—</td>
+          <td><span class="badge b-warn"><i data-ic="clock"></i>Invitation sent</span></td>
+          <td class="t-r"><a class="row-link" href="#">Resend</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h3>Role permissions</h3><div class="sub">What each role can do inside the employer portal</div></div>
+      <a class="btn btn-sm btn-outline" href="#"><i data-ic="pen"></i>Edit roles</a>
+    </div>
+    <table class="table permtable">
+      <thead><tr><th>Permission</th><th>Company Admin</th><th>Branch Manager</th><th>Recruiter</th><th>Finance</th></tr></thead>
+      <tbody>
+        <tr><td>Post and edit staffing requests</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>View candidate matches and profiles</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Shortlist and confirm bookings</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Message workers</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Approve attendance and timesheets</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Rate workers after a shift</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>View cost records and invoices</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td></tr>
+        <tr><td>View reports and insights</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td>Own branch</td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="yes"><i data-ic="check" data-w="16"></i></span></td></tr>
+        <tr><td>Manage branches</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+        <tr><td>Invite team members and set permissions</td>
+          <td><span class="yes"><i data-ic="check" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td>
+          <td><span class="no"><i data-ic="x" data-w="16"></i></span></td><td><span class="no"><i data-ic="x" data-w="16"></i></span></td></tr>
+      </tbody>
+    </table>
+    <div class="card-foot">
+      <div class="f ac g8 fs12-5 c-3"><i data-ic="shield" data-w="14"></i>Permissions are enforced on the server. Hiding a button is never the only control.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

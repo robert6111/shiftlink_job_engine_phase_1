@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Worker Dashboard — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+<style>
+  .w-body{overflow:hidden}
+  .scroll{flex:1;overflow:hidden;padding:14px 16px 8px;display:flex;flex-direction:column;gap:13px}
+</style>
+</head>
+<body class="pwa">
+<div class="device">
+
+  <div class="w-head grad" style="padding-bottom:16px">
+    <div data-part="statusbar"></div>
+    <div class="f ac jb">
+      <div class="f ac g11" style="gap:11px">
+        <span class="av av-lg av-2" style="border:2px solid rgba(255,255,255,.22)">JM</span>
+        <div>
+          <div class="fs17 fw7 c-w" style="font-size:17px;letter-spacing:-.02em">Juma M.</div>
+          <div class="f ac g6 mt2">
+            <span class="badge b-ok" style="height:19px;font-size:10.5px"><i data-ic="shieldcheck"></i>Verified</span>
+            <span class="fs11 c-w5">Dar es Salaam</span>
+          </div>
+        </div>
+      </div>
+      <span style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;flex:none">
+        <i data-ic="bell" data-w="18"></i>
+        <span style="position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#E0A93C;border:1.5px solid #0F2C4C"></span>
+      </span>
+    </div>
+
+    <div class="w-kpis mt14">
+      <div class="w-kpi"><div class="k">APPLICATIONS</div><div class="v">3</div></div>
+      <div class="w-kpi"><div class="k">CONFIRMED</div><div class="v">2</div></div>
+      <div class="w-kpi"><div class="k">RATING</div><div class="v">4.7 ★</div></div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="wcard" style="border-color:var(--teal-100);background:linear-gradient(180deg,#F3FAF9,#fff)">
+      <div class="f ac jb mb8">
+        <span class="fs11 fw7 c-teal" style="letter-spacing:.07em">NEXT CONFIRMED SHIFT</span>
+        <span class="badge b-ok"><span class="dot"></span>Confirmed</span>
+      </div>
+      <div class="fs15 fw65">Retail Assistant</div>
+      <div class="fs12-5 c-2 mt2">QuickMart Stores &middot; Mikocheni</div>
+      <div class="f g6 mt10"><span class="mini-tag"><i data-ic="cal"></i>Today</span><span class="mini-tag"><i data-ic="clock"></i>10:00–18:00</span></div>
+      <div class="f ac jb mt12" style="padding-top:11px;border-top:1px solid var(--line-2)">
+        <span class="fs15 fw75 tzs">TZS 6,000 <span class="fs12 fw5 c-3">/ hour</span></span>
+        <a class="btn btn-sm btn-primary" href="#"><i data-ic="clock"></i>Check In</a>
+      </div>
+    </div>
+
+    <div class="w-quick" style="gap:7px">
+      <a href="#"><span class="qi"><i data-ic="target"></i></span><span class="ql">Recommended</span></a>
+      <a href="#"><span class="qi"><i data-ic="pin"></i></span><span class="ql">Nearby work</span></a>
+      <a href="#"><span class="nb">3</span><span class="qi"><i data-ic="inbox"></i></span><span class="ql">Applications</span></a>
+      <a href="#"><span class="qi"><i data-ic="cal"></i></span><span class="ql">Confirmed</span></a>
+      <a href="#"><span class="qi"><i data-ic="wallet"></i></span><span class="ql">Earnings</span></a>
+      <a href="#"><span class="nb">3</span><span class="qi"><i data-ic="msg"></i></span><span class="ql">Messages</span></a>
+      <a href="#"><span class="qi"><i data-ic="filetext"></i></span><span class="ql">Documents</span></a>
+      <a href="#"><span class="qi"><i data-ic="star"></i></span><span class="ql">Ratings</span></a>
+    </div>
+
+    <div>
+      <div class="w-sec-t mb8"><h3>Recommended for you</h3><a href="#">See all</a></div>
+      <div class="shift-card">
+        <div class="f as jb g10">
+          <div class="fl1">
+            <h4>Hotel Cleaner</h4>
+            <div class="sc-co">Kilimanjaro Hotel &middot; Mikocheni &middot; 1.2 km</div>
+          </div>
+          <span class="matchpill"><i data-ic="target"></i>96%</span>
+        </div>
+        <div class="sc-meta">
+          <span class="mini-tag"><i data-ic="cal"></i>Thu 11 Jun</span>
+          <span class="mini-tag"><i data-ic="clock"></i>09:00–15:00</span>
+          <span class="mini-tag"><i data-ic="briefcase"></i>Shift-based</span>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-pay tzs">TZS 40,000 <span class="basis">/ shift</span></span>
+          <a class="btn btn-sm btn-outline" href="#">View Shift</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wcard p0">
+      <div class="f ac jb p14" style="padding-bottom:11px"><h3 style="font-size:14px">Nearby work</h3><a class="fs12-5 fw6 c-teal" href="#">See all</a></div>
+      <div class="w-listrow" style="border-top:1px solid var(--line-2)">
+        <span class="ci"><i data-ic="cart"></i></span>
+        <div class="lr-m"><div class="lr-t">Store Assistant</div><div class="lr-s">Sinza &middot; 3.1 km &middot; Sat 13 Jun</div></div>
+        <div class="lr-r"><div class="fs13 fw7 tzs">TZS 38,000</div><div class="fs11 c-3">/ shift</div></div>
+      </div>
+      <div class="w-listrow">
+        <span class="ci"><i data-ic="box"></i></span>
+        <div class="lr-m"><div class="lr-t">Warehouse Picker</div><div class="lr-s">Ubungo &middot; 4.0 km &middot; Mon 15 Jun</div></div>
+        <div class="lr-r"><div class="fs13 fw7 tzs">TZS 60,000</div><div class="fs11 c-3">/ day</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div data-part="worker-nav" data-active="home"></div>
+</div>
+</body></html>

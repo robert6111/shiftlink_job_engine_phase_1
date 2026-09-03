@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Employer Dashboard — ShiftLink TZ</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="dashboard"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Dashboard"]' data-search="Search requests or workers" data-alerts="6"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Welcome back, ZanFast Logistics Ltd</h1>
+      <p class="psub">Wednesday 10 June 2026 &middot; Here is what needs your attention today.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="cal"></i>View Bookings</a>
+      <a class="btn btn-primary" href="#"><i data-ic="plus"></i>Post Staffing Request</a>
+    </div>
+  </div>
+
+  <div class="stats s5">
+    <div class="stat">
+      <div class="sl"><i data-ic="briefcase"></i>Active staffing requests</div>
+      <div class="sv">8</div>
+      <div class="sm">3 still filling</div>
+    </div>
+    <div class="stat">
+      <div class="sl"><i data-ic="inbox"></i>Pending applications</div>
+      <div class="sv">18</div>
+      <div class="sm">Across 4 requests</div>
+    </div>
+    <div class="stat">
+      <div class="sl"><i data-ic="users"></i>Confirmed workers</div>
+      <div class="sv">23</div>
+      <div class="sm">For the next 7 days</div>
+    </div>
+    <div class="stat">
+      <div class="sl"><i data-ic="cal"></i>Upcoming shifts</div>
+      <div class="sv">11</div>
+      <div class="sm">Next starts today 14:00</div>
+    </div>
+    <div class="stat attn">
+      <div class="sl"><i data-ic="clock"></i>Attendance to approve</div>
+      <div class="sv">3</div>
+      <div class="sm"><span class="c-gold fw6">Action needed</span></div>
+    </div>
+  </div>
+
+  <div class="cols c-2-1">
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Needs your attention</h3><div class="sub">Items waiting on someone in your team</div></div>
+          <a class="btn btn-sm btn-outline" href="#">View all</a>
+        </div>
+        <div style="padding:14px 18px">
+          <div class="queue" style="border-color:var(--gold-100);background:#FFFDF8">
+            <span class="qi" style="background:var(--gold-050);color:var(--gold-600)"><i data-ic="clock"></i></span>
+            <div><div class="qt">Attendance waiting for approval</div><div class="qs">Warehouse Assistant &middot; shift completed Tue 9 Jun</div></div>
+            <div class="qn"><b>3</b><span>workers</span></div>
+            <a class="btn btn-sm btn-primary" style="margin-left:14px" href="#">Review</a>
+          </div>
+          <div class="queue">
+            <span class="qi" style="background:var(--info-bg);color:var(--info-fg)"><i data-ic="inbox"></i></span>
+            <div><div class="qt">New applications to review</div><div class="qs">Delivery Rider &middot; Retail Promoter &middot; Event Crew</div></div>
+            <div class="qn"><b>18</b><span>applicants</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Shortlist</a>
+          </div>
+          <div class="queue">
+            <span class="qi" style="background:var(--teal-050);color:var(--teal-700)"><i data-ic="target"></i></span>
+            <div><div class="qt">Matched candidates ready to book</div><div class="qs">Warehouse Assistant &middot; 15 workers requested, 11 confirmed</div></div>
+            <div class="qn"><b>24</b><span>matches</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Open</a>
+          </div>
+          <div class="queue" style="margin-bottom:0">
+            <span class="qi" style="background:var(--gold-050);color:var(--gold-600)"><i data-ic="star"></i></span>
+            <div><div class="qt">Workers waiting to be rated</div><div class="qs">Completed shifts from 5–9 June</div></div>
+            <div class="qn"><b>6</b><span>workers</span></div>
+            <a class="btn btn-sm btn-outline" style="margin-left:14px" href="#">Rate</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Recent staffing requests</h3></div>
+          <a class="btn btn-sm btn-outline" href="#">All requests</a>
+        </div>
+        <table class="table">
+          <thead><tr><th>Role</th><th>Branch</th><th>Date &amp; time</th><th>Filled</th><th>Pay</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="strong">Warehouse Assistant</td>
+              <td>Ubungo DC</td>
+              <td class="tzs">Thu 11 Jun &middot; 08:00–17:00</td>
+              <td><div class="f ac g8"><span class="meter" style="width:56px"><i style="width:73%"></i></span><span class="fs12 fw6 c-1">11/15</span></div></td>
+              <td class="tzs strong">TZS 10,000 <span class="c-3 fw5">/ hour</span></td>
+              <td><span class="badge b-info">Partially Filled</span></td>
+              <td class="t-r"><a class="row-link" href="#">Open</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Delivery Rider</td>
+              <td>Ubungo DC</td>
+              <td class="tzs">Fri 12 Jun &middot; 07:00–15:00</td>
+              <td><div class="f ac g8"><span class="meter" style="width:56px"><i style="width:100%"></i></span><span class="fs12 fw6 c-1">6/6</span></div></td>
+              <td class="tzs strong">TZS 55,000 <span class="c-3 fw5">/ day</span></td>
+              <td><span class="badge b-ok">Fully Booked</span></td>
+              <td class="t-r"><a class="row-link" href="#">Open</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Retail Promoter</td>
+              <td>Mlimani City</td>
+              <td class="tzs">Sat 13 Jun &middot; 10:00–18:00</td>
+              <td><div class="f ac g8"><span class="meter" style="width:56px"><i style="width:25%"></i></span><span class="fs12 fw6 c-1">2/8</span></div></td>
+              <td class="tzs strong">TZS 45,000 <span class="c-3 fw5">/ shift</span></td>
+              <td><span class="badge b-teal">Matching</span></td>
+              <td class="t-r"><a class="row-link" href="#">Open</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Event Crew</td>
+              <td>Mwanza Depot</td>
+              <td class="tzs">Mon 15 Jun &middot; 08:00–17:00</td>
+              <td><div class="f ac g8"><span class="meter" style="width:56px"><i style="width:0%"></i></span><span class="fs12 fw6 c-1">0/20</span></div></td>
+              <td class="tzs strong">TZS 60,000 <span class="c-3 fw5">/ day</span></td>
+              <td><span class="badge b-neutral">Requested</span></td>
+              <td class="t-r"><a class="row-link" href="#">Open</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="fc g16">
+
+      <div class="card">
+        <div class="card-head"><h3>Today's shifts</h3><span class="badge b-teal">3 running</span></div>
+        <div>
+          <div class="list-item">
+            <span class="av av-sm av-1">BJ</span>
+            <div class="li-main"><div class="li-t">Bakari Juma</div><div class="li-s">Warehouse Assistant</div><div class="li-s">08:00–16:00</div></div>
+            <div class="li-r"><span class="badge b-ok"><span class="dot"></span>Checked in</span></div>
+          </div>
+          <div class="list-item">
+            <span class="av av-sm av-2">NS</span>
+            <div class="li-main"><div class="li-t">Neema Salum</div><div class="li-s">Retail Promoter</div><div class="li-s">10:00–18:00</div></div>
+            <div class="li-r"><span class="badge b-ok"><span class="dot"></span>Checked in</span></div>
+          </div>
+          <div class="list-item">
+            <span class="av av-sm av-4">YM</span>
+            <div class="li-main"><div class="li-t">Yusuf Mwinyi</div><div class="li-s">Event Crew</div><div class="li-s">14:00–22:00</div></div>
+            <div class="li-r"><span class="badge b-neutral">Starts 14:00</span></div>
+          </div>
+        </div>
+        <div class="card-foot"><a class="fs12-5 fw6 c-teal" href="#">Open attendance board</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Company status</h3></div>
+        <div class="card-body">
+          <div class="f ac jb mb12">
+            <span class="fs13 c-2">Verification</span>
+            <span class="badge b-ok"><i data-ic="shieldcheck"></i>Approved</span>
+          </div>
+          <div class="f ac jb mb12">
+            <span class="fs13 c-2">Plan</span>
+            <span class="badge b-neutral">Business</span>
+          </div>
+          <div class="f ac jb mb12">
+            <span class="fs13 c-2">Branches</span>
+            <span class="fs13 fw65">3 active</span>
+          </div>
+          <div class="f ac jb">
+            <span class="fs13 c-2">Team members</span>
+            <span class="fs13 fw65">5 users</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Recent activity</h3></div>
+        <div class="card-body">
+          <ul class="tl">
+            <li><div class="tt">Neema Salum checked in for Retail Promoter</div><div class="tm">10:02 &middot; Mlimani City</div></li>
+            <li><div class="tt">You confirmed 4 workers for Delivery Rider</div><div class="tm">09:20 &middot; by Amina Juma</div></li>
+            <li class="mut"><div class="tt">18 new applications received</div><div class="tm">Yesterday 17:44</div></li>
+            <li class="mut"><div class="tt">Attendance approved for 5 workers</div><div class="tm">Yesterday 16:10 &middot; by David Mroso</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

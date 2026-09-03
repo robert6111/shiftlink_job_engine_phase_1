@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Branches — ShiftLink TZ Employer Portal</title>
+<link rel="stylesheet" href="../assets/app.css"><script src="../assets/shell.js"></script>
+</head>
+<body>
+<div class="app">
+<div data-part="emp-side" data-active="branches"></div>
+<div class="main">
+<div data-part="topbar" data-crumbs='["Employer Portal","Company","Branches"]' data-search="Search branches"></div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Branches</h1>
+      <p class="psub">Sites where ZanFast Logistics Ltd books temporary workers. Staffing requests, bookings and costs are tracked per branch.</p>
+    </div>
+    <div class="page-act">
+      <a class="btn btn-outline" href="#"><i data-ic="download"></i>Export</a>
+      <a class="btn btn-primary" href="#"><i data-ic="plus"></i>Add Branch</a>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:0 22px;border-bottom:0">
+    <div class="tabs">
+      <a href="#">Company Profile</a>
+      <a href="#" class="on">Branches <span class="cnt">3</span></a>
+      <a href="#">Team &amp; Permissions <span class="cnt">5</span></a>
+      <a href="#">Verification</a>
+      <a href="#">Plan &amp; Billing</a>
+    </div>
+  </div>
+
+  <div class="card" style="border-radius:0 0 var(--r-lg) var(--r-lg)">
+    <div class="toolbar">
+      <div class="input-icon" style="width:250px"><i data-ic="search"></i><div class="input ph">Search branch or city</div></div>
+      <div class="select" style="min-width:140px">All cities</div>
+      <div class="select" style="min-width:140px">All statuses</div>
+      <div class="sp"></div>
+      <span class="fs12-5 c-3">3 branches &middot; 2 cities</span>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th>Branch</th><th>Location</th><th>Contact</th><th>Branch manager</th><th class="num">Active requests</th><th class="num">Bookings (June)</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="who"><span class="av av-sm av-sq av-1"><i data-ic="building" data-w="15"></i></span>
+              <span><span class="nm">Ubungo Distribution Centre</span><span class="mt">Head office &middot; BR-001</span></span></div>
+          </td>
+          <td>Plot 44, Nelson Mandela Road<br><span class="c-3">Ubungo, Dar es Salaam</span></td>
+          <td>+255 22 246 8800<br><span class="c-3">ubungo@zanfast.co.tz</span></td>
+          <td><div class="who"><span class="av av-xs av-3">AK</span><span class="nm" style="font-size:13px">Amani Kimaro</span></div></td>
+          <td class="num strong">5</td>
+          <td class="num">38</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="who"><span class="av av-sm av-sq av-2"><i data-ic="building" data-w="15"></i></span>
+              <span><span class="nm">Mlimani City Store</span><span class="mt">Retail site &middot; BR-002</span></span></div>
+          </td>
+          <td>Mlimani City Mall, Sam Nujoma Road<br><span class="c-3">Ubungo, Dar es Salaam</span></td>
+          <td>+255 22 246 8814<br><span class="c-3">mlimani@zanfast.co.tz</span></td>
+          <td><div class="who"><span class="av av-xs av-4">SJ</span><span class="nm" style="font-size:13px">Salma Juma</span></div></td>
+          <td class="num strong">2</td>
+          <td class="num">16</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="who"><span class="av av-sm av-sq av-6"><i data-ic="building" data-w="15"></i></span>
+              <span><span class="nm">Mwanza Depot</span><span class="mt">Regional depot &middot; BR-003</span></span></div>
+          </td>
+          <td>Nyerere Road Industrial Area<br><span class="c-3">Nyamagana, Mwanza</span></td>
+          <td>+255 28 250 1180<br><span class="c-3">mwanza@zanfast.co.tz</span></td>
+          <td><div class="who"><span class="av av-xs av-5">DM</span><span class="nm" style="font-size:13px">David Mroso</span></div></td>
+          <td class="num strong">1</td>
+          <td class="num">14</td>
+          <td><span class="badge b-ok"><span class="dot"></span>Active</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="who"><span class="av av-sm av-sq av-3" style="opacity:.6"><i data-ic="building" data-w="15"></i></span>
+              <span><span class="nm">Arusha Cross-Dock</span><span class="mt">Seasonal site &middot; BR-004</span></span></div>
+          </td>
+          <td>Njiro Road<br><span class="c-3">Arusha</span></td>
+          <td>—<br><span class="c-3">Not configured</span></td>
+          <td><span class="c-3">Not assigned</span></td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td><span class="badge b-neutral">Inactive</span></td>
+          <td class="t-r"><a class="row-link" href="#">Manage</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-foot f ac jb">
+      <span class="fs12-5 c-3">Branch managers can create and manage staffing requests for their own branch only.</span>
+      <a class="btn btn-sm btn-outline" href="#"><i data-ic="plus"></i>Add Branch</a>
+    </div>
+  </div>
+
+  <div class="cols c-1-1 mt16">
+    <div class="card">
+      <div class="card-head"><h3>Staffing activity by branch</h3><span class="fs12-5 c-3">June 2026</span></div>
+      <div class="card-body">
+        <div class="fc g14">
+          <div class="bar-row"><span class="bl">Ubungo DC</span><span class="meter"><i style="width:100%"></i></span><span class="bv">38 bookings</span></div>
+          <div class="bar-row"><span class="bl">Mlimani City</span><span class="meter"><i style="width:42%"></i></span><span class="bv">16 bookings</span></div>
+          <div class="bar-row"><span class="bl">Mwanza Depot</span><span class="meter"><i style="width:37%"></i></span><span class="bv">14 bookings</span></div>
+          <div class="bar-row"><span class="bl">Arusha Cross-Dock</span><span class="meter"><i style="width:0%"></i></span><span class="bv">0 bookings</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Approved cost by branch</h3><span class="fs12-5 c-3">June 2026</span></div>
+      <table class="table">
+        <thead><tr><th>Branch</th><th class="num">Bookings</th><th class="num">Approved cost</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Ubungo DC</td><td class="num">38</td><td class="num strong tzs">TZS 3,410,000</td></tr>
+          <tr><td class="strong">Mlimani City</td><td class="num">16</td><td class="num strong tzs">TZS 1,069,000</td></tr>
+          <tr><td class="strong">Mwanza Depot</td><td class="num">14</td><td class="num strong tzs">TZS 1,280,000</td></tr>
+          <tr><td class="strong" style="color:var(--ink)">Total</td><td class="num strong">68</td><td class="num strong tzs">TZS 5,759,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>
