@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShiftLink TZ — Getting Started</title>
+<style>
+  :root{
+    --navy-900:#06192F; --navy-800:#0A2342; --navy-700:#123256; --navy-050:#EDF2F8;
+    --teal-700:#0A6B67; --teal-600:#0C807B; --teal-500:#109C95; --teal-100:#CFE9E7; --teal-050:#EAF5F4;
+    --gold-600:#A9761F; --gold-500:#C99A3B; --gold-050:#FBF5E9;
+    --ink:#10233A; --ink-2:#42566F; --ink-3:#6E8098; --ink-4:#93A2B5;
+    --line:#DFE6EF; --line-2:#EDF1F6; --bg:#F4F6FA;
+    --ok-fg:#146A50; --ok-bg:#E6F4EE; --ok-bd:#BFE2D4;
+    --warn-fg:#8A5A0B; --warn-bg:#FDF3E0; --warn-bd:#F0DDB6;
+    --err-fg:#A62520; --err-bg:#FCECEA; --err-bd:#F3CFCB;
+  }
+
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:"Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color:var(--ink); font-size:10.2pt; line-height:1.55;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
+
+  /* ---------- cover ---------- */
+  .cover{
+    background:linear-gradient(158deg,var(--navy-900),var(--navy-800) 55%,var(--navy-700));
+    color:#fff; padding:26mm 16mm; margin:-16mm -15mm 10mm; position:relative; overflow:hidden;
+  }
+  .cover::after{
+    content:""; position:absolute; right:-40mm; top:-50mm; width:130mm; height:130mm; border-radius:50%;
+    background:radial-gradient(circle, rgba(16,156,149,.30), rgba(16,156,149,0) 68%);
+  }
+  .cover > *{position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:9px;margin-bottom:22mm}
+  .brand .mk{
+    width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.20);display:flex;align-items:center;justify-content:center;
+  }
+  .brand .mk svg{width:14px;height:14px;stroke:#7FD3CE;fill:none;stroke-width:2;stroke-linecap:round}
+  .brand .tx{font-size:14pt;font-weight:700;color:#fff}
+  .brand .tx em{color:#7FD3CE;font-style:normal}
+  .cover h1{font-size:27pt;color:#fff;margin-bottom:6mm}
+  .cover p{font-size:11.5pt;color:rgba(255,255,255,.76);max-width:120mm;line-height:1.6}
+  .cover .meta{
+    margin-top:14mm;padding-top:6mm;border-top:1px solid rgba(255,255,255,.16);
+    font-size:9pt;color:rgba(255,255,255,.62);display:flex;gap:14mm;flex-wrap:wrap;
+  }
+  .cover .meta b{color:rgba(255,255,255,.9);font-weight:600;display:block;margin-bottom:1mm}
+
+  /* ---------- structure ---------- */
+  section{margin-bottom:9mm}
+  .step{break-inside:avoid;margin-bottom:8mm}
+
+  h2{
+    font-size:14pt;color:var(--navy-800);margin-bottom:4mm;padding-bottom:2.5mm;
+    border-bottom:2px solid var(--teal-500);display:flex;align-items:baseline;gap:3mm;
+  }
+  h2 .n{
+    font-size:9pt;font-weight:700;color:#fff;background:var(--teal-600);
+    width:6.5mm;height:6.5mm;border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;flex:none;line-height:1;
+  }
+  h3{font-size:10.8pt;color:var(--navy-800);margin:5mm 0 2.5mm}
+
+  p{margin-bottom:3mm;color:var(--ink-2)}
+  p.lead{color:var(--ink);font-size:10.6pt}
+  strong{color:var(--ink);font-weight:650}
+
+  ul,ol{margin:0 0 3mm 5mm;color:var(--ink-2)}
+  li{margin-bottom:1.8mm}
+
+  code{
+    font-family:"Cascadia Mono","Consolas","SF Mono",monospace;font-size:9pt;
+    background:var(--navy-050);color:var(--navy-800);padding:.5mm 1.4mm;border-radius:2px;
+  }
+
+  pre{
+    background:var(--navy-900);color:#D7E3F0;border-radius:5px;padding:4mm 5mm;
+    font-family:"Cascadia Mono","Consolas","SF Mono",monospace;font-size:9pt;line-height:1.7;
+    margin:2.5mm 0 4mm;overflow-wrap:break-word;break-inside:avoid;
+  }
+  pre .c{color:#7E93AC}
+  pre .p{color:#7FD3CE}
+
+  table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:2mm 0 4mm;break-inside:avoid}
+  th{
+    text-align:left;font-size:7.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-3);background:#F8FAFC;padding:2.4mm 3mm;border-bottom:1px solid var(--line);
+  }
+  td{padding:2.6mm 3mm;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+  td b{color:var(--ink);font-weight:650}
+  td code{font-size:8.4pt}
+  tr:last-child td{border-bottom:0}
+
+  .note{
+    display:flex;gap:3mm;padding:3.5mm 4mm;border-radius:5px;font-size:9.2pt;line-height:1.55;
+    margin:3mm 0 4mm;break-inside:avoid;border:1px solid;
+  }
+  .note .t{font-weight:650;display:block;margin-bottom:1mm}
+  .note.info{background:var(--teal-050);border-color:var(--teal-100);color:var(--teal-700)}
+  .note.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-fg)}
+  .note.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-fg)}
+  .note.gold{background:var(--gold-050);border-color:#EFDEBC;color:var(--gold-600)}
+  .note .ic{font-size:11pt;line-height:1.2;flex:none}
+
+  .url{
+    display:block;background:var(--teal-050);border:1px solid var(--teal-100);border-radius:5px;
+    padding:4mm;text-align:center;font-family:"Cascadia Mono","Consolas",monospace;
+    font-size:12pt;font-weight:600;color:var(--teal-700);margin:3mm 0 4mm;
+  }
+
+  .cols{display:flex;gap:6mm}
+  .cols > *{flex:1}
+
+  .pill{
+    display:inline-block;font-size:7.8pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:.8mm 2.2mm;border-radius:3px;
+  }
+  .pill.w{background:var(--teal-050);color:var(--teal-700)}
+  .pill.e{background:var(--navy-050);color:var(--navy-700)}
+  .pill.a{background:var(--gold-050);color:var(--gold-600)}
+
+  .foot{
+    margin-top:10mm;padding-top:4mm;border-top:1px solid var(--line);
+    font-size:8.4pt;color:var(--ink-4);display:flex;justify-content:space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="brand">
+    <span class="mk"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></span>
+    <span class="tx">ShiftLink<em> TZ</em></span>
+  </div>
+
+  <h1>Getting Started</h1>
+  <p>How to run the ShiftLink TZ Phase 1 application on your own machine and open it in a browser.</p>
+
+  <div class="meta">
+    <span><b>Phase</b>1 — flexible staffing platform</span>
+    <span><b>Stack</b>Laravel 13 · PHP 8.4</span>
+    <span><b>Audience</b>Anyone reviewing the build</span>
+  </div>
+</div>
+
+<section>
+  <p class="lead">Everything you need is already in this repository. There is no build step, no Node
+  toolchain and nothing to compile — the application is started with a single command.</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">1</span> Check what you need</h2>
+
+  <p>Open a terminal and confirm PHP is available:</p>
+
+  <pre>php -v
+composer -V</pre>
+
+  <p>You need <strong>PHP 8.2 or newer</strong> (this build was made on 8.4) with the
+  <code>pdo_sqlite</code>, <code>mbstring</code>, <code>openssl</code> and <code>fileinfo</code>
+  extensions — all of which ship enabled with a standard PHP install.</p>
+
+  <div class="note info">
+    <span class="ic">›</span>
+    <div><span class="t">No database server needed to look around</span>
+    The demo runs on a SQLite file that lives inside the project. MySQL is the production target,
+    but you do not need it to open the application and click through it.</div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span> Install once</h2>
+
+  <p>From the application folder, install the PHP dependencies and prepare the demo database.
+  You only ever do this the first time.</p>
+
+  <pre><span class="c"># Windows</span>
+cd C:\Users\user\Desktop\shiftlink\shiftlink-app
+
+composer install
+php artisan key:generate
+php artisan migrate:fresh --seed</pre>
+
+  <p>The last command builds the database and fills it with realistic demonstration data: four
+  companies, eight workers, published shifts, applications, confirmed bookings, a shift in progress,
+  completed attendance, earnings, ratings and a dispute case. It takes around fifteen seconds.</p>
+
+  <div class="note ok">
+    <span class="ic">✓</span>
+    <div><span class="t">You will know it worked when you see</span>
+    <code>Demo data ready. Every demo account uses the password: password</code></div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span> Start the server</h2>
+
+  <pre>php artisan serve --port=8765</pre>
+
+  <p>Leave that terminal window open — closing it stops the site. Then open your browser at:</p>
+
+  <span class="url">http://127.0.0.1:8765</span>
+
+  <div class="note warn">
+    <span class="ic">!</span>
+    <div><span class="t">Any port works, but 8765 is the one to use</span>
+    The bundled checking tools (<code>tools/smoke.php</code> and <code>tools/visual_qa.py</code>)
+    expect port 8765. If that port is already busy on your machine, use
+    <code>--port=8000</code> and pass the address to those tools with <code>--base</code>.</div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">4</span> Sign in</h2>
+
+  <p>Every demonstration account uses the password <strong>password</strong>. You can sign in with
+  either the email address or the phone number.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:23mm">Role</th><th style="width:52mm">Sign in with</th><th>What this account shows you</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill w">Worker</span></td>
+        <td><b>+255713000201</b><br>Juma Mwangosi</td>
+        <td>The mobile app: a shift running right now, a completed shift, an upcoming booking, recommended shifts with match scores, earnings and ratings.</td>
+      </tr>
+      <tr>
+        <td><span class="pill e">Employer</span></td>
+        <td><b>amina.juma@zanfast.co.tz</b><br>ZanFast Logistics Ltd</td>
+        <td>Full company access: staffing requests, candidate matching, shortlisting, team confirmation, bookings, attendance waiting for approval, costs and reports.</td>
+      </tr>
+      <tr>
+        <td><span class="pill e">Employer</span></td>
+        <td><b>peter.massawe@zanfast.co.tz</b><br>Finance role</td>
+        <td>The same company through a narrower role — costs and reports only. Useful for seeing that permissions are genuinely enforced, not just hidden.</td>
+      </tr>
+      <tr>
+        <td><span class="pill a">Admin</span></td>
+        <td><b>admin@shiftlinktz.co.tz</b><br>Joseph Mtei</td>
+        <td>Worker verification queue, employer approvals, request moderation, matching rules, matching history, disputes, audit log and system status.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note warn">
+    <span class="ic">!</span>
+    <div><span class="t">These accounts are for demonstration only</span>
+    They are created by <code>DemoDataSeeder</code>, which is blocked from running in a production
+    environment. A real deployment starts with no demo accounts at all.</div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">5</span> Worth looking at first</h2>
+
+  <h3>The public website</h3>
+  <p>Start at <code>/</code> and <code>/find-work</code>. Two things to notice: no job listings appear
+  until you actually search or pick a filter — the public site is discovery-first, not a feed — and
+  no match percentage appears anywhere while you are signed out. Personalised matching begins only
+  after a worker signs in.</p>
+
+  <h3>The worker app at phone size</h3>
+  <p>The worker portal is a progressive web app designed for a phone. To see it as intended, open
+  your browser's developer tools (<code>F12</code>), switch on the device toolbar
+  (<code>Ctrl</code> + <code>Shift</code> + <code>M</code>) and set the viewport to
+  <strong>390 × 844</strong>.</p>
+
+  <h3>Why a candidate scored what they scored</h3>
+  <p>Sign in as the employer, open a staffing request, choose <strong>Candidate Matches</strong> and
+  select <em>Why this match?</em> on anyone in the list. Every score breaks down into the six approved
+  factors — skills 30, experience 18, availability 18, location 14, documents 10, rating 10 — with the
+  reason recorded for each. Nothing is a black box.</p>
+
+  <h3>What the platform does not pretend to do</h3>
+  <p>Sign in as the administrator and open <strong>System Status</strong>. SMS, WhatsApp and payments
+  are reported as <em>Not configured</em>, because no provider is integrated in Phase 1. The screen
+  describes reality rather than showing a reassuring green tick.</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">6</span> Everyday commands</h2>
+
+  <table>
+    <thead><tr><th style="width:62mm">Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>php artisan serve --port=8765</code></td><td>Starts the site. Leave the window open.</td></tr>
+      <tr><td><code>php artisan migrate:fresh --seed</code></td><td>Rebuilds the database from scratch with fresh demo data. Wipes anything you changed.</td></tr>
+      <tr><td><code>php artisan test</code></td><td>Runs the whole test suite — 130 tests covering matching, pay, security and the full booking lifecycle.</td></tr>
+      <tr><td><code>php tools/smoke.php all</code></td><td>Requests all 111 screens as each role and reports any that fail. Needs the server running.</td></tr>
+      <tr><td><code>python tools/visual_qa.py</code></td><td>Compares the live application against the approved design screenshots. Needs the server running, plus Python with Playwright and Pillow.</td></tr>
+      <tr><td><code>php artisan view:clear</code></td><td>Clears compiled templates if a page looks stale after an edit.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step">
+  <h2><span class="n">7</span> If something does not work</h2>
+
+  <table>
+    <thead><tr><th style="width:56mm">What you see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>“php is not recognised”</b></td>
+        <td>PHP is not on your PATH. Install PHP 8.2+ and reopen the terminal, or run it by its full path.</td>
+      </tr>
+      <tr>
+        <td><b>“Failed to listen on 127.0.0.1:8765”</b></td>
+        <td>Something else is using that port. Start with <code>--port=8000</code> instead and browse to <code>http://127.0.0.1:8000</code>.</td>
+      </tr>
+      <tr>
+        <td><b>“No application encryption key has been specified”</b></td>
+        <td>Run <code>php artisan key:generate</code>.</td>
+      </tr>
+      <tr>
+        <td><b>An empty site, or “no results” everywhere</b></td>
+        <td>The database has no demo data. Run <code>php artisan migrate:fresh --seed</code>.</td>
+      </tr>
+      <tr>
+        <td><b>“database file does not exist”</b></td>
+        <td>Create it, then seed: <code>php artisan migrate:fresh --seed</code> will build it for you.</td>
+      </tr>
+      <tr>
+        <td><b>Sign-in says the details do not match</b></td>
+        <td>The password is <code>password</code>, all lower case. Phone numbers must include the country code, e.g. <code>+255713000201</code>.</td>
+      </tr>
+      <tr>
+        <td><b>A page looks unstyled</b></td>
+        <td>Run <code>php artisan view:clear</code>, then reload with <code>Ctrl</code> + <code>F5</code> to bypass the browser cache.</td>
+      </tr>
+      <tr>
+        <td><b>Changes to a page are not showing</b></td>
+        <td><code>php artisan view:clear</code>. Blade templates are compiled and cached.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step">
+  <h2><span class="n">8</span> Moving to a real server</h2>
+
+  <p>The demo runs on SQLite for convenience. Production targets <strong>MySQL 8</strong>, which is
+  already configured — copy <code>.env.example</code> to <code>.env</code> and fill in the real
+  values.</p>
+
+  <pre><span class="p">APP_ENV</span>=production
+<span class="p">APP_DEBUG</span>=false          <span class="c"># must be false, or errors leak internals</span>
+<span class="p">APP_KEY</span>=                <span class="c"># php artisan key:generate</span>
+<span class="p">APP_URL</span>=https://your-domain
+
+<span class="p">DB_CONNECTION</span>=mysql
+<span class="p">DB_HOST</span>=127.0.0.1
+<span class="p">DB_DATABASE</span>=shiftlink_tz
+<span class="p">DB_USERNAME</span>=shiftlink
+<span class="p">DB_PASSWORD</span>=</pre>
+
+  <p>Then run the migrations against the real database, serve the site over HTTPS so the secure
+  session cookie takes effect, and run a queue worker so match recalculation happens in the
+  background:</p>
+
+  <pre>php artisan migrate --force
+php artisan queue:work</pre>
+
+  <div class="note gold">
+    <span class="ic">◆</span>
+    <div><span class="t">Do not seed demo data in production</span>
+    <code>DemoDataSeeder</code> refuses to run outside development, so
+    <code>php artisan migrate --force</code> creates the schema and nothing else. Create the first
+    administrator through <code>AdministratorSeeder</code> or directly, then use the admin portal.</div>
+  </div>
+
+  <p>The full list of pre-launch conditions is in <code>DELIVERY_REPORT.md</code>, section 11.</p>
+</section>
+
+<div class="foot">
+  <span>ShiftLink TZ — Phase 1</span>
+  <span>Getting Started</span>
+</div>
+
+</body>
+</html>
