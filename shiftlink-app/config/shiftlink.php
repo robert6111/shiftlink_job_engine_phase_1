@@ -93,9 +93,29 @@ return [
         ],
     ],
 
+    /*
+     | How long rows that grow without bound are kept. Only technical
+     | records appear here. Audit logs, earnings, employer cost records and
+     | attendance are deliberately absent: they are the platform's record of
+     | what happened to real people's work and pay, and deleting them is a
+     | business decision, not a housekeeping one.
+     */
+    'retention' => [
+        // Every matching calculation is appended to the score history. One
+        // recalculation writes a row per worker, so the table is the fastest
+        // growing in the schema. The window covers the explainability the
+        // admin Matching History screen needs.
+        'matching_history_days' => 90,
+
+        // Spent and expired one-time codes, kept briefly for support.
+        'verification_code_days' => 30,
+    ],
+
     'pagination' => [
         'default' => 15,
         'tables' => 20,
         'public' => 12,
+        // Messages in one screen of a thread. A thread is never loaded whole.
+        'messages' => 50,
     ],
 ];

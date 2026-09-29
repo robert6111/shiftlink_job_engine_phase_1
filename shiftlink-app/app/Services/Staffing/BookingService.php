@@ -18,6 +18,7 @@ use App\Services\Audit\AuditLogger;
 use App\Services\Notifications\NotificationDispatcher;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
@@ -82,7 +83,7 @@ class BookingService
 
             if ($applications->count() > $remaining) {
                 throw new RuntimeException(
-                    'Only '.$remaining.' '.\Illuminate\Support\Str::plural('place', $remaining)
+                    'Only '.$remaining.' '.Str::plural('place', $remaining)
                     .' remain on this staffing request. Deselect '.($applications->count() - $remaining).'.'
                 );
             }
@@ -195,7 +196,7 @@ class BookingService
                 $this->applications->employerRecipients($first->staffingRequest),
                 NotificationEventKey::EmployerBookingConfirmed,
                 'Team booked for '.$first->staffingRequest->title,
-                $bookings->count().' '.\Illuminate\Support\Str::plural('worker', $bookings->count())
+                $bookings->count().' '.Str::plural('worker', $bookings->count())
                     .' confirmed on '.$first->staffingRequest->reference.'.',
                 route('employer.bookings.confirmed', $first->staffingRequest),
                 'View booking',
@@ -233,12 +234,19 @@ class BookingService
             $request = $booking->staffingRequest;
             $filled = $request->bookings()->whereNot('status', BookingStatus::Cancelled->value)->count();
 
-            $request->forceFill([
-                'positions_filled' => $filled,
-                'status' => $filled === 0
+            // The filled count is always true. The status only moves back
+            // while the request is still being filled: one cancelled booking
+            // never reopens a request that is completed, cancelled, already
+            // running or waiting on attendance approval.
+            $attributes = ['positions_filled' => $filled];
+
+            if ($request->status->isFilling()) {
+                $attributes['status'] = $filled === 0
                     ? StaffingRequestStatus::Matching->value
-                    : StaffingRequestStatus::PartiallyFilled->value,
-            ])->save();
+                    : StaffingRequestStatus::PartiallyFilled->value;
+            }
+
+            $request->forceFill($attributes)->save();
 
             $this->audit->logStatusChange(
                 AuditAction::BookingCancelled,

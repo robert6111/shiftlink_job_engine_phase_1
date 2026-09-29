@@ -202,7 +202,10 @@ class MatchingEngine
     private function coverageMinutes(WorkerAvailability $block, CarbonImmutable $start, CarbonImmutable $end): int
     {
         $total = 0;
-        $day = $start->startOfDay();
+        // An overnight block belongs to the day it starts on, so the day
+        // before the shift is examined too: a 22:00-06:00 Friday block is
+        // what covers a shift beginning 00:30 on the Saturday.
+        $day = $start->startOfDay()->subDay();
         $lastDay = $end->startOfDay();
 
         while ($day->lessThanOrEqualTo($lastDay)) {

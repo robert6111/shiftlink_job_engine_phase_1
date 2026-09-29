@@ -35,19 +35,23 @@ class MessageController extends Controller
         ]);
     }
 
-    public function show(Conversation $conversation): View
+    public function show(Request $request, Conversation $conversation): View
     {
         $this->authorize('view', $conversation);
 
         $conversation->load(['workerProfile.user', 'workerProfile.location', 'staffingRequest', 'booking']);
-        $this->conversations->markRead($conversation, request()->user());
+        $this->conversations->markRead($conversation, $request->user());
+
+        $window = $this->conversations->window($conversation, $request->integer('before') ?: null);
 
         return view('employer.messages.show', [
             'employer' => $this->employer(),
             'conversation' => $conversation,
-            'messages' => $conversation->messages()->with('user')->oldest()->get(),
+            'messages' => $window['messages'],
+            'olderBefore' => $window['older'],
+            'atNewest' => $window['newest'],
             'conversations' => Conversation::where('employer_id', $this->employer()->id)
-                ->whereHas('participants', fn ($q) => $q->where('user_id', request()->user()->id))
+                ->whereHas('participants', fn ($q) => $q->where('user_id', $request->user()->id))
                 ->with(['workerProfile.user', 'latestMessage'])
                 ->orderByDesc('last_message_at')
                 ->limit(30)

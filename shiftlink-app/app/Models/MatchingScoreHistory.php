@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** Append-only record of every matching calculation. */
 class MatchingScoreHistory extends Model
 {
+    use MassPrunable;
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -30,6 +34,20 @@ class MatchingScoreHistory extends Model
             'documents_score' => 'float',
             'rating_score' => 'float',
         ];
+    }
+
+    /**
+     * One recalculation appends a row per worker, so this table outgrows
+     * every other. Rows past the retention window are removed; the current
+     * score for each pair lives in matching_scores and is never pruned.
+     */
+    public function prunable(): Builder
+    {
+        return static::where(
+            'calculated_at',
+            '<',
+            now()->subDays((int) config('shiftlink.retention.matching_history_days', 90)),
+        );
     }
 
     public function staffingRequest(): BelongsTo

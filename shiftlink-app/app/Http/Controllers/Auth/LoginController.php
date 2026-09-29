@@ -53,9 +53,9 @@ class LoginController extends Controller
             'last_login_ip' => $request->ip(),
         ])->save();
 
-        $redirect = $request->string('redirect')->toString();
+        $redirect = $this->safeRedirect($request->string('redirect')->toString());
 
-        if ($redirect !== '' && str_starts_with($redirect, config('app.url'))) {
+        if ($redirect !== null) {
             return redirect()->to($redirect);
         }
 
@@ -69,6 +69,42 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('public.home')->with('status', 'You have been signed out.');
+    }
+
+    /**
+     * A post-login destination is honoured only when it stays on this site.
+     *
+     * Comparing the string against APP_URL is not enough: "https://example.com"
+     * is also a prefix of "https://example.com.attacker.test", so the host is
+     * compared on its own. A relative path is accepted, except the protocol
+     * relative "//host" form, which a browser treats as another origin.
+     */
+    private function safeRedirect(string $redirect): ?string
+    {
+        if ($redirect === '') {
+            return null;
+        }
+
+        if (str_starts_with($redirect, '//')) {
+            return null;
+        }
+
+        if (str_starts_with($redirect, '/')) {
+            return $redirect;
+        }
+
+        $target = parse_url($redirect);
+        $app = parse_url((string) config('app.url'));
+
+        if (! is_array($target) || ! is_array($app) || ! isset($target['host'])) {
+            return null;
+        }
+
+        $sameOrigin = strcasecmp($target['host'], $app['host'] ?? '') === 0
+            && strcasecmp($target['scheme'] ?? '', $app['scheme'] ?? '') === 0
+            && ($target['port'] ?? null) === ($app['port'] ?? null);
+
+        return $sameOrigin ? $redirect : null;
     }
 
     /**

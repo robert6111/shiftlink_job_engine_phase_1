@@ -23,6 +23,7 @@
             .mpane{display:flex;flex-direction:column;min-height:0}
             .mpane-h{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
             .mthread{flex:1;padding:20px;background:#F7F9FC;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:56vh}
+            .thread-more{align-self:center;font-size:11.5px;font-weight:600;color:var(--brand);background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:12px;text-decoration:none}
             .daytag{align-self:center;font-size:11px;font-weight:600;color:var(--ink-3);background:#E7ECF3;padding:3px 11px;border-radius:10px}
             .mrow{display:flex;flex-direction:column;max-width:62%}
             .mrow.out{align-self:flex-end;align-items:flex-end}
@@ -78,6 +79,18 @@
             </div>
 
             <div class="mthread">
+                @if($olderBefore)
+                    <a class="thread-more" href="{{ route('employer.messages.show', [$conversation, 'before' => $olderBefore]) }}">
+                        View earlier messages
+                    </a>
+                @endif
+
+                @unless($atNewest)
+                    <a class="thread-more" href="{{ route('employer.messages.show', $conversation) }}">
+                        Back to the latest messages
+                    </a>
+                @endunless
+
                 @forelse($grouped as $date => $dayMessages)
                     @php($day = \Illuminate\Support\Carbon::parse($date))
                     <div class="daytag">{{ $day->isToday() ? 'Today' : ($day->isYesterday() ? 'Yesterday' : $day->format('l j F')) }}</div>

@@ -33,17 +33,21 @@ class MessageController extends Controller
         ]);
     }
 
-    public function show(Conversation $conversation): View
+    public function show(Request $request, Conversation $conversation): View
     {
         $this->authorize('view', $conversation);
 
         $conversation->load(['employer', 'staffingRequest.location', 'booking']);
-        $this->conversations->markRead($conversation, request()->user());
+        $this->conversations->markRead($conversation, $request->user());
+
+        $window = $this->conversations->window($conversation, $request->integer('before') ?: null);
 
         return view('worker.conversation', [
             'profile' => $this->profile(),
             'conversation' => $conversation,
-            'messages' => $conversation->messages()->with('user')->oldest()->get(),
+            'messages' => $window['messages'],
+            'olderBefore' => $window['older'],
+            'atNewest' => $window['newest'],
         ]);
     }
 

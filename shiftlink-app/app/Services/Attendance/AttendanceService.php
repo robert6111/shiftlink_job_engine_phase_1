@@ -183,9 +183,18 @@ class AttendanceService
         }
 
         return DB::transaction(function () use ($record, $booking, $actor, $approvedHours, $notes) {
+            // Re-read the row under a lock and check the status again. Two
+            // approvals arriving together would otherwise both pass the check
+            // above and count the shift, the earning and the cost twice.
+            $locked = AttendanceRecord::whereKey($record->getKey())->lockForUpdate()->first();
+
+            if (! $locked || $locked->status->isFinal()) {
+                throw new RuntimeException('This attendance record has already been finalised.');
+            }
+
             $before = [
-                'status' => $record->status->value,
-                'approved_hours' => $record->approved_hours,
+                'status' => $locked->status->value,
+                'approved_hours' => $locked->approved_hours,
             ];
 
             $record->forceFill([
@@ -297,7 +306,15 @@ class AttendanceService
         }
 
         return DB::transaction(function () use ($record, $actor, $reason, $proposedHours) {
-            $before = ['status' => $record->status->value, 'recorded_hours' => $record->recorded_hours];
+            // The same lock as approval: a correction must not overwrite the
+            // status of a record that another request has just finalised.
+            $locked = AttendanceRecord::whereKey($record->getKey())->lockForUpdate()->first();
+
+            if (! $locked || $locked->status->isFinal()) {
+                throw new RuntimeException('This attendance record has already been finalised.');
+            }
+
+            $before = ['status' => $locked->status->value, 'recorded_hours' => $locked->recorded_hours];
 
             $adjustment = AttendanceAdjustment::create([
                 'attendance_record_id' => $record->id,
@@ -352,8 +369,12 @@ class AttendanceService
     }
 
     /**
-     * A completed engagement makes the worker eligible for the employer's
-     * talent pool, and keeps an existing entry current.
+     * Keeps an existing talent pool entry current after a completed shift.
+     *
+     * Finishing a shift does not put a worker in anyone's talent pool. An
+     * entry exists only where an employer added the worker deliberately, in
+     * App\Http\Controllers\Employer\TalentPoolController, and this only
+     * updates the count and the date on an entry that is already there.
      */
     private function refreshTalentPool(Booking $booking): void
     {

@@ -5,7 +5,7 @@ namespace App\Enums;
 /**
  * Staffing request lifecycle. Only the states the workflow actually uses are
  * defined here, and every transition is validated by
- * App\Services\Staffing\StaffingRequestStateMachine.
+ * the allowedNext() map below.
  */
 enum StaffingRequestStatus: string
 {
@@ -61,6 +61,14 @@ enum StaffingRequestStatus: string
         ], true);
     }
 
+    /** States in which the team is still being assembled. */
+    public function isFilling(): bool
+    {
+        return in_array($this, [
+            self::Requested, self::Matching, self::PartiallyFilled, self::FullyBooked,
+        ], true);
+    }
+
     /** States in which the request still accepts worker applications. */
     public function acceptsApplications(): bool
     {
@@ -81,7 +89,7 @@ enum StaffingRequestStatus: string
             self::Requested => [self::Matching, self::PartiallyFilled, self::FullyBooked, self::Cancelled],
             self::Matching => [self::PartiallyFilled, self::FullyBooked, self::Cancelled],
             self::PartiallyFilled => [self::FullyBooked, self::InProgress, self::Cancelled, self::Matching],
-            self::FullyBooked => [self::InProgress, self::PartiallyFilled, self::Cancelled],
+            self::FullyBooked => [self::InProgress, self::PartiallyFilled, self::Matching, self::Cancelled],
             self::InProgress => [self::AwaitingAttendanceApproval, self::Completed, self::Cancelled],
             self::AwaitingAttendanceApproval => [self::Completed],
             self::Completed, self::Cancelled, self::Rejected => [],

@@ -9,6 +9,7 @@
             .device{background:#F4F6FA}
             .thread{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
             .thread > *{flex:none}
+            .thread-more{align-self:center;font-size:11.5px;font-weight:600;color:var(--brand);background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:12px;text-decoration:none}
             .daytag{align-self:center;font-size:11px;font-weight:600;color:var(--ink-3);background:#E7ECF3;padding:3px 10px;border-radius:10px}
             .mrow{display:flex;flex-direction:column;max-width:100%}
             .mtime{font-size:10.5px;color:var(--ink-4);margin-top:3px}
@@ -34,6 +35,18 @@
     </div>
 
     <div class="thread">
+        @if($olderBefore)
+            <a class="thread-more" href="{{ route('worker.messages.show', [$conversation, 'before' => $olderBefore]) }}">
+                View earlier messages
+            </a>
+        @endif
+
+        @unless($atNewest)
+            <a class="thread-more" href="{{ route('worker.messages.show', $conversation) }}">
+                Back to the latest messages
+            </a>
+        @endunless
+
         @forelse($grouped as $date => $dayMessages)
             @php($day = \Illuminate\Support\Carbon::parse($date))
             <div class="daytag">{{ $day->isToday() ? 'Today' : ($day->isYesterday() ? 'Yesterday' : $day->format('l j F')) }}</div>

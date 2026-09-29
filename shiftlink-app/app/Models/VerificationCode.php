@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class VerificationCode extends Model
 {
+    use MassPrunable;
+
     public const PURPOSE_REGISTRATION = 'registration';
+
     public const PURPOSE_LOGIN = 'login';
 
     protected $fillable = [
@@ -20,6 +25,16 @@ class VerificationCode extends Model
     protected function casts(): array
     {
         return ['expires_at' => 'datetime', 'consumed_at' => 'datetime'];
+    }
+
+    /** A code that is spent or long expired has no further use. */
+    public function prunable(): Builder
+    {
+        return static::where(
+            'created_at',
+            '<',
+            now()->subDays((int) config('shiftlink.retention.verification_code_days', 30)),
+        );
     }
 
     public function user(): BelongsTo

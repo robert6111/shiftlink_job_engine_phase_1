@@ -9,6 +9,7 @@ use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
 use App\Models\Booking;
 use App\Models\StaffingRequest;
 use App\Services\Staffing\BookingService;
+use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -87,7 +88,7 @@ class BookingController extends Controller
                 'references' => $bookings->pluck('reference')->all(),
                 'filled' => (int) $staffingRequest->positions_filled,
                 'headcount' => (int) $staffingRequest->headcount,
-                'indicative_cost' => $bookings->sum(fn (Booking $booking) => \App\Support\Money::shiftValue(
+                'indicative_cost' => $bookings->sum(fn (Booking $booking) => Money::shiftValue(
                     (int) $booking->pay_amount,
                     $booking->pay_basis,
                     $staffingRequest->scheduledHours(),
@@ -119,7 +120,7 @@ class BookingController extends Controller
         $status = $request->input('status');
 
         $query = $employer->bookings()
-            ->with(['workerProfile.user', 'staffingRequest.location', 'staffingRequest.workType', 'attendance'])
+            ->with(['workerProfile.user', 'staffingRequest.location', 'staffingRequest.workType', 'staffingRequest.branch', 'attendance.booking.staffingRequest', 'costRecord'])
             ->when($status, fn ($q, $s) => $q->where('status', $s))
             ->when($request->input('q'), fn ($q, $term) => $q->where(
                 fn ($w) => $w->where('reference', 'like', "%{$term}%")

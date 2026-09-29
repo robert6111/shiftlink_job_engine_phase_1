@@ -76,3 +76,34 @@ python tools/visual_qa.py          # compare the live app to the approved mockup
 
 Do not install `laravel/boost` or any other package that is not already in
 `composer.json`. Adding a dependency is a scope decision, not a convenience.
+
+## Two processes the app needs outside the web server
+
+In development `QUEUE_CONNECTION=sync` runs queued work inline and nothing
+below is needed. `.env.example` ships the production values, and with those a
+deployment that runs only the web server is silently incomplete.
+
+- **Scheduler.** One cron entry, every minute:
+
+  ```
+  * * * * * cd /path/to/shiftlink-app && php artisan schedule:run >> /dev/null 2>&1
+  ```
+
+  It drives `routes/console.php`: pruning `matching_score_histories` and spent
+  `verification_codes` on the windows in `config/shiftlink.php`, and clearing
+  expired password reset tokens. Without it those tables grow without bound —
+  one recalculation appends a score history row per match-ready worker.
+
+- **Queue worker**, because `QUEUE_CONNECTION=database` in production:
+
+  ```
+  php artisan queue:work --tries=3
+  ```
+
+  Run it under a supervisor. Without it `RecalculateWorkerMatches` and
+  `RecalculateRequestMatches` queue up and match scores silently go stale.
+
+Retention covers technical rows only. Audit logs, earnings, employer cost
+records and attendance are never pruned: they are the record of what happened
+to real people's work and pay, so shortening them is a business decision that
+belongs to the client, not a housekeeping default.

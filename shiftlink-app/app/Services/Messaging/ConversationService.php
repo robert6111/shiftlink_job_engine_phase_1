@@ -3,6 +3,7 @@
 namespace App\Services\Messaging;
 
 use App\Enums\NotificationEventKey;
+use App\Enums\Permission;
 use App\Models\Booking;
 use App\Models\Conversation;
 use App\Models\ConversationParticipant;
@@ -12,7 +13,9 @@ use App\Models\StaffingRequest;
 use App\Models\User;
 use App\Models\WorkerProfile;
 use App\Services\Notifications\NotificationDispatcher;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
@@ -68,7 +71,7 @@ class ConversationService
 
             // Every active company user who can read messages joins the thread.
             foreach ($employer->teamMembers()->where('is_active', true)->with('user')->get() as $member) {
-                if ($member->user && in_array(\App\Enums\Permission::ViewMessages, $member->permissions(), true)) {
+                if ($member->user && in_array(Permission::ViewMessages, $member->permissions(), true)) {
                     $this->addParticipant($conversation, $member->user, 'employer');
                 }
             }
@@ -118,7 +121,7 @@ class ConversationService
                     ? NotificationEventKey::WorkerMessageReceived
                     : NotificationEventKey::EmployerMessageReceived,
                 'New message from '.($isWorker ? $conversation->employer->name : $message->user->name),
-                \Illuminate\Support\Str::limit(strip_tags($message->body), 140),
+                Str::limit(strip_tags($message->body), 140),
                 $isWorker
                     ? route('worker.messages.show', $conversation)
                     : route('employer.messages.show', $conversation),
@@ -126,6 +129,38 @@ class ConversationService
                 ['conversation_id' => $conversation->id],
             );
         }
+    }
+
+    /**
+     * One screen's worth of a thread, newest last.
+     *
+     * A thread is never loaded whole: a long-running conversation would
+     * otherwise put every message it has ever held into one response. The
+     * most recent messages are shown, and $before walks back through the
+     * older ones a window at a time.
+     *
+     * @return array{messages:Collection<int,Message>, older:?int, newest:bool}
+     */
+    public function window(Conversation $conversation, ?int $before = null): array
+    {
+        $size = (int) config('shiftlink.pagination.messages', 50);
+
+        // One extra row, purely to find out whether an older one exists.
+        $rows = $conversation->messages()
+            ->with('user')
+            ->when($before, fn ($q, $id) => $q->where('id', '<', $id))
+            ->orderByDesc('id')
+            ->limit($size + 1)
+            ->get();
+
+        $hasOlder = $rows->count() > $size;
+        $messages = $rows->take($size)->reverse()->values();
+
+        return [
+            'messages' => $messages,
+            'older' => $hasOlder ? $messages->first()?->id : null,
+            'newest' => $before === null,
+        ];
     }
 
     public function markRead(Conversation $conversation, User $user): void

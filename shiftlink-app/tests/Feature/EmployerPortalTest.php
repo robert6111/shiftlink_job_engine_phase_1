@@ -8,11 +8,17 @@ use App\Enums\EmployerStatus;
 use App\Enums\EmployerTeamRole;
 use App\Enums\ModerationStatus;
 use App\Enums\PayBasis;
+use App\Enums\StaffingRequestStatus;
+use App\Models\AttendanceRecord;
 use App\Models\Booking;
+use App\Models\EarningRecord;
 use App\Models\StaffingRequest;
+use App\Services\Attendance\AttendanceService;
 use App\Services\Matching\MatchingService;
 use App\Services\Staffing\ApplicationService;
+use App\Services\Staffing\BookingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use RuntimeException;
 use Tests\Support\BuildsPlatform;
 use Tests\TestCase;
 
@@ -182,6 +188,86 @@ class EmployerPortalTest extends TestCase
         $this->assertSame(BookingStatus::Confirmed, $booking->status);
         $this->assertSame(ApplicationStatus::Confirmed, $application->fresh()->status);
         $this->assertNotNull($booking->attendance, 'Confirming a booking must create its attendance record.');
+    }
+
+    public function test_cancelling_a_booking_does_not_reopen_a_completed_request(): void
+    {
+        $employer = $this->employer();
+        $request = $this->staffingRequest($employer, ['headcount' => 2]);
+
+        $booking = $this->confirmedBooking($employer, $request, $this->worker());
+
+        // The request has since run its course.
+        $request->forceFill(['status' => StaffingRequestStatus::Completed->value])->save();
+
+        app(BookingService::class)->cancel($booking, $employer->owner, 'Client cancelled the event.');
+
+        $request->refresh();
+
+        $this->assertSame(
+            StaffingRequestStatus::Completed,
+            $request->status,
+            'A cancelled booking must not drag a completed request back into matching.',
+        );
+
+        // The headcount is still corrected, because that number is simply true.
+        $this->assertSame(0, $request->positions_filled);
+    }
+
+    public function test_cancelling_the_last_booking_returns_a_live_request_to_matching(): void
+    {
+        $employer = $this->employer();
+        $request = $this->staffingRequest($employer, ['headcount' => 1]);
+
+        $booking = $this->confirmedBooking($employer, $request, $this->worker());
+
+        $this->assertSame(StaffingRequestStatus::FullyBooked, $request->fresh()->status);
+
+        app(BookingService::class)->cancel($booking, $employer->owner, 'Worker withdrew.');
+
+        $request->refresh();
+
+        $this->assertSame(StaffingRequestStatus::Matching, $request->status);
+        $this->assertSame(0, $request->positions_filled);
+    }
+
+    public function test_a_second_approval_of_the_same_attendance_cannot_count_the_shift_twice(): void
+    {
+        $employer = $this->employer();
+        $request = $this->staffingRequest($employer, ['headcount' => 1]);
+        $worker = $this->worker();
+
+        $booking = $this->confirmedBooking($employer, $request, $worker);
+        $attendance = app(AttendanceService::class);
+
+        $attendance->checkIn($booking->fresh(), $worker->user);
+        $attendance->checkOut($booking->fresh(), $worker->user);
+
+        // What a second, concurrent request would be holding: the row as it
+        // looked before the first approval committed.
+        $stale = AttendanceRecord::find($booking->attendance->id);
+
+        $attendance->approve($booking->fresh()->attendance, $employer->owner, 8.0);
+
+        try {
+            $attendance->approve($stale, $employer->owner, 8.0);
+            $this->fail('A second approval of the same attendance must be refused.');
+        } catch (RuntimeException) {
+            // Expected: the locked re-read sees the record is already final.
+        }
+
+        $this->assertSame(1, EarningRecord::where('booking_id', $booking->id)->count());
+        $this->assertSame(1, $worker->fresh()->shifts_completed);
+    }
+
+    /** Confirms one worker onto a request and returns the booking. */
+    private function confirmedBooking($employer, $request, $worker): Booking
+    {
+        $application = app(ApplicationService::class)->apply($worker, $request, null);
+
+        return app(BookingService::class)
+            ->confirmTeam($request->fresh(), [$application->id], $employer->owner)
+            ->first();
     }
 
     public function test_a_booking_records_the_pay_basis_agreed_at_the_time(): void

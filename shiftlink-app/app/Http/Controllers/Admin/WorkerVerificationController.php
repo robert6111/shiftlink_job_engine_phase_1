@@ -8,6 +8,7 @@ use App\Enums\NotificationEventKey;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Jobs\RecalculateWorkerMatches;
+use App\Models\AuditLog;
 use App\Models\WorkerDocument;
 use App\Models\WorkerProfile;
 use App\Services\Audit\AuditLogger;
@@ -36,7 +37,7 @@ class WorkerVerificationController extends Controller
         $status = $request->input('status', VerificationStatus::Pending->value);
 
         $query = WorkerProfile::query()
-            ->with(['user', 'location'])
+            ->with(['user', 'location', 'verifiedBy'])
             ->withCount([
                 'documents',
                 'documents as pending_documents_count' => fn ($q) => $q->where('status', DocumentStatus::Pending->value),
@@ -71,7 +72,7 @@ class WorkerVerificationController extends Controller
         return view('admin.verifications.show', [
             'profile' => $workerProfile,
             'documents' => $workerProfile->documents()->latest()->get(),
-            'history' => \App\Models\AuditLog::where('entity_type', WorkerProfile::class)
+            'history' => AuditLog::where('entity_type', WorkerProfile::class)
                 ->where('entity_id', $workerProfile->id)
                 ->with('user')
                 ->latest('created_at')

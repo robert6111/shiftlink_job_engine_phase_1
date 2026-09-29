@@ -41,7 +41,7 @@ class ApplicationController extends Controller
 
         $applications = $profile->applications()
             ->whereIn('status', $statuses)
-            ->with(['staffingRequest.employer', 'staffingRequest.location', 'staffingRequest.workType'])
+            ->with(['staffingRequest.employer', 'staffingRequest.location', 'staffingRequest.workType', 'booking'])
             ->latest('applied_at')
             ->paginate(config('shiftlink.pagination.default'))
             ->withQueryString();

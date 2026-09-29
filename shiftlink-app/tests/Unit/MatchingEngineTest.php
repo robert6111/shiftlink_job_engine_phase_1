@@ -141,6 +141,43 @@ class MatchingEngineTest extends TestCase
         $this->assertSame(0.0, $result->factors['availability']);
     }
 
+    public function test_an_overnight_block_covers_a_shift_that_starts_after_midnight(): void
+    {
+        $employer = $this->employer();
+
+        // A shift running 00:30 to 05:30, so it sits entirely inside the
+        // small hours of its own date.
+        $request = $this->staffingRequest($employer, [
+            'start_time' => '00:30',
+            'end_time' => '05:30',
+        ]);
+
+        $worker = $this->worker();
+        WorkerAvailability::where('worker_profile_id', $worker->id)->delete();
+
+        // The worker declares the night before: 22:00 until 06:00. An
+        // overnight block belongs to the day it starts on.
+        WorkerAvailability::create([
+            'worker_profile_id' => $worker->id,
+            'kind' => WorkerAvailability::KIND_RECURRING,
+            'day_of_week' => $request->work_date->copy()->subDay()->dayOfWeek,
+            'start_time' => '22:00',
+            'end_time' => '06:00',
+            'is_available' => true,
+        ]);
+
+        $result = $this->engine->score(
+            $worker->fresh(['skills', 'availabilities', 'documents', 'experiences']),
+            $request,
+        );
+
+        $this->assertSame(
+            (float) config('shiftlink.matching.weights.availability'),
+            $result->factors['availability'],
+            'A block declared the evening before must cover the whole of an after-midnight shift.',
+        );
+    }
+
     public function test_an_unverified_worker_scores_zero_on_documents(): void
     {
         $employer = $this->employer();

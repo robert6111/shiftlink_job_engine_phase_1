@@ -2,13 +2,19 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ApplicationStatus;
+use App\Enums\DocumentType;
 use App\Enums\UserStatus;
 use App\Models\User;
 use App\Services\Matching\MatchingService;
 use App\Services\Staffing\ApplicationService;
 use App\Services\Staffing\BookingService;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Tests\Support\BuildsPlatform;
@@ -42,7 +48,7 @@ class SecurityTest extends TestCase
         $worker = $this->worker();
 
         $application = app(ApplicationService::class)->apply($worker, $theirRequest, null);
-        app(ApplicationService::class)->changeStatus($application, \App\Enums\ApplicationStatus::Shortlisted, $theirs->owner);
+        app(ApplicationService::class)->changeStatus($application, ApplicationStatus::Shortlisted, $theirs->owner);
 
         $booking = app(BookingService::class)
             ->confirmTeam($theirRequest, [$application->id], $theirs->owner)
@@ -81,7 +87,7 @@ class SecurityTest extends TestCase
             ->post('/employer/requests/'.$theirRequest->reference.'/confirm', ['applications' => [$application->id]])
             ->assertForbidden();
 
-        $this->assertSame(\App\Enums\ApplicationStatus::Applied, $application->fresh()->status);
+        $this->assertSame(ApplicationStatus::Applied, $application->fresh()->status);
     }
 
     public function test_worker_a_cannot_open_worker_b_private_records(): void
@@ -93,7 +99,7 @@ class SecurityTest extends TestCase
         $theirs = $this->worker();
 
         $application = app(ApplicationService::class)->apply($theirs, $request, null);
-        app(ApplicationService::class)->changeStatus($application, \App\Enums\ApplicationStatus::Shortlisted, $employer->owner);
+        app(ApplicationService::class)->changeStatus($application, ApplicationStatus::Shortlisted, $employer->owner);
         $booking = app(BookingService::class)->confirmTeam($request, [$application->id], $employer->owner)->first();
 
         $theirDocument = $theirs->documents()->firstOrFail();
@@ -123,7 +129,7 @@ class SecurityTest extends TestCase
             ->post('/worker/applications/'.$application->id.'/withdraw')
             ->assertForbidden();
 
-        $this->assertSame(\App\Enums\ApplicationStatus::Applied, $application->fresh()->status);
+        $this->assertSame(ApplicationStatus::Applied, $application->fresh()->status);
     }
 
     public function test_a_worker_cannot_check_in_to_someone_elses_booking(): void
@@ -135,7 +141,7 @@ class SecurityTest extends TestCase
         $theirs = $this->worker();
 
         $application = app(ApplicationService::class)->apply($theirs, $request, null);
-        app(ApplicationService::class)->changeStatus($application, \App\Enums\ApplicationStatus::Shortlisted, $employer->owner);
+        app(ApplicationService::class)->changeStatus($application, ApplicationStatus::Shortlisted, $employer->owner);
         $booking = app(BookingService::class)->confirmTeam($request, [$application->id], $employer->owner)->first();
 
         $this->actingAs($mine->user)
@@ -152,7 +158,7 @@ class SecurityTest extends TestCase
         $worker = $this->worker();
 
         $application = app(ApplicationService::class)->apply($worker, $request, null);
-        app(ApplicationService::class)->changeStatus($application, \App\Enums\ApplicationStatus::Shortlisted, $theirs->owner);
+        app(ApplicationService::class)->changeStatus($application, ApplicationStatus::Shortlisted, $theirs->owner);
         $booking = app(BookingService::class)->confirmTeam($request, [$application->id], $theirs->owner)->first();
 
         $this->actingAs($mine->owner)
@@ -218,7 +224,7 @@ class SecurityTest extends TestCase
         // The framework deliberately skips token checking inside the test
         // runner, so the middleware is exercised directly instead of relying on
         // a behaviour that is switched off here.
-        $middleware = new class(app(), app('encrypter')) extends \Illuminate\Foundation\Http\Middleware\PreventRequestForgery
+        $middleware = new class(app(), app('encrypter')) extends PreventRequestForgery
         {
             protected function runningUnitTests()
             {
@@ -226,20 +232,20 @@ class SecurityTest extends TestCase
             }
         };
 
-        $request = \Illuminate\Http\Request::create('http://localhost/worker/shifts/SR-TEST/apply', 'POST');
+        $request = Request::create('http://localhost/worker/shifts/SR-TEST/apply', 'POST');
         $request->setLaravelSession(app('session.store'));
 
-        $this->expectException(\Illuminate\Session\TokenMismatchException::class);
+        $this->expectException(TokenMismatchException::class);
 
         $middleware->handle($request, fn () => response('should not be reached'));
     }
 
     public function test_the_csrf_middleware_is_registered_on_the_web_group(): void
     {
-        $groups = app(\Illuminate\Contracts\Http\Kernel::class)->getMiddlewareGroups();
+        $groups = app(Kernel::class)->getMiddlewareGroups();
 
         $this->assertContains(
-            \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+            PreventRequestForgery::class,
             $groups['web'],
             'Every web request must pass through CSRF protection.'
         );
@@ -335,7 +341,7 @@ class SecurityTest extends TestCase
 
         $this->actingAs($worker->user)
             ->post('/worker/documents', [
-                'type' => \App\Enums\DocumentType::NationalId->value,
+                'type' => DocumentType::NationalId->value,
                 'reference_number' => '19900101-12345-00001-11',
                 'document' => UploadedFile::fake()->create('payload.php', 40, 'application/x-httpd-php'),
             ])
@@ -351,7 +357,7 @@ class SecurityTest extends TestCase
 
         $this->actingAs($worker->user)
             ->post('/worker/documents', [
-                'type' => \App\Enums\DocumentType::NationalId->value,
+                'type' => DocumentType::NationalId->value,
                 'reference_number' => '19900101-12345-00001-11',
                 'document' => UploadedFile::fake()->create('huge.pdf', $maxKb + 512, 'application/pdf'),
             ])
@@ -365,13 +371,13 @@ class SecurityTest extends TestCase
         $worker = $this->worker();
 
         $this->actingAs($worker->user)->post('/worker/documents', [
-            'type' => \App\Enums\DocumentType::Cv->value,
+            'type' => DocumentType::Cv->value,
             'reference_number' => '123456789',
             'document' => UploadedFile::fake()->create('cv.pdf', 60, 'application/pdf'),
         ])->assertRedirect();
 
         $document = $worker->documents()
-            ->where('type', \App\Enums\DocumentType::Cv->value)
+            ->where('type', DocumentType::Cv->value)
             ->firstOrFail();
 
         $this->assertStringNotContainsString('cv.pdf', $document->file_path);
@@ -428,6 +434,71 @@ class SecurityTest extends TestCase
             $this->assertStringNotContainsStringIgnoringCase('no account', $message);
             $this->assertStringNotContainsStringIgnoringCase('does not exist', $message);
         }
+    }
+
+    public function test_a_post_login_redirect_cannot_leave_the_site(): void
+    {
+        config(['app.url' => 'https://shiftlink.test']);
+
+        $worker = $this->worker(['password' => 'correct-horse']);
+        $home = route($worker->user->role->homeRoute());
+
+        $offSite = [
+            // Shares a prefix with APP_URL, but is a different host entirely.
+            'https://shiftlink.test.attacker.example/steal',
+            'https://attacker.example/steal',
+            // Protocol relative: a browser reads this as another origin.
+            '//attacker.example/steal',
+            // Same host, downgraded scheme.
+            'http://shiftlink.test/worker',
+        ];
+
+        foreach ($offSite as $target) {
+            $this->post('/login', [
+                'identifier' => $worker->user->email,
+                'password' => 'correct-horse',
+                'redirect' => $target,
+            ])->assertRedirect($home);
+
+            $this->post('/logout');
+        }
+    }
+
+    public function test_a_post_login_redirect_inside_this_site_is_still_honoured(): void
+    {
+        config(['app.url' => 'https://shiftlink.test']);
+
+        $worker = $this->worker(['password' => 'correct-horse']);
+
+        $this->post('/login', [
+            'identifier' => $worker->user->email,
+            'password' => 'correct-horse',
+            'redirect' => '/worker/earnings',
+        ])->assertRedirect('/worker/earnings');
+
+        $this->post('/logout');
+
+        $this->post('/login', [
+            'identifier' => $worker->user->email,
+            'password' => 'correct-horse',
+            'redirect' => 'https://shiftlink.test/worker/earnings',
+        ])->assertRedirect('https://shiftlink.test/worker/earnings');
+    }
+
+    public function test_the_otp_throttle_counts_each_destination_separately(): void
+    {
+        // Three attempts a minute for one destination, and a different
+        // address is not punished for them.
+        foreach (range(1, 3) as $attempt) {
+            $this->post('/forgot-password', ['email' => 'first@example.test'])
+                ->assertStatus(302);
+        }
+
+        $this->post('/forgot-password', ['email' => 'first@example.test'])
+            ->assertStatus(429);
+
+        $this->post('/forgot-password', ['email' => 'second@example.test'])
+            ->assertStatus(302);
     }
 
     // -----------------------------------------------------------------
