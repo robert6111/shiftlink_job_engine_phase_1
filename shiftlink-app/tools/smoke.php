@@ -82,6 +82,15 @@ $demo = [
  */
 $refs = json_decode(shell_exec('php '.escapeshellarg(__DIR__.'/refs.php')) ?: '{}', true) ?: [];
 
+// Without references every record path is skipped rather than checked, and
+// the run would report a clean pass over far fewer screens than it claims.
+if ($refs === []) {
+    fwrite(STDERR, "No record references available. Run 'php tools/refs.php' to see why, "
+        .'and check the database has been seeded.
+');
+    exit(1);
+}
+
 $groups = [
     'public' => [
         '/', '/find-work', '/find-work/results',
@@ -152,6 +161,7 @@ foreach ($run as $name) {
 
     if ($paths === []) {
         echo "Unknown group: {$name}\n";
+
         continue;
     }
 

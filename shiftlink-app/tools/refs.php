@@ -8,11 +8,6 @@
  * employer must be given one of their OWN staffing requests, because asking
  * for another company's record correctly returns 403.
  */
-require __DIR__.'/../vendor/autoload.php';
-
-$app = require __DIR__.'/../bootstrap/app.php';
-$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-
 use App\Models\Booking;
 use App\Models\Complaint;
 use App\Models\Employer;
@@ -20,6 +15,14 @@ use App\Models\MatchingScoreHistory;
 use App\Models\StaffingRequest;
 use App\Models\User;
 use App\Models\WorkerProfile;
+use Illuminate\Contracts\Console\Kernel;
+
+// Imports stay above this line: they are compile-time aliases, so a use
+// statement placed after the bootstrap call would not apply to it.
+require __DIR__.'/../vendor/autoload.php';
+
+$app = require __DIR__.'/../bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
 
 $refs = [];
 

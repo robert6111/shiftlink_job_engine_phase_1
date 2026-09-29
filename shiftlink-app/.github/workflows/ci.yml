@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, origin]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: sqlite3, pdo_sqlite, curl, mbstring
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare the environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Code style
+        run: vendor/bin/pint --test
+
+      - name: Dependency advisories
+        run: composer audit
+
+      - name: Tests
+        run: php artisan test
+
+      # The suite covers a subset of the screens; the smoke check requests
+      # every one of them against a running server, which is how missing
+      # eager loads and broken views surface.
+      - name: Smoke check every screen
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/database.sqlite
+        run: |
+          touch database/database.sqlite
+          php artisan migrate:fresh --seed --force
+          php artisan serve --port=8765 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8765/ && break
+            sleep 1
+          done
+          php tools/smoke.php all
