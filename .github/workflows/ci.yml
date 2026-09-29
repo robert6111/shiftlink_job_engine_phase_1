@@ -48,6 +48,13 @@ jobs:
         env:
           DB_CONNECTION: sqlite
           DB_DATABASE: database/database.sqlite
+          # .env.example is the production template, and DatabaseSeeder
+          # rightly refuses to create demo records in production. The smoke
+          # check needs that dataset to follow real record URLs, so this
+          # step runs as local. It also turns on the lazy loading guard.
+          APP_ENV: local
+          # So a failing screen reports the exception, not a generic page.
+          APP_DEBUG: 'true'
         run: |
           touch database/database.sqlite
           php artisan migrate:fresh --seed --force
