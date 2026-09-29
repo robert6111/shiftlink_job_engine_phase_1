@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Employer;
 
+use App\Enums\AuditAction;
 use App\Enums\DocumentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
@@ -11,7 +12,6 @@ use App\Models\WorkCategory;
 use App\Services\Audit\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -88,7 +88,7 @@ class CompanyController extends Controller
         }
 
         $this->audit->log(
-            action: \App\Enums\AuditAction::EmployerCorrectionRequested,
+            action: AuditAction::EmployerCorrectionRequested,
             entity: $employer,
             summary: 'Company profile updated',
             before: $before,

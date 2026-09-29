@@ -11,6 +11,7 @@ class WorkerAvailability extends Model
     use HasFactory;
 
     public const KIND_RECURRING = 'recurring';
+
     public const KIND_DATE = 'date';
 
     protected $fillable = [

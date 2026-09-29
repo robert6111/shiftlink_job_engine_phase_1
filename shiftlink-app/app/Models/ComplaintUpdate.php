@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ComplaintUpdate extends Model
 {
     public const KIND_NOTE = 'note';
+
     public const KIND_STATUS = 'status_change';
+
     public const KIND_ASSIGNMENT = 'assignment';
+
     public const KIND_RESOLUTION = 'resolution';
 
     protected $fillable = ['complaint_id', 'user_id', 'kind', 'body', 'meta'];

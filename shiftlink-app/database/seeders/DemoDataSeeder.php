@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\ApplicationStatus;
+use App\Enums\AuditAction;
 use App\Enums\ComplaintCategory;
 use App\Enums\ComplaintPriority;
 use App\Enums\ComplaintStatus;
@@ -35,6 +36,7 @@ use App\Models\WorkerPreference;
 use App\Models\WorkerProfile;
 use App\Models\WorkType;
 use App\Services\Attendance\AttendanceService;
+use App\Services\Audit\AuditLogger;
 use App\Services\Matching\MatchingService;
 use App\Services\Ratings\RatingService;
 use App\Services\Staffing\ApplicationService;
@@ -636,8 +638,8 @@ class DemoDataSeeder extends Seeder
             'review_notes' => 'Not legible.',
         ]);
 
-        app(\App\Services\Audit\AuditLogger::class)->log(
-            action: \App\Enums\AuditAction::WorkerVerificationRejected,
+        app(AuditLogger::class)->log(
+            action: AuditAction::WorkerVerificationRejected,
             entity: $profile,
             summary: 'Verification rejected for '.$profile->user->name,
             before: ['verification_status' => VerificationStatus::Unverified->value],

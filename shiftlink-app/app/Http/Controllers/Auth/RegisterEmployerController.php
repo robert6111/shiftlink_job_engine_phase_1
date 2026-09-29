@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\AuditAction;
 use App\Enums\EmployerStatus;
 use App\Enums\EmployerTeamRole;
 use App\Enums\NotificationEventKey;
@@ -11,7 +12,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterEmployerRequest;
 use App\Models\Employer;
 use App\Models\EmployerTeamMember;
+use App\Models\Location;
 use App\Models\User;
+use App\Models\WorkCategory;
 use App\Services\Audit\AuditLogger;
 use App\Services\Notifications\NotificationDispatcher;
 use Illuminate\Http\RedirectResponse;
@@ -35,8 +38,8 @@ class RegisterEmployerController extends Controller
     public function create(): View
     {
         return view('auth.register-employer', [
-            'locations' => \App\Models\Location::where('is_active', true)->orderBy('name')->get(),
-            'categories' => \App\Models\WorkCategory::where('is_active', true)->orderBy('sort_order')->get(),
+            'locations' => Location::where('is_active', true)->orderBy('name')->get(),
+            'categories' => WorkCategory::where('is_active', true)->orderBy('sort_order')->get(),
         ]);
     }
 
@@ -86,7 +89,7 @@ class RegisterEmployerController extends Controller
             Auth::login($user);
 
             $this->audit->log(
-                action: \App\Enums\AuditAction::EmployerCorrectionRequested,
+                action: AuditAction::EmployerCorrectionRequested,
                 entity: $employer,
                 summary: 'Company registered and queued for approval',
                 after: ['status' => EmployerStatus::Pending->value],

@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AttendanceAdjustment extends Model
 {
     public const KIND_CORRECTION_REQUEST = 'correction_request';
+
     public const KIND_APPROVAL = 'approval';
+
     public const KIND_ADJUSTMENT = 'adjustment';
 
     protected $fillable = [

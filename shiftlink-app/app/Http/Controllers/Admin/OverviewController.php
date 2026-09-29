@@ -18,7 +18,9 @@ use App\Models\StaffingRequest;
 use App\Models\User;
 use App\Models\WorkerProfile;
 use App\Services\System\SystemHealth;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 /**
@@ -143,7 +145,7 @@ class OverviewController extends Controller
         ]);
     }
 
-    public function markNotificationsRead(Request $request): \Illuminate\Http\RedirectResponse
+    public function markNotificationsRead(Request $request): RedirectResponse
     {
         $request->user()->unreadNotifications->markAsRead();
 
@@ -154,7 +156,7 @@ class OverviewController extends Controller
      * The oldest items across every queue, merged and ordered by how long they
      * have been waiting. Each row is a real record.
      *
-     * @return \Illuminate\Support\Collection<int,array<string,mixed>>
+     * @return Collection<int,array<string,mixed>>
      */
     private function oldestWaiting()
     {

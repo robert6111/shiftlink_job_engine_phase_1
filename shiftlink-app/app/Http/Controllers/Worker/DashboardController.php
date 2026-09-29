@@ -8,6 +8,8 @@ use App\Enums\BookingStatus;
 use App\Enums\EarningStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Worker\Concerns\ResolvesWorkerProfile;
+use App\Models\Message;
+use App\Models\StaffingRequest;
 use App\Services\Matching\MatchingService;
 use Illuminate\View\View;
 
@@ -44,7 +46,7 @@ class DashboardController extends Controller
             'nextBooking' => $nextBooking,
             'recommendations' => $recommendations,
             // Nearby work is a location browse, not a personalised score.
-            'nearby' => \App\Models\StaffingRequest::publiclyVisible()
+            'nearby' => StaffingRequest::publiclyVisible()
                 ->when($profile->location_id, fn ($q) => $q->where('location_id', $profile->location_id))
                 ->whereDoesntHave('applications', fn ($q) => $q->where('worker_profile_id', $profile->id))
                 ->with(['employer:id,name', 'location:id,name', 'category:id,name,icon', 'workType:id,name'])
@@ -93,7 +95,7 @@ class DashboardController extends Controller
 
     private function unreadMessages($profile): int
     {
-        return \App\Models\Message::query()
+        return Message::query()
             ->whereHas('conversation', fn ($q) => $q->where('worker_profile_id', $profile->id))
             ->where('user_id', '!=', request()->user()->id)
             ->whereHas('conversation.participants', function ($q) {

@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\DocumentStatus;
 use App\Models\User;
 use App\Models\WorkerDocument;
 
@@ -31,7 +32,7 @@ class WorkerDocumentPolicy
     {
         return $user->isWorker()
             && $user->workerProfile?->id === $document->worker_profile_id
-            && $document->status !== \App\Enums\DocumentStatus::Verified;
+            && $document->status !== DocumentStatus::Verified;
     }
 
     public function review(User $user, WorkerDocument $document): bool

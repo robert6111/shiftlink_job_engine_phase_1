@@ -17,8 +17,11 @@ use Throwable;
 class SystemHealth
 {
     public const OPERATIONAL = 'operational';
+
     public const DEGRADED = 'degraded';
+
     public const DOWN = 'down';
+
     public const NOT_CONFIGURED = 'not_configured';
 
     public function __construct(private readonly ChannelRegistry $channels) {}

@@ -7,6 +7,7 @@ use App\Enums\StaffingRequestStatus;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
+use App\Models\Rating;
 use App\Models\StaffingRequest;
 use App\Models\WorkerProfile;
 use App\Services\Matching\MatchingService;
@@ -145,7 +146,7 @@ class CandidateController extends Controller
                         : $blocks->map(fn ($b) => $b->timeRange())->unique()->take(2)->implode(', '),
                 ];
             }),
-            'ownRating' => \App\Models\Rating::where('employer_id', $employer->id)
+            'ownRating' => Rating::where('employer_id', $employer->id)
                 ->where('worker_profile_id', $workerProfile->id)
                 ->where('rater_role', 'employer')->avg('score'),
             'weights' => config('shiftlink.matching.weights'),

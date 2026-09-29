@@ -10,6 +10,7 @@ use App\Models\StaffingRequest;
 use App\Services\Staffing\ApplicationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
 
@@ -130,7 +131,7 @@ class ApplicationController extends Controller
         $this->authorize('manage', $application);
 
         $validated = $request->validate([
-            'status' => ['required', \Illuminate\Validation\Rule::enum(ApplicationStatus::class)],
+            'status' => ['required', Rule::enum(ApplicationStatus::class)],
             'reason' => ['nullable', 'string', 'max:500'],
         ]);
 

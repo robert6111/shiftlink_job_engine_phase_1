@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\DocumentStatus;
 use App\Enums\VerificationStatus;
+use Database\Factories\WorkerProfileFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class WorkerProfile extends Model
 {
-    /** @use HasFactory<\Database\Factories\WorkerProfileFactory> */
+    /** @use HasFactory<WorkerProfileFactory> */
     use HasFactory;
 
     protected $fillable = [

@@ -7,6 +7,7 @@ use App\Enums\DocumentStatus;
 use App\Enums\EmployerStatus;
 use App\Enums\NotificationEventKey;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Employer;
 use App\Models\EmployerVerification;
 use App\Services\Audit\AuditLogger;
@@ -75,7 +76,7 @@ class EmployerApprovalController extends Controller
                 'location' => $employer->location_id !== null && filled($employer->address),
                 'flexible' => (bool) $employer->flexible_work_only_confirmed,
             ],
-            'history' => \App\Models\AuditLog::where('entity_type', Employer::class)
+            'history' => AuditLog::where('entity_type', Employer::class)
                 ->where('entity_id', $employer->id)
                 ->with('user')->latest('created_at')->limit(20)->get(),
         ]);

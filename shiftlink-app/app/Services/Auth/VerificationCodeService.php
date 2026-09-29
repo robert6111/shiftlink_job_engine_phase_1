@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Mail;
 class VerificationCodeService
 {
     public const CHANNEL_LOG = 'log';
+
     public const CHANNEL_MAIL = 'mail';
 
     /**
@@ -116,8 +117,8 @@ class VerificationCodeService
         if ($channel === self::CHANNEL_MAIL) {
             Mail::raw(
                 "Your ShiftLink TZ verification code is {$code}.\n\n"
-                ."It expires in ".config('shiftlink.otp.ttl_minutes')." minutes. "
-                ."If you did not request it, you can ignore this message.",
+                .'It expires in '.config('shiftlink.otp.ttl_minutes').' minutes. '
+                .'If you did not request it, you can ignore this message.',
                 fn ($message) => $message->to($destination)->subject('Your ShiftLink TZ verification code')
             );
 

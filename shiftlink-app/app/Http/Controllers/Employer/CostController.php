@@ -8,9 +8,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
 use App\Models\EmployerCostRecord;
 use App\Models\Invoice;
+use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
@@ -75,7 +77,7 @@ class CostController extends Controller
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $invoice = DB::transaction(function () use ($employer, $validated, $request) {
+        $invoice = DB::transaction(function () use ($employer, $validated) {
             $records = EmployerCostRecord::where('employer_id', $employer->id)
                 ->where('status', CostStatus::Approved->value)
                 ->whereNull('invoice_id')
@@ -114,7 +116,7 @@ class CostController extends Controller
         }
 
         return back()->with('status', 'Invoice record '.$invoice->reference.' created for '
-            .\App\Support\Money::amount($invoice->total_amount).'.');
+            .Money::amount($invoice->total_amount).'.');
     }
 
     public function updateInvoiceStatus(Request $request, Invoice $invoice): RedirectResponse
@@ -124,7 +126,7 @@ class CostController extends Controller
         abort_unless($invoice->employer_id === $employer->id, 403);
 
         $validated = $request->validate([
-            'status' => ['required', \Illuminate\Validation\Rule::enum(InvoiceStatus::class)],
+            'status' => ['required', Rule::enum(InvoiceStatus::class)],
         ]);
 
         $status = InvoiceStatus::from($validated['status']);

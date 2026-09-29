@@ -7,8 +7,10 @@ use App\Enums\BookingStatus;
 use App\Enums\RaterRole;
 use App\Jobs\RecalculateWorkerMatches;
 use App\Models\Booking;
+use App\Models\Employer;
 use App\Models\Rating;
 use App\Models\User;
+use App\Models\WorkerProfile;
 use App\Services\Audit\AuditLogger;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -88,7 +90,7 @@ class RatingService
             ->selectRaw('count(*) as aggregate_count, avg(score) as aggregate_avg')
             ->first();
 
-        \App\Models\WorkerProfile::whereKey($workerProfileId)->update([
+        WorkerProfile::whereKey($workerProfileId)->update([
             'rating_count' => (int) $stats->aggregate_count,
             'rating_average' => $stats->aggregate_count ? round((float) $stats->aggregate_avg, 2) : null,
         ]);
@@ -107,7 +109,7 @@ class RatingService
             ->selectRaw('count(*) as aggregate_count, avg(score) as aggregate_avg')
             ->first();
 
-        \App\Models\Employer::whereKey($employerId)->update([
+        Employer::whereKey($employerId)->update([
             'rating_count' => (int) $stats->aggregate_count,
             'rating_average' => $stats->aggregate_count ? round((float) $stats->aggregate_avg, 2) : null,
         ]);

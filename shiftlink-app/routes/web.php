@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\Employer;
 use App\Http\Controllers\PublicSite;
 use App\Http\Controllers\Worker;
@@ -325,9 +326,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active', 'role:admi
 */
 
 Route::middleware(['auth', 'active'])->group(function () {
-    Route::get('/complaints/new', [\App\Http\Controllers\ComplaintController::class, 'create'])->name('complaints.create');
-    Route::post('/complaints', [\App\Http\Controllers\ComplaintController::class, 'store'])->name('complaints.store');
-    Route::get('/complaints/{complaint:reference}', [\App\Http\Controllers\ComplaintController::class, 'show'])->name('complaints.show');
-    Route::post('/complaints/{complaint:reference}/reply', [\App\Http\Controllers\ComplaintController::class, 'reply'])->name('complaints.reply');
-    Route::get('/complaints/{complaint:reference}/evidence/{evidence}', [\App\Http\Controllers\ComplaintController::class, 'evidence'])->name('complaints.evidence');
+    Route::get('/complaints/new', [ComplaintController::class, 'create'])->name('complaints.create');
+    Route::post('/complaints', [ComplaintController::class, 'store'])->name('complaints.store');
+    Route::get('/complaints/{complaint:reference}', [ComplaintController::class, 'show'])->name('complaints.show');
+    Route::post('/complaints/{complaint:reference}/reply', [ComplaintController::class, 'reply'])->name('complaints.reply');
+    Route::get('/complaints/{complaint:reference}/evidence/{evidence}', [ComplaintController::class, 'evidence'])->name('complaints.evidence');
 });

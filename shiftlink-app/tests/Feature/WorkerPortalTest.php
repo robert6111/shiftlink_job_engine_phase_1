@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Enums\ApplicationStatus;
+use App\Enums\ModerationStatus;
 use App\Enums\VerificationStatus;
 use App\Models\Application;
 use App\Models\WorkerAvailability;
 use App\Services\Matching\MatchingService;
+use App\Services\Staffing\ApplicationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\BuildsPlatform;
 use Tests\TestCase;
@@ -85,7 +87,7 @@ class WorkerPortalTest extends TestCase
         $mine = $this->worker();
         $theirs = $this->worker();
 
-        $application = app(\App\Services\Staffing\ApplicationService::class)->apply($theirs, $request, null);
+        $application = app(ApplicationService::class)->apply($theirs, $request, null);
 
         $this->actingAs($mine->user)
             ->get('/worker/applications/'.$application->id.'/submitted')
@@ -109,7 +111,7 @@ class WorkerPortalTest extends TestCase
     {
         $employer = $this->employer();
         $request = $this->staffingRequest($employer, [
-            'moderation_status' => \App\Enums\ModerationStatus::Pending,
+            'moderation_status' => ModerationStatus::Pending,
         ]);
         $worker = $this->worker();
 

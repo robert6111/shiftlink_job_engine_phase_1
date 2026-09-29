@@ -4,19 +4,28 @@ namespace Tests\Feature;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\AttendanceStatus;
+use App\Enums\AuditAction;
 use App\Enums\BookingStatus;
+use App\Enums\DocumentType;
+use App\Enums\EarningStatus;
 use App\Enums\EmployerStatus;
 use App\Enums\ModerationStatus;
 use App\Enums\PayBasis;
 use App\Enums\VerificationStatus;
+use App\Models\Application;
 use App\Models\AuditLog;
 use App\Models\Booking;
 use App\Models\EarningRecord;
 use App\Models\EmployerCostRecord;
 use App\Models\MatchingScore;
+use App\Models\MatchingScoreHistory;
+use App\Models\Skill;
 use App\Models\StaffingRequest;
+use App\Models\User;
+use App\Models\WorkerAvailability;
 use App\Models\WorkerProfile;
 use App\Services\Matching\MatchingService;
+use App\Support\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -54,7 +63,7 @@ class LifecycleAcceptanceTest extends TestCase
             'terms' => 1,
         ])->assertSessionHasNoErrors()->assertRedirect();
 
-        $workerUser = \App\Models\User::where('email', 'amina.hassan@example.test')->firstOrFail();
+        $workerUser = User::where('email', 'amina.hassan@example.test')->firstOrFail();
 
         $this->assertSame('+255713111222', $workerUser->phone, 'The phone number must be normalised on registration.');
         $this->assertNotSame('a-strong-password-1', $workerUser->getAuthPassword());
@@ -73,7 +82,7 @@ class LifecycleAcceptanceTest extends TestCase
             'max_travel_km' => 25,
         ])->assertSessionHasNoErrors()->assertRedirect();
 
-        $skillIds = \App\Models\Skill::where('work_category_id', $this->category()->id)
+        $skillIds = Skill::where('work_category_id', $this->category()->id)
             ->limit(4)->pluck('id')->all();
 
         $this->actingAs($workerUser)->put('/worker/skills', [
@@ -82,14 +91,14 @@ class LifecycleAcceptanceTest extends TestCase
         ])->assertSessionHasNoErrors()->assertRedirect();
 
         $this->actingAs($workerUser)->post('/worker/availability', [
-            'kind' => \App\Models\WorkerAvailability::KIND_RECURRING,
+            'kind' => WorkerAvailability::KIND_RECURRING,
             'days' => [0, 1, 2, 3, 4, 5, 6],
             'start_time' => '06:00',
             'end_time' => '23:59',
         ])->assertSessionHasNoErrors()->assertRedirect();
 
         $this->actingAs($workerUser)->post('/worker/documents', [
-            'type' => \App\Enums\DocumentType::NationalId->value,
+            'type' => DocumentType::NationalId->value,
             'reference_number' => '19900101-12345-00001-11',
             'document' => UploadedFile::fake()->create('national-id.pdf', 90, 'application/pdf'),
         ])->assertSessionHasNoErrors()->assertRedirect();
@@ -199,7 +208,7 @@ class LifecycleAcceptanceTest extends TestCase
             'cover_note' => 'I have stewarded corporate functions in Masaki before.',
         ])->assertSessionHasNoErrors()->assertRedirect();
 
-        $application = \App\Models\Application::where('worker_profile_id', $profile->id)->firstOrFail();
+        $application = Application::where('worker_profile_id', $profile->id)->firstOrFail();
 
         $this->assertSame(ApplicationStatus::Applied, $application->status);
         $this->assertNotNull($application->match_score, 'The score at the time of applying must be recorded.');
@@ -280,7 +289,7 @@ class LifecycleAcceptanceTest extends TestCase
         $earning = EarningRecord::where('worker_profile_id', $profile->id)->firstOrFail();
         $cost = EmployerCostRecord::where('employer_id', $employer->id)->firstOrFail();
 
-        $expected = \App\Support\Money::shiftValue(6000, PayBasis::PerHour, $approvedHours);
+        $expected = Money::shiftValue(6000, PayBasis::PerHour, $approvedHours);
 
         $this->assertSame($expected, (int) $earning->gross_amount);
         $this->assertSame($expected, (int) $cost->amount);
@@ -288,7 +297,7 @@ class LifecycleAcceptanceTest extends TestCase
         $this->assertGreaterThan(0, $expected);
 
         // Phase 1 tracks; it never claims to have paid.
-        $this->assertNotSame(\App\Enums\EarningStatus::Paid, $earning->status);
+        $this->assertNotSame(EarningStatus::Paid, $earning->status);
 
         $this->actingAs($workerUser)
             ->get('/worker/earnings')
@@ -327,13 +336,13 @@ class LifecycleAcceptanceTest extends TestCase
         $actions = AuditLog::pluck('action')->unique()->values()->all();
 
         foreach ([
-            \App\Enums\AuditAction::WorkerVerificationApproved,
-            \App\Enums\AuditAction::EmployerApproved,
-            \App\Enums\AuditAction::RequestCreated,
-            \App\Enums\AuditAction::RequestModerated,
-            \App\Enums\AuditAction::BookingCreated,
-            \App\Enums\AuditAction::AttendanceApproved,
-            \App\Enums\AuditAction::RatingSubmitted,
+            AuditAction::WorkerVerificationApproved,
+            AuditAction::EmployerApproved,
+            AuditAction::RequestCreated,
+            AuditAction::RequestModerated,
+            AuditAction::BookingCreated,
+            AuditAction::AttendanceApproved,
+            AuditAction::RatingSubmitted,
         ] as $expectedAction) {
             $this->assertContains($expectedAction, $actions, 'Missing audit entry: '.$expectedAction);
         }
@@ -341,7 +350,7 @@ class LifecycleAcceptanceTest extends TestCase
         // ---------------------------------------------------------------
         // 15. The administrator can still explain the score afterwards
         // ---------------------------------------------------------------
-        $history = \App\Models\MatchingScoreHistory::where('worker_profile_id', $profile->id)->firstOrFail();
+        $history = MatchingScoreHistory::where('worker_profile_id', $profile->id)->firstOrFail();
 
         $this->actingAs($admin)
             ->get('/admin/matching/history/'.$history->id)

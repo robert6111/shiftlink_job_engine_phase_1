@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Models\WorkType;
 use App\Services\Staffing\PermanentWorkDetector;
 use App\Support\Phone;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -20,7 +21,7 @@ class WorkScopeTest extends TestCase
     {
         $this->seedReference();
 
-        $names = \App\Models\WorkType::orderBy('sort_order')->pluck('name');
+        $names = WorkType::orderBy('sort_order')->pluck('name');
 
         $this->assertCount(6, $names);
 

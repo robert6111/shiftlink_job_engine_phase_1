@@ -9,22 +9,39 @@ namespace App\Enums;
 final class Permission
 {
     public const ViewRequests = 'requests.view';
+
     public const ManageRequests = 'requests.manage';
+
     public const ViewCandidates = 'candidates.view';
+
     public const ManageApplications = 'applications.manage';
+
     public const ViewBookings = 'bookings.view';
+
     public const ManageBookings = 'bookings.manage';
+
     public const ApproveAttendance = 'attendance.approve';
+
     public const ViewMessages = 'messages.view';
+
     public const SendMessages = 'messages.send';
+
     public const ViewTalentPool = 'talent.view';
+
     public const ManageTalentPool = 'talent.manage';
+
     public const RateWorkers = 'ratings.manage';
+
     public const ViewReports = 'reports.view';
+
     public const ViewCosts = 'costs.view';
+
     public const ManageCosts = 'costs.manage';
+
     public const ManageCompany = 'company.manage';
+
     public const ManageBranches = 'branches.manage';
+
     public const ManageTeam = 'team.manage';
 
     /** @return array<int,string> */

@@ -2,11 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Enums\AuditAction;
 use App\Enums\EmployerStatus;
 use App\Enums\ModerationStatus;
 use App\Enums\UserStatus;
 use App\Enums\VerificationStatus;
 use App\Models\AuditLog;
+use App\Models\MatchingScoreHistory;
+use App\Models\NotificationEvent;
+use App\Models\SystemSetting;
 use App\Services\Matching\MatchingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\BuildsPlatform;
@@ -30,7 +34,7 @@ class AdminPortalTest extends TestCase
         $worker = $this->worker(['verification' => VerificationStatus::Pending]);
 
         app(MatchingService::class)->recalculateForRequest($request, 'test');
-        $history = \App\Models\MatchingScoreHistory::firstOrFail();
+        $history = MatchingScoreHistory::firstOrFail();
 
         $paths = [
             '/admin', '/admin/search?q=a', '/admin/notifications',
@@ -67,7 +71,7 @@ class AdminPortalTest extends TestCase
 
         $this->assertTrue(
             AuditLog::where('user_id', $admin->id)
-                ->where('action', \App\Enums\AuditAction::WorkerVerificationApproved)->exists(),
+                ->where('action', AuditAction::WorkerVerificationApproved)->exists(),
             'An approval must be written to the audit log.'
         );
     }
@@ -256,7 +260,7 @@ class AdminPortalTest extends TestCase
         config()->set('shiftlink.channels.sms', null);
 
         $admin = $this->admin();
-        $event = \App\Models\NotificationEvent::firstOrFail();
+        $event = NotificationEvent::firstOrFail();
 
         $this->actingAs($admin)->put('/admin/notification-events/'.$event->key, [
             'is_enabled' => 1,
@@ -270,7 +274,7 @@ class AdminPortalTest extends TestCase
     public function test_settings_marked_fixed_cannot_be_changed(): void
     {
         $admin = $this->admin();
-        $fixed = \App\Models\SystemSetting::where('is_editable', false)->firstOrFail();
+        $fixed = SystemSetting::where('is_editable', false)->firstOrFail();
         $original = $fixed->value;
 
         $this->actingAs($admin)->put('/admin/settings', [

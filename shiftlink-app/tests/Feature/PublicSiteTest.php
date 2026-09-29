@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ModerationStatus;
+use App\Services\Matching\MatchingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\BuildsPlatform;
 use Tests\TestCase;
@@ -54,7 +56,7 @@ class PublicSiteTest extends TestCase
         $request = $this->staffingRequest($employer);
         $worker = $this->worker();
 
-        app(\App\Services\Matching\MatchingService::class)->recalculateForRequest($request, 'test');
+        app(MatchingService::class)->recalculateForRequest($request, 'test');
 
         foreach (['/', '/find-work', '/find-work/results?category=events', '/shifts/'.$request->reference] as $path) {
             $body = $this->get($path)->assertOk()->getContent();
@@ -80,7 +82,7 @@ class PublicSiteTest extends TestCase
     {
         $employer = $this->employer();
         $request = $this->staffingRequest($employer, [
-            'moderation_status' => \App\Enums\ModerationStatus::Pending,
+            'moderation_status' => ModerationStatus::Pending,
             'title' => 'Not Yet Moderated Role',
         ]);
 

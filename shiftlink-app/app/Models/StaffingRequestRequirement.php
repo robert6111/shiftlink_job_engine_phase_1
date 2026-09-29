@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class StaffingRequestRequirement extends Model
 {
     public const KIND_DOCUMENT = 'document';
+
     public const KIND_OTHER = 'other';
 
     protected $fillable = [

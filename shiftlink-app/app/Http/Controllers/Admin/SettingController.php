@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\AuditAction;
+use App\Enums\PayBasis;
 use App\Http\Controllers\Controller;
 use App\Models\SystemSetting;
 use App\Models\WorkType;
@@ -11,6 +12,7 @@ use App\Services\Notifications\ChannelRegistry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -34,7 +36,7 @@ class SettingController extends Controller
             // Read-only: the approved matching weights are fixed in Phase 1.
             'weights' => config('shiftlink.matching.weights'),
             'workTypes' => WorkType::orderBy('sort_order')->get(),
-            'payBases' => \App\Enums\PayBasis::options(),
+            'payBases' => PayBasis::options(),
             'channels' => $this->channels->all(),
         ]);
     }
@@ -74,7 +76,7 @@ class SettingController extends Controller
         if ($changed !== []) {
             $this->audit->log(
                 action: AuditAction::SettingUpdated,
-                summary: count($changed).' platform '.\Illuminate\Support\Str::plural('setting', count($changed)).' updated',
+                summary: count($changed).' platform '.Str::plural('setting', count($changed)).' updated',
                 before: collect($changed)->map(fn ($c) => $c['from'])->all(),
                 after: collect($changed)->map(fn ($c) => $c['to'])->all(),
             );

@@ -9,8 +9,7 @@ use App\Enums\StaffingRequestStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
 use App\Models\Application;
-use App\Models\Booking;
-use App\Models\StaffingRequest;
+use App\Models\AuditLog;
 use App\Models\WorkerProfile;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -108,7 +107,7 @@ class DashboardController extends Controller
                 ->get(),
             'notifications' => request()->user()->unreadNotifications()->limit(5)->get(),
             // Recent activity by this company's own team, from the audit trail.
-            'activity' => \App\Models\AuditLog::query()
+            'activity' => AuditLog::query()
                 ->whereIn('user_id', $employer->teamMembers()->select('user_id'))
                 ->with('user')
                 ->latest('created_at')

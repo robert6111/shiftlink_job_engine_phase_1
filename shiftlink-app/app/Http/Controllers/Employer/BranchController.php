@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Employer;
 
 use App\Enums\BookingStatus;
+use App\Enums\StaffingRequestStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
 use App\Models\EmployerBranch;
@@ -25,10 +26,10 @@ class BranchController extends Controller
             ->withCount([
                 'staffingRequests',
                 'staffingRequests as active_requests_count' => fn ($q) => $q->whereIn('status', [
-                    \App\Enums\StaffingRequestStatus::Requested->value,
-                    \App\Enums\StaffingRequestStatus::Matching->value,
-                    \App\Enums\StaffingRequestStatus::PartiallyFilled->value,
-                    \App\Enums\StaffingRequestStatus::FullyBooked->value,
+                    StaffingRequestStatus::Requested->value,
+                    StaffingRequestStatus::Matching->value,
+                    StaffingRequestStatus::PartiallyFilled->value,
+                    StaffingRequestStatus::FullyBooked->value,
                 ]),
             ])
             ->orderBy('name')

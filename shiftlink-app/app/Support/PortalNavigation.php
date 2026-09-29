@@ -4,13 +4,16 @@ namespace App\Support;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\AttendanceStatus;
+use App\Enums\BookingStatus;
 use App\Enums\ComplaintStatus;
 use App\Enums\EmployerStatus;
 use App\Enums\ModerationStatus;
 use App\Enums\Permission;
 use App\Enums\VerificationStatus;
+use App\Models\Application;
 use App\Models\Complaint;
 use App\Models\Employer;
+use App\Models\Message;
 use App\Models\StaffingRequest;
 use App\Models\User;
 use App\Models\WorkerProfile;
@@ -62,7 +65,7 @@ class PortalNavigation
 
         return [
             'applications' => $this->nullIfZero(
-                \App\Models\Application::whereIn('staffing_request_id', $requestIds)
+                Application::whereIn('staffing_request_id', $requestIds)
                     ->whereIn('status', [ApplicationStatus::Applied->value, ApplicationStatus::UnderReview->value])
                     ->count()
             ),
@@ -137,7 +140,7 @@ class PortalNavigation
     {
         $userIds = $employer->teamMembers()->pluck('user_id')->push($employer->owner_user_id)->unique();
 
-        return \App\Models\Message::query()
+        return Message::query()
             ->whereHas('conversation', fn ($q) => $q->where('employer_id', $employer->id))
             ->whereNotIn('user_id', $userIds)
             ->whereHas('conversation.participants', function ($q) use ($userIds) {
@@ -153,7 +156,7 @@ class PortalNavigation
     private function pendingEmployerRatings(Employer $employer): int
     {
         return $employer->bookings()
-            ->where('status', \App\Enums\BookingStatus::Completed->value)
+            ->where('status', BookingStatus::Completed->value)
             ->whereDoesntHave('ratings', fn ($q) => $q->where('rater_role', 'employer'))
             ->count();
     }

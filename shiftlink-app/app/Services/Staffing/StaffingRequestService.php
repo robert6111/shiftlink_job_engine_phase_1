@@ -3,6 +3,7 @@
 namespace App\Services\Staffing;
 
 use App\Enums\AuditAction;
+use App\Enums\DocumentType;
 use App\Enums\ModerationStatus;
 use App\Enums\NotificationEventKey;
 use App\Enums\StaffingRequestStatus;
@@ -150,7 +151,7 @@ class StaffingRequestService
 
         $moderationRequired = SystemSetting::boolean('work.require_moderation', true);
 
-        return DB::transaction(function () use ($request, $actor, $moderationRequired) {
+        return DB::transaction(function () use ($request, $moderationRequired) {
             $from = $request->status;
 
             $request->forceFill([
@@ -256,7 +257,7 @@ class StaffingRequestService
             throw new RuntimeException('This staffing request is already closed.');
         }
 
-        return DB::transaction(function () use ($request, $actor, $reason) {
+        return DB::transaction(function () use ($request, $reason) {
             $from = $request->status;
 
             $request->forceFill([
@@ -320,7 +321,7 @@ class StaffingRequestService
                 'staffing_request_id' => $request->id,
                 'kind' => StaffingRequestRequirement::KIND_DOCUMENT,
                 'document_type' => $type,
-                'description' => \App\Enums\DocumentType::from($type)->label().' verified on the worker profile',
+                'description' => DocumentType::from($type)->label().' verified on the worker profile',
                 'is_mandatory' => true,
             ]);
         }

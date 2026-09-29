@@ -7,6 +7,7 @@ use App\Enums\PayBasis;
 use App\Enums\StaffingRequestStatus;
 use App\Support\Money;
 use Carbon\CarbonImmutable;
+use Database\Factories\StaffingRequestFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StaffingRequest extends Model
 {
-    /** @use HasFactory<\Database\Factories\StaffingRequestFactory> */
+    /** @use HasFactory<StaffingRequestFactory> */
     use HasFactory;
 
     protected $fillable = [

@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers\Employer;
 
+use App\Enums\DocumentType;
 use App\Enums\PayBasis;
 use App\Enums\StaffingRequestStatus;
+use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Employer\Concerns\ResolvesEmployer;
 use App\Http\Requests\Employer\StaffingRequestRequest;
 use App\Models\Location;
 use App\Models\StaffingRequest;
 use App\Models\WorkCategory;
+use App\Models\WorkerProfile;
 use App\Models\WorkType;
 use App\Services\Staffing\StaffingRequestService;
 use Illuminate\Http\RedirectResponse;
@@ -186,11 +189,11 @@ class StaffingRequestController extends Controller
             'locations' => Location::where('is_active', true)->orderBy('name')->get(),
             'branches' => $employer->branches()->where('is_active', true)->orderBy('name')->get(),
             'payBases' => PayBasis::options(),
-            'documentTypes' => \App\Enums\DocumentType::options(),
+            'documentTypes' => DocumentType::options(),
             // A real count of workers who could be matched, not an estimate.
-            'availableWorkers' => \App\Models\WorkerProfile::query()
+            'availableWorkers' => WorkerProfile::query()
                 ->matchReady()
-                ->where('verification_status', \App\Enums\VerificationStatus::Verified->value)
+                ->where('verification_status', VerificationStatus::Verified->value)
                 ->when($employer->location_id, fn ($q) => $q->where('location_id', $employer->location_id))
                 ->count(),
             'employerLocation' => $employer->location,

@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ModerationStatus;
+use App\Enums\PayBasis;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\StaffingRequest;
 use App\Services\Staffing\PermanentWorkDetector;
 use App\Services\Staffing\StaffingRequestService;
+use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -67,7 +70,7 @@ class ModerationController extends Controller
         return view('admin.moderation.show', [
             'request' => $staffingRequest,
             'flags' => $this->flags($staffingRequest),
-            'history' => \App\Models\AuditLog::where('entity_type', StaffingRequest::class)
+            'history' => AuditLog::where('entity_type', StaffingRequest::class)
                 ->where('entity_id', $staffingRequest->id)
                 ->with('user')->latest('created_at')->limit(20)->get(),
         ]);
@@ -118,15 +121,15 @@ class ModerationController extends Controller
             $flags[] = [
                 'tone' => 'b-warn',
                 'label' => 'Unusually low rate',
-                'detail' => \App\Support\Money::rate($request->pay_amount, $request->pay_basis).' is well below typical rates. Confirm with the employer.',
+                'detail' => Money::rate($request->pay_amount, $request->pay_basis).' is well below typical rates. Confirm with the employer.',
             ];
         }
 
-        if ($request->pay_basis === \App\Enums\PayBasis::PerHour && $request->pay_amount > 100000) {
+        if ($request->pay_basis === PayBasis::PerHour && $request->pay_amount > 100000) {
             $flags[] = [
                 'tone' => 'b-warn',
                 'label' => 'Unusually high hourly rate',
-                'detail' => \App\Support\Money::rate($request->pay_amount, $request->pay_basis).' looks like a shift or day amount entered as an hourly rate.',
+                'detail' => Money::rate($request->pay_amount, $request->pay_basis).' looks like a shift or day amount entered as an hourly rate.',
             ];
         }
 
@@ -142,7 +145,7 @@ class ModerationController extends Controller
             $flags[] = [
                 'tone' => 'b-warn',
                 'label' => 'Very long shift',
-                'detail' => \App\Support\Money::hours($request->scheduledHours()).' scheduled. Confirm the times are correct.',
+                'detail' => Money::hours($request->scheduledHours()).' scheduled. Confirm the times are correct.',
             ];
         }
 

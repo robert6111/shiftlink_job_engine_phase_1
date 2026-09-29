@@ -6,6 +6,7 @@ use App\Enums\AuditAction;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
 use Illuminate\Http\RedirectResponse;
@@ -59,7 +60,7 @@ class UserController extends Controller
 
         return view('admin.users.show', [
             'user' => $user,
-            'activity' => \App\Models\AuditLog::where('user_id', $user->id)
+            'activity' => AuditLog::where('user_id', $user->id)
                 ->orWhere(fn ($q) => $q->where('entity_type', User::class)->where('entity_id', $user->id))
                 ->latest('created_at')->limit(30)->get(),
             'stats' => $this->stats($user),
@@ -143,7 +144,7 @@ class UserController extends Controller
         return [
             'Role' => $user->role->label(),
             'Last sign-in' => $user->last_login_at?->format('j M Y H:i') ?? 'Never',
-            'Audit entries' => \App\Models\AuditLog::where('user_id', $user->id)->count(),
+            'Audit entries' => AuditLog::where('user_id', $user->id)->count(),
         ];
     }
 }

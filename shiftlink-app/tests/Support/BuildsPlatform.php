@@ -26,6 +26,7 @@ use App\Models\WorkerDocument;
 use App\Models\WorkerExperience;
 use App\Models\WorkerProfile;
 use App\Models\WorkType;
+use Database\Seeders\ReferenceDataSeeder;
 use Illuminate\Support\Str;
 
 /**
@@ -38,7 +39,7 @@ trait BuildsPlatform
 {
     protected function seedReference(): void
     {
-        $this->seed(\Database\Seeders\ReferenceDataSeeder::class);
+        $this->seed(ReferenceDataSeeder::class);
     }
 
     protected function location(string $slug = 'dar-es-salaam'): Location
