@@ -5,6 +5,11 @@ on:
     branches: [main, origin]
   pull_request:
 
+# The Laravel application lives in a subdirectory of this repository.
+defaults:
+  run:
+    working-directory: shiftlink-app
+
 jobs:
   checks:
     runs-on: ubuntu-latest
