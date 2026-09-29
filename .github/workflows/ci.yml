@@ -64,3 +64,58 @@ jobs:
             sleep 1
           done
           php tools/smoke.php all
+
+  # Separate job so the fast checks above are not held up by a browser
+  # download. visual_qa.py only ever renders the public pages at 1440, so
+  # without this nothing looks at the public site on a phone.
+  phone:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: sqlite3, pdo_sqlite, curl, mbstring
+          coverage: none
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Prepare the environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Phone width check
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/database.sqlite
+          APP_ENV: local
+          APP_DEBUG: 'true'
+        run: |
+          touch database/database.sqlite
+          php artisan migrate:fresh --seed --force
+          php artisan serve --port=8765 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8765/ && break
+            sleep 1
+          done
+          python tools/phone_qa.py
+
+      - name: Upload the phone report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phone-qa
+          path: shiftlink-app/storage/phone-qa.json
+          if-no-files-found: ignore

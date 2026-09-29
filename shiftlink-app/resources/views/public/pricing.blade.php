@@ -25,6 +25,13 @@
             .cmp td:first-child{text-align:left;color:var(--ink);font-weight:550}
             .cmp .yes{color:var(--ok-fg);display:inline-flex}
             .cmp .no{color:var(--ink-4);display:inline-flex}
+
+            /* Phone: the three plan cards cannot share a 390px row. A 1fr
+               track keeps a min-content floor, so the grid is collapsed. */
+            @media (max-width:640px){
+              .plans{grid-template-columns:1fr;margin-top:-40px}
+              .pr-hero h1{font-size:28px}
+            }
         </style>
     @endpush
 
@@ -116,7 +123,7 @@
           <div class="kicker">Compare plans</div>
           <h2 style="font-size:26px">What is included in each option</h2>
         </div>
-        <div class="card">
+        <div class="card cmp-scroll">
           <table class="table cmp">
             <thead><tr><th>Capability</th><th>Starter</th><th>Business</th><th>Managed Staffing</th></tr></thead>
             <tbody>

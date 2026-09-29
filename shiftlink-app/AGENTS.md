@@ -69,9 +69,10 @@ php artisan test                   # unit, feature, security and acceptance test
 php tools/smoke.php all            # request every screen against a running server
 php tools/refs.php                 # real record references for the tools above
 python tools/visual_qa.py          # compare the live app to the approved mockups
+python tools/phone_qa.py           # customer-facing screens at 390x844
 ```
 
-`php tools/smoke.php` and `tools/visual_qa.py` need `php artisan serve
+`php tools/smoke.php`, `tools/visual_qa.py` and `tools/phone_qa.py` need `php artisan serve
 --port=8765` running.
 
 Do not install `laravel/boost` or any other package that is not already in

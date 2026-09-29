@@ -15,6 +15,11 @@
             .ind-foot{padding:13px 22px;border-top:1px solid var(--line-2);background:#FBFCFE;display:flex;align-items:center;justify-content:space-between;gap:16px}
             .ind-foot .wtypes{font-size:12px;color:var(--ink-3);line-height:1.5}
             .ind-foot .wtypes b{color:var(--ink-2);font-weight:650}
+
+            @media (max-width:640px){
+              .ind-grid{grid-template-columns:1fr}
+              .ind-hero h1{font-size:28px}
+            }
         </style>
     @endpush
 

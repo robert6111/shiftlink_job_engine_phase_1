@@ -23,6 +23,10 @@
             .colhead .ch{width:40px;height:40px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex:none}
             .colhead h3{font-size:19px;letter-spacing:-.022em}
             .colhead p{font-size:13px;color:var(--ink-3);margin-top:2px}
+
+            @media (max-width:640px){
+              .twocol{grid-template-columns:1fr}
+            }
         </style>
     @endpush
 

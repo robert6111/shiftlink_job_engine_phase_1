@@ -26,6 +26,15 @@
             .fstep .fn2{width:30px;height:30px;border-radius:8px;background:var(--navy-800);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:13px}
             .fstep h4{font-size:14px;font-weight:650}
             .fstep p{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.6}
+
+            @media (max-width:900px){
+              .b2b-in{grid-template-columns:1fr}
+              .reqform{width:auto}
+            }
+            @media (max-width:640px){
+              .valgrid,.flow{grid-template-columns:1fr}
+              .sectors{grid-template-columns:1fr 1fr}
+            }
         </style>
     @endpush
 

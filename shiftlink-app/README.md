@@ -37,6 +37,7 @@ Two checks need a server on port 8765 (`php artisan serve --port=8765`):
 ```sh
 php tools/smoke.php all              # request every screen and report failures
 python tools/visual_qa.py            # compare the live app to the approved mockups
+python tools/phone_qa.py             # customer-facing screens at phone width
 ```
 
 `tools/smoke.php` is worth running on any change that touches a controller or a

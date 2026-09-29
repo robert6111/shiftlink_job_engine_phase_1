@@ -273,3 +273,28 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* Section heading inside a portal page (the marketing .sec-head is far larger). */
 .portal-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
 .portal-sec h2{font-size:15px;font-weight:650;letter-spacing:-.012em;color:var(--ink)}
+
+/* ------------------------------------------------------------------
+   Phone width on the public site.
+
+   The approved stylesheet carries no media queries, and the marketing
+   pages were designed at 1440. These rules are additive and apply only
+   below 640px, so nothing an approved screenshot shows is affected.
+   ------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  /* Call-to-action bands place two large buttons in one non-wrapping row.
+     Side by side the pair is wider than the screen, so it wraps and each
+     button takes the full width instead of running off the right edge. */
+  .f.g12.fn { flex-wrap: wrap; }
+  .f.g12.fn > .btn-lg { flex: 1 1 100%; }
+
+  /* The sign-up header keeps its logo, badge and log-in button on one
+     line. It wraps rather than pushing the button off-screen. */
+  .rtop { flex-wrap: wrap; row-gap: 8px; }
+  .rtop > div[style*="flex:1"] { display: none; }
+
+  /* A comparison table cannot reflow below its own column widths, so it
+     scrolls inside its card rather than stretching the page. */
+  .cmp-scroll { overflow-x: auto; }
+  .table.cmp { min-width: 440px; }
+}

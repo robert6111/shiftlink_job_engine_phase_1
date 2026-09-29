@@ -21,6 +21,10 @@
             .pwafeat{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-2)}
             .pwafeat:last-child{border-bottom:0}
             .pwafeat .n{width:26px;height:26px;border-radius:50%;background:var(--navy-800);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+
+            @media (max-width:640px){
+              .pwaprev{grid-template-columns:1fr}
+            }
         </style>
     @endpush
 
