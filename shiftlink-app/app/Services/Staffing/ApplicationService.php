@@ -106,6 +106,10 @@ class ApplicationService
             );
         }
 
+        // The audit summary below names the request. Callers that already
+        // loaded it pay nothing; the rest are spared a lazy load.
+        $application->loadMissing('staffingRequest');
+
         return DB::transaction(function () use ($application, $from, $to, $actor, $reason) {
             $application->forceFill([
                 'status' => $to->value,

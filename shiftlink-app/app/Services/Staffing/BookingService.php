@@ -74,7 +74,7 @@ class BookingService
                     ApplicationStatus::UnderReview->value,
                     ApplicationStatus::Shortlisted->value,
                 ])
-                ->with('workerProfile.user')
+                ->with(['workerProfile.user', 'staffingRequest'])
                 ->get();
 
             if ($applications->isEmpty()) {
