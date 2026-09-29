@@ -2,6 +2,10 @@
 
 Laravel 13.30.1 · PHP 8.4.0 · generated 4 September 2026
 
+*Revised 29 September 2026 after an independent code audit. Section 12
+records what that audit found and what changed; every figure below has been
+re-measured against the current build.*
+
 ---
 
 ## 1. Implementation summary
@@ -214,20 +218,22 @@ bookings and attendance outside it are not visible and not actionable.
 
 ## 7. Test report
 
-`php artisan test` — **130 tests, 703 assertions, all passing.**
+`php artisan test` — **142 tests, 745 assertions, all passing.**
 
 | Suite | Tests | Covers |
 |---|---:|---|
 | `Unit/MatchingWeightsTest` | 4 | The approved weights are exactly 30/18/18/14/10/10, total 100, six factors only, not editable. |
-| `Unit/MatchingEngineTest` | 15 | Each factor's behaviour, determinism, factor sums, weight ceilings, booking conflicts, verification effects, the no-rating baseline, distance falloff, recorded reasons. |
+| `Unit/MatchingEngineTest` | 17 | Each factor's behaviour, determinism, factor sums, weight ceilings, booking conflicts, verification effects, the no-rating baseline, distance falloff, recorded reasons. |
 | `Unit/PayCalculationTest` | 9 | Per-hour multiplies by approved hours; per-shift and per-day never scale; the same amount on different bases differs; a rate always prints its basis. |
-| `Unit/StatusTransitionTest` | 11 | Application, booking, attendance and staffing-request state machines; no skipped steps; final states stay final; no self-transitions. |
+| `Unit/StatusTransitionTest` | 12 | Application, booking, attendance and staffing-request state machines; no skipped steps; final states stay final; no self-transitions. |
 | `Unit/WorkScopeTest` | 7 | Six work types, none permanent; permanent-employment detection; Tanzanian phone normalisation and masking. |
 | `Feature/PublicSiteTest` | 12 | Every public page; discovery-before-results; no anonymous personalisation; pay basis shown; unpublished requests hidden; no invented price; every filter combination. |
 | `Feature/WorkerPortalTest` | 14 | Every worker screen; applying; duplicate and unpublished guards; match-readiness; the approved empty state; profile and availability updates; the application confirmation; role separation. |
-| `Feature/EmployerPortalTest` | 15 | Every employer screen; creating and submitting requests; permanent wording refused; unapproved company blocked; candidate scores; document privacy; shortlist and confirm; frozen pay basis; headcount; finance-role limits; company isolation. |
+| `Feature/EmployerPortalTest` | 18 | Every employer screen; creating and submitting requests; permanent wording refused; unapproved company blocked; candidate scores; document privacy; shortlist and confirm; frozen pay basis; headcount; finance-role limits; company isolation. |
 | `Feature/AdminPortalTest` | 15 | Every admin screen; verification and company decisions; moderation publishing; permanent-wording flags; suspension and reinstatement; reasons required; self-suspension and last-admin guards; fixed weights; honest system status; channel refusal; fixed settings; audit hygiene. |
-| `Feature/SecurityTest` | 25 | See section 8. |
+| `Feature/SecurityTest` | 28 | See section 8. |
+| `Feature/MessageThreadTest` | 2 | A thread loads only its most recent messages; the older ones stay reachable. |
+| `Feature/RetentionTest` | 3 | Matching history and spent codes prune on their window; the audit trail never does. |
 | `Feature/LifecycleAcceptanceTest` | 1 | The full end-to-end acceptance scenario. |
 
 **Acceptance scenario** (`LifecycleAcceptanceTest`), driven entirely through the
@@ -378,7 +384,9 @@ visible in the interface where a user could otherwise be misled.
    so there is no Vite pipeline. The approved CSS and JS are served as static
    files from `public/assets`. This is why `app.css` can be byte-identical to the
    approved sheet; it also means no cache-busting hash, which a deployment should
-   add.
+   add. The unused Vite scaffolding that shipped with the Laravel skeleton has
+   since been removed, so the repository no longer implies a build step it does
+   not have.
 6. **Email depends on deployment.** The mail transport is configured but not
    contracted. With `MAIL_MAILER=log` the platform reports email honestly rather
    than claiming delivery.
@@ -386,12 +394,19 @@ visible in the interface where a user could otherwise be misled.
    `QUEUE_CONNECTION=sync` it runs inside the request, and the system status
    screen reports the queue as *Degraded* with the reason. Production should run
    a worker.
-8. **Geocoding.** Distance uses the coordinates recorded against a location or
+8. **The scheduler must be installed.** Matching score history and spent
+   verification codes are pruned by `php artisan model:prune` on the windows in
+   `config/shiftlink.php`, and expired password reset tokens are cleared, all
+   scheduled daily. None of it runs without a cron entry calling
+   `php artisan schedule:run` every minute. `AGENTS.md` carries the entry.
+   Audit logs, earnings, employer cost records and attendance are deliberately
+   never pruned; a test enforces that.
+9. **Geocoding.** Distance uses the coordinates recorded against a location or
    entered on a profile. There is no address-lookup service, so a worker who sets
    no coordinates is scored on their city and region.
-9. **Public statistics.** None are published, because none can be substantiated
+10. **Public statistics.** None are published, because none can be substantiated
    yet. Admin reports are live queries and are not exposed publicly.
-10. **Localisation.** The interface is English. Kiswahili copy is not part of
+11. **Localisation.** The interface is English. Kiswahili copy is not part of
     Phase 1; the locale field exists on the user record for it.
 
 ---
@@ -405,7 +420,7 @@ correctly under test.
 
 **Evidence**
 
-- 130 automated tests, 703 assertions, all passing — including the full
+- 142 automated tests, 745 assertions, all passing — including the full
   register → verify → post → moderate → match → apply → confirm → work →
   approve → earn → rate lifecycle driven entirely through the application's own
   endpoints, with no manual database editing.
@@ -436,8 +451,62 @@ outstanding development:
 3. Run a queue worker, or accept synchronous matching, which the status screen
    already reports.
 4. Serve over HTTPS so `SESSION_SECURE_COOKIE=true` takes effect.
-5. Take a decision on commercial pricing and on an SMS provider. Both are
+5. Install the cron entry for `php artisan schedule:run`. Without it the
+   pruning in section 10 never runs.
+6. Take a decision on commercial pricing and on an SMS provider. Both are
    configuration once approved; neither blocks acceptance of Phase 1 as scoped.
 
 No functional requirement in the Master Build Prompt within the approved Phase 1
 scope is unimplemented, and no screen in the approved design is missing.
+
+---
+
+## 12. Post-delivery code audit — 29 September 2026
+
+An independent audit was run over the delivered build. It found no defect that
+changes what the system does or that invalidates the Phase 1 acceptance above,
+and the security model held under examination: role separation, employer
+permissions, policies and per-record ownership checks were enforced on every
+path tested, every raw SQL fragment was a static string, every raw Blade echo
+wrapped an escaped value, and worker documents and contact details stayed
+private to the worker and the administrators.
+
+Ten findings were raised and all ten are fixed. Each behavioural fix carries a
+regression test that was confirmed to fail against the previous code.
+
+| # | Finding | Resolution |
+|---|---|---|
+| 1 | The post-login redirect compared `APP_URL` as a string prefix, so `https://<app-host>.attacker.example` was accepted | Compares the origin; rejects the protocol-relative form |
+| 2 | The OTP rate limiter keyed on a field no route sends, so it fell back to per-IP | Reads the destination from the session or the posted address, with a per-IP cap retained |
+| 3 | The lazy-loading guard was disabled although its comment said otherwise | Enabled for local and testing; the six N+1 queries it exposed are fixed |
+| 4 | Attendance approval re-checked its status outside the transaction with no row lock | Re-read under `lockForUpdate`; a second approval can no longer count a shift twice |
+| 5 | Cancelling a booking rewrote the staffing request status unconditionally | Only moves it while the request is still being filled; a completed request is never reopened |
+| 6 | No scheduler and no pruning; two tables grew without bound | Daily pruning on configured windows, with the audit trail deliberately excluded |
+| 7 | Message threads loaded every message they held | Loads a window of the most recent, with the older ones reachable |
+| 8 | A docblock claimed a completed shift adds a worker to the talent pool | Corrected; only an employer adds a worker |
+| 9 | Stock Laravel README, unused Vite scaffolding, 59 files failing code style, no CI | README rewritten, scaffolding removed, style clean, CI added |
+| 10 | An overnight availability block declared the evening before scored zero against an after-midnight shift | The coverage window now includes the preceding day |
+
+**Continuous integration.** `.github/workflows/ci.yml` runs the code style
+check, a dependency advisory check, the full test suite and the live smoke check
+against a running server on every push. The smoke check is included because it
+requests all 111 screens where the test suite covers a subset — it is what
+surfaced the N+1 queries in finding 3.
+
+**Re-measured on the current build**
+
+| Check | Result |
+|---|---|
+| `php artisan test` | 142 tests, 745 assertions, all passing |
+| `php tools/smoke.php all` | 111 pages, 0 failures |
+| `python tools/visual_qa.py` | 80 screens, mean fidelity 97.1%, lowest 91.1%, no overflow, no console error |
+| `vendor/bin/pint --test` | clean |
+| `composer audit` | no advisories |
+
+Visual fidelity is unchanged from the original delivery, band for band
+(42 screens at 98–100%, 22 at 95–98%, 16 at 90–95%, none below 90%).
+
+**One note for whoever reruns the QA tooling.** `tools/visual_qa.py` drives the
+real interface and advances the demo records it touches, so a smoke run directly
+afterwards can report a failure that a fresh `php artisan migrate:fresh --seed`
+clears. Run the smoke check first, or reseed between the two.
