@@ -3,6 +3,7 @@
 namespace App\Services\System;
 
 use App\Services\Notifications\ChannelRegistry;
+use App\Services\Payments\GatewayRegistry;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -171,14 +172,20 @@ class SystemHealth
 
     private function payments(): array
     {
-        $gateway = config('shiftlink.payments.gateway');
+        // Reported from a driver that actually resolves, not from the mere
+        // presence of a name in the environment: a gateway nobody can build
+        // is a fault, not an integration.
+        $registry = app(GatewayRegistry::class);
+        $status = $registry->status();
 
-        return $this->result('Payment gateway', 'wallet',
-            $gateway ? self::OPERATIONAL : self::NOT_CONFIGURED,
-            $gateway
-                ? 'Connected to '.$gateway
-                : 'Phase 1 tracks costs and earnings only. No payment gateway is integrated and ShiftLink TZ does not move money.',
-            ['Gateway' => $gateway ?: 'None']);
+        $state = match (true) {
+            $status['fault'] => self::DOWN,
+            $status['available'] => self::OPERATIONAL,
+            default => self::NOT_CONFIGURED,
+        };
+
+        return $this->result('Payment gateway', 'wallet', $state, $status['note'],
+            ['Gateway' => $registry->configuredName() ?: 'None']);
     }
 
     /** @return array<string,mixed> */

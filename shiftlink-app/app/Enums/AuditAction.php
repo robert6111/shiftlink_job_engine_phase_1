@@ -16,6 +16,15 @@ final class AuditAction
 
     public const DocumentReviewed = 'worker.document.reviewed';
 
+    /** A payout was instructed to the gateway. Money may be in flight. */
+    public const EarningDisbursementInstructed = 'earning.disbursement.instructed';
+
+    /** The provider confirmed the payout settled to the worker's wallet. */
+    public const EarningDisbursementSettled = 'earning.disbursement.settled';
+
+    /** The provider refused or failed the payout. Nothing left the account. */
+    public const EarningDisbursementFailed = 'earning.disbursement.failed';
+
     /** Any access to a privately stored file: a worker document or case evidence. */
     public const DocumentViewed = 'document.viewed';
 

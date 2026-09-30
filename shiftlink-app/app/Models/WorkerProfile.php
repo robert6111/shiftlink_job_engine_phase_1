@@ -21,6 +21,7 @@ class WorkerProfile extends Model
     protected $fillable = [
         'user_id', 'headline', 'bio', 'date_of_birth', 'gender', 'location_id',
         'area', 'latitude', 'longitude', 'max_travel_km', 'total_experience_months',
+        'payout_wallet', 'payout_msisdn', 'payout_account_name',
     ];
 
     protected function casts(): array

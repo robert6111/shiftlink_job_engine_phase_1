@@ -75,9 +75,36 @@ return [
         'whatsapp' => env('WHATSAPP_DRIVER') ?: null,
     ],
 
+    /*
+     | Worker payouts.
+     |
+     | Empty means no gateway is integrated: an earning is tracked, nothing
+     | is ever sent, and the system status screen says so. Only a driver
+     | that is actually registered counts as configured, so naming one that
+     | does not exist reports a fault rather than pretending to be ready.
+     |
+     | ShiftLink never holds anybody's money. A payout is instructed through
+     | a licensed provider and settles to the worker's wallet. Holding funds
+     | between the two sides would be electronic money issuance under the
+     | National Payment Systems Act, which needs a Bank of Tanzania licence
+     | and a trust deed with a licensed bank.
+     */
     'payments' => [
-        // Phase 1 tracks costs and earnings. No gateway is integrated.
         'gateway' => env('PAYMENT_GATEWAY_DRIVER') ?: null,
+
+        // Mobile money services a worker can be paid on. Between them,
+        // M-Pesa, Mixx and Airtel Money cover most Tanzanian wallets.
+        'wallets' => [
+            'mpesa' => 'M-Pesa',
+            'mixx' => 'Mixx by Yas',
+            'airtel' => 'Airtel Money',
+            'halopesa' => 'HaloPesa',
+            'azampesa' => 'AzamPesa',
+        ],
+
+        // A ceiling on one instruction, so a mistyped amount cannot move an
+        // absurd sum. Well above any single shift.
+        'max_disbursement' => 5000000,
     ],
 
     'uploads' => [

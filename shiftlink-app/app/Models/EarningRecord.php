@@ -9,9 +9,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Tracked worker earnings. Phase 1 records what an approved shift is worth.
- * It applies no tax, deduction, overtime, commission or penalty and it does
- * not pay anybody.
+ * Tracked worker earnings. An approved shift is recorded at its value, with
+ * no tax, deduction, overtime, commission or penalty applied.
+ *
+ * Where a payout gateway is configured the payout columns record what was
+ * instructed, against which provider reference, and when it settled. With no
+ * gateway they stay empty and the earning is only ever tracked.
  */
 class EarningRecord extends Model
 {
@@ -20,6 +23,9 @@ class EarningRecord extends Model
         'pay_basis', 'approved_hours', 'gross_amount', 'status', 'approved_at',
     ];
 
+    // The payout columns are deliberately absent above: they are written by
+    // App\Services\Payments\DisbursementService and never mass assigned.
+
     protected function casts(): array
     {
         return [
@@ -27,6 +33,8 @@ class EarningRecord extends Model
             'pay_basis' => PayBasis::class,
             'approved_hours' => 'float',
             'approved_at' => 'datetime',
+            'payout_instructed_at' => 'datetime',
+            'payout_settled_at' => 'datetime',
         ];
     }
 
